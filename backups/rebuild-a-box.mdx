@@ -1,0 +1,31 @@
+---
+title: "Rebuild a box on new hardware"
+description: "Install ReCasaOS on the new machine, add the destination, then Rebuild this box: settings first, then each app."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box rebuilt from its backups); labels from CasaOS-UI v0.4.277 RebuildModal.vue"
+---
+
+When a box dies, a new machine can take its place from its backups: [install ReCasaOS](/get-started/install) on it, add the destination that holds the old box's backups, then open **Restore…** on that destination and click **Rebuild this box**. The settings go back first, then each app, one after the other.
+
+<Steps>
+  <Step title="Prepare the new machine">
+    Install ReCasaOS and [add the destination](/backups/destinations). If the destination keeps backups with restic, enter its password in *Backups* first. If `/DATA` was merged from several disks on the old box, merge them again first.
+  </Step>
+  <Step title="Rebuild this box">
+    In the *Restore from {name}* window, click **Rebuild this box**. Choose the **Backup of the box**; the window lists the apps, their size, the space needed and anything missing.
+  </Step>
+  <Step title="Confirm">
+    Click **Rebuild**. Accounts, shares, fleet and settings of the old box replace the ones here.
+  </Step>
+  <Step title="Sign in again">
+    Sign in with an account of the old box to follow the rebuild. Then read the report and click **Close the report**: scheduled tasks wait until you do.
+  </Step>
+</Steps>
+
+<Warning>
+Make sure the old box is off: both would otherwise use the same accounts, shares and fleet.
+</Warning>
+
+If an app's disk is not mounted, the window warns that its data would be written on the system disk.

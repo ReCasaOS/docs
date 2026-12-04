@@ -1,0 +1,25 @@
+---
+title: "Use the free space of an LVM volume group"
+description: "When an LVM storage has unused space in its volume group, its card offers Use this space to grow it."
+proof: "vm, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "Ubuntu Server 24.04.5 VM with the installer's default LVM layout (root grown from the dashboard, 2026-12-01); labels from CasaOS-UI v0.4.277 StorageItem.vue"
+---
+
+A machine installed with LVM (Ubuntu Server's default) often leaves part of its disk unused in the volume group. When a storage has 1 GiB or more to take, its card in the [Storage Manager](/storage/storage-manager) says *{size} unused in the volume group {group}* with a button **Use this space**.
+
+<Steps>
+  <Step title="Click Use this space">
+    On the storage's card.
+  </Step>
+  <Step title="Click Extend">
+    The storage gains that space; the data stays in place and the storage stays usable meanwhile.
+  </Step>
+</Steps>
+
+<Warning>
+This cannot be undone: the space will no longer be there for other volumes or for LVM snapshots.
+</Warning>
+
+Only ext2, ext3 and ext4 storages are extended from here, and all the free space is taken at once.
