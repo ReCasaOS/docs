@@ -1,10 +1,10 @@
 ---
 title: "Share an app on the Internet"
 description: "Give an app a public https address, then choose who gets in: anyone, or only people with an access code; protections block known bad traffic."
-proof: "code"
+proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ShareAppModal.vue, ShareAppGuard.vue, ShareGuardSection.vue, ShareSection.vue; no CI step and no real Let's Encrypt certificate tried in CI"
+proofRef: "CasaOS-UI v0.4.277 ShareAppModal.vue, ShareAppGuard.vue, ShareGuardSection.vue, ShareSection.vue; no CI step and no real Let's Encrypt certificate tried in CI; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
 ---
 
 An app can answer on the Internet at a public address such as `https://<app>.<name>.box.recasaos.org`, with its own HTTPS certificate, without opening a port on your router. Sharing goes through [remote access](/fleet/remote-access): turn it on first.
@@ -23,10 +23,10 @@ Some apps must know their public address (Nextcloud's `trusted_domains`, for exa
 
 ## Who gets in
 
-The **Access** card of a shared app:
+The **Access** card of a shared app has one switch:
 
 - **Open to anyone**: anyone who knows the address gets in.
-- **Protected by code**: only people you add under **People**, each with their own access code (shown once), get in. Mobile and sync apps (Jellyfin, Nextcloud, Home Assistant…) then no longer connect: only a web browser gets in.
+- **Protected by code**: only people with an access code get in. **Manage people** leads to *People with an access code* in Remote access, where each person gets their own code (shown once). Mobile and sync apps (Jellyfin, Nextcloud, Home Assistant…) then no longer connect: only a web browser gets in.
 
 ## Protection
 
