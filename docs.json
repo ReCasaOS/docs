@@ -62,6 +62,24 @@
         ]
       },
       {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/index",
+          "troubleshooting/collect-logs",
+          "troubleshooting/app-stopped",
+          "troubleshooting/app-unhealthy",
+          "troubleshooting/app-restarts",
+          "troubleshooting/port-in-use",
+          "troubleshooting/registry-unreachable",
+          "troubleshooting/app-opens-wrong-address",
+          "troubleshooting/ghost-containers",
+          "troubleshooting/data-empty-after-update",
+          "troubleshooting/storage-card-empty",
+          "troubleshooting/wrong-time",
+          "troubleshooting/old-dashboard-after-update"
+        ]
+      },
+      {
         "group": "Help",
         "pages": ["faq"]
       }

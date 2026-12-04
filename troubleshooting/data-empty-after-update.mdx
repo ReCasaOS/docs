@@ -1,0 +1,46 @@
+---
+title: "My apps look empty after an update or a restart"
+description: "Your data is not lost: /DATA was not mounted, so apps read an empty folder. Fixed in v0.5.217 (updates) and v0.5.248 (start of the machine)."
+proof: "box, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/207 (CasaOS-LocalStorage#39, v0.5.217); https://github.com/ReCasaOS/CasaOS/issues/226 (CasaOS-LocalStorage#44 and #45, v0.5.248); https://github.com/ReCasaOS/CasaOS/issues/175 (CasaOS-LocalStorage#36, v0.5.175); check commands run on a box on v0.5.258"
+---
+
+**Your data is not lost.** When the merged storage `/DATA` is not mounted, apps start on the empty folder of the system disk underneath and look wiped. Once `/DATA` is mounted again, everything is there.
+
+## Check
+
+```bash
+findmnt /DATA
+```
+
+No output means `/DATA` is not mounted.
+
+## After an update (before v0.5.217)
+
+Each update stopped the storage service, which unmounted `/DATA` for a few seconds; files written meanwhile landed on the system disk, and the storage service then refused to mount over a folder that was not empty. **Fixed in v0.5.217**: an update no longer takes `/DATA` away. A folder found in the way is moved aside into a dated folder under `/var/lib/casaos/set-aside`, with a file that says why. Note that the update that brings the fix stops the service the old way one last time.
+
+## After a restart of the machine (before v0.5.248)
+
+The storage service that runs before Docker could give up when the gateway was slow to start, leaving every disk unmounted and the apps failing. **Fixed in v0.5.248**: the disks are mounted even when the gateway is late, and Docker does not start when a storage of the box could not be mounted. If it happened, restart the storage service, then Docker:
+
+```bash
+sudo systemctl restart casaos-local-storage-first
+sudo systemctl reset-failed docker.service docker.socket
+sudo systemctl start docker
+```
+
+`journalctl -b -u casaos-local-storage-first` shows why it did not mount.
+
+## Apps get Permission denied on /DATA (before v0.5.175)
+
+Apps that do not run as root (for example with `PUID=1000`) could not read `/DATA` after an update from CasaOS. **Fixed in v0.5.175**: `/DATA` is mounted with `allow_other` again. To check:
+
+```bash
+findmnt -no OPTIONS /DATA
+```
+
+The line must contain `allow_other`.
+
+Issues: [#207](https://github.com/ReCasaOS/CasaOS/issues/207), [#226](https://github.com/ReCasaOS/CasaOS/issues/226), [#175](https://github.com/ReCasaOS/CasaOS/issues/175).

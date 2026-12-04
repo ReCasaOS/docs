@@ -1,0 +1,16 @@
+---
+title: "Update check says its registry could not be reached"
+description: "An image pinned by digest (repo:tag@sha256:...) made the update check fail. Fixed in v0.5.148."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/152; CasaOS-AppManagement#66 in v0.5.148"
+---
+
+**Fixed in v0.5.148.** [Update ReCasaOS](/get-started/update), then use **Check then update** on the app.
+
+## Why
+
+For an image written `name:tag@sha256:…`, the tag stayed in the address asked of the registry, which answered *not found*: the dashboard showed *its registry could not be reached* although the registry worked.
+
+Issue: [ReCasaOS/CasaOS#152](https://github.com/ReCasaOS/CasaOS/issues/152).

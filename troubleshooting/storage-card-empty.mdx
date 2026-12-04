@@ -1,0 +1,24 @@
+---
+title: "The storage card is empty or shows 0 %"
+description: "A disk formatted without partitions showed 0 % used (fixed in v0.5.140); a system disk on an overlay root was missing (fixed in v0.5.155)."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/142 (CasaOS-LocalStorage#32, v0.5.140); https://github.com/ReCasaOS/CasaOS/issues/155 (CasaOS-LocalStorage#33, #34, #35, CasaOS-UI#200, #201, v0.5.151 to v0.5.157)"
+---
+
+**Fixed in v0.5.140 and v0.5.155.** [Update ReCasaOS](/get-started/update).
+
+- **A disk shows 0 % used** while its free and total sizes are right: the disk was formatted whole, without a partition, and its usage was replaced by the sum of its partitions, zero. Fixed in v0.5.140. Issue: [#142](https://github.com/ReCasaOS/CasaOS/issues/142).
+- **The system disk is missing from the Storage card** on boards whose root is an overlay (some ARM boards): the dashboard looked for the system disk where an overlay does not show it. Fixed in v0.5.155, which also stops offering the boot disk (eMMC) for formatting. Issue: [#155](https://github.com/ReCasaOS/CasaOS/issues/155).
+
+<Warning>
+On a board that starts from its eMMC, do not create a storage on the eMMC: formatting it can leave the board unable to start.
+</Warning>
+
+If the card is still wrong after an update, open an issue with the output of:
+
+```bash
+findmnt -no SOURCE,FSTYPE,TARGET /
+df -hT
+```
