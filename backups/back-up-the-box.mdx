@@ -1,0 +1,25 @@
+---
+title: "Back up the box itself"
+description: "Back up the box's settings, users, shares, disks and destinations, so a new machine can take its place."
+proof: "stub, ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box itself, out and back); labels from CasaOS-UI v0.4.277 BackupDestinations.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
+---
+
+In the **Destinations** tab of the *Backups* window, the card **This box** backs up the box itself: choose its destination on the card, click **Back up now**, then **Back up**. It can also be part of a schedule (*This box*).
+
+## What is copied
+
+- the settings of the ReCasaOS services;
+- the shared folders;
+- users and their passwords, shares, disks and merged storage;
+- each user's dashboard settings;
+- the backup destinations and cloud drives, with their credentials;
+- the backup schedules.
+
+**Not copied:** the apps and their data, the files in your folders, and the restic passwords. Back the apps up on their own, or schedule them with this box, and keep each restic password with **Restic password** in its destination's *Other actions* menu.
+
+The services holding the box's files are stopped for the length of the copy, so the dashboard is unreachable for a few seconds. The backup shows in *History* as *This box*.
+
+To put a box back from it, see [Rebuild a box](/backups/rebuild-a-box).

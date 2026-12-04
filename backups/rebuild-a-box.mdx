@@ -1,10 +1,10 @@
 ---
 title: "Rebuild a box on new hardware"
 description: "Install ReCasaOS on the new machine, add the destination, then Rebuild this box: settings first, then each app."
-proof: "ci, code"
+proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box rebuilt from its backups); labels from CasaOS-UI v0.4.277 RebuildModal.vue"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box rebuilt from its backups); labels from CasaOS-UI v0.4.277 RebuildModal.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
 ---
 
 When a box dies, a new machine can take its place from its backups: [install ReCasaOS](/get-started/install) on it, add the destination that holds the old box's backups, then open **Restore…** on that destination and click **Rebuild this box**. The settings go back first, then each app, one after the other.
@@ -28,4 +28,4 @@ When a box dies, a new machine can take its place from its backups: [install ReC
 Make sure the old box is off: both would otherwise use the same accounts, shares and fleet.
 </Warning>
 
-If an app's disk is not mounted, the window warns that its data would be written on the system disk.
+An app whose disk is not mounted is listed under *Not mounted* and left unticked; ticking it asks whether to write its data on the system disk.

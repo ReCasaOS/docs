@@ -1,10 +1,10 @@
 ---
 title: "Back up an app"
 description: "Click Back up on the app, or add a schedule; choose how many backups to keep, and leave big folders out."
-proof: "ci, code"
+proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup of it, through rclone, found on disk; A retention on demand; Every app at once); labels from CasaOS-UI v0.4.277 BackupAppModal.vue, BackupSchedules.vue, BackupHistory.vue"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup of it, through rclone, found on disk; A retention on demand; Every app at once); labels from CasaOS-UI v0.4.277 BackupAppModal.vue, BackupSchedules.vue, BackupHistory.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
 ---
 
 Open the app's menu on its tile and click **Back up**, or schedule it in the **Schedules** tab of the *Backups* window. You need a [destination](/backups/destinations) first.
@@ -22,7 +22,7 @@ Open the app's menu on its tile and click **Back up**, or schedule it in the **S
     **Backups to keep here**: once this one has landed, older backups of this app at this destination beyond that number are deleted. Empty keeps everything.
   </Step>
   <Step title="Click Back up">
-    The **Running** tab shows its progress; the **History** tab, its result.
+    While it runs, a **Running** tab shows its progress; the **History** tab then shows its result.
   </Step>
 </Steps>
 
@@ -30,10 +30,10 @@ Open the app's menu on its tile and click **Back up**, or schedule it in the **S
 
 In the **Schedules** tab, **Add a schedule**:
 
-- **What to back up**: apps (*All*, *None*, or a choice) and/or **This box**.
+- **What to back up**: **This box** and/or **Applications** (tick them; **All** and **None** tick every app or none).
 - **Destination**, **Frequency** (*Every day* or *Every week*, with the **Weekday**), **Time** (03:00 by default).
 - **Keep**: *Keep all*, or *The last 3, 7, 14, 30 or 90*. Nothing deletes a backup unless a number says to.
-- *Stop the apps during the copy* (on by default), then **Save**.
+- *Stop the apps during the copy* (on by default). **Save**, below the list, saves every schedule.
 
 A slot missed while the box was off is caught up at the next check instead of waiting a day.
 
@@ -43,4 +43,4 @@ In the **Left out** tab, list one folder per line, with its full path on the box
 
 ## See what happened
 
-The **History** tab lists the last few hundred runs, newest first, with *Done*, *Failed* or *Stopped from the interface* and what was copied. A failure shows its reason under the result.
+The **History** tab lists the last few hundred runs, newest first, with *Done*, *Failed* or *Stopped from the interface* and what was copied. A failure shows its reason under the result, and **Restore** on a finished row restores it.

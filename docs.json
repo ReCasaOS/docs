@@ -79,7 +79,14 @@
       {
         "group": "Backups and restore",
         "pages": [
-          "backups/how-backups-work"
+          "backups/how-backups-work",
+          "backups/destinations",
+          "backups/back-up-an-app",
+          "backups/back-up-the-box",
+          "backups/restic",
+          "backups/restore-an-app",
+          "backups/rebuild-a-box",
+          "backups/fleet-backups"
         ]
       },
       {

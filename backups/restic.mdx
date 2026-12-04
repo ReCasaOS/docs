@@ -1,10 +1,10 @@
 ---
 title: "Keep backups with restic"
 description: "Switch a destination to a restic repository: each backup costs only what changed, files keep their owners, and a password protects it."
-proof: "ci, code"
+proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A destination kept with restic; Two backups of it, with restic, and a restore of the first; Back to rclone from restic, and on to restic again; A destination kept with restic, over SFTP and over S3); labels from CasaOS-UI v0.4.277"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A destination kept with restic; Two backups of it, with restic, and a restore of the first; Back to rclone from restic, and on to restic again; A destination kept with restic, over SFTP and over S3); labels from CasaOS-UI v0.4.277; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
 ---
 
 A destination can keep its backups in a [restic](https://restic.net) repository: each backup then costs only what changed since the last one, and files keep their owners and permissions, which a plain copy loses. Open the destination's **Other actions** menu and choose **Keep with restic…**.
@@ -17,12 +17,12 @@ A destination can keep its backups in a [restic](https://restic.net) repository:
     Leave the password field empty for a new repository. To reach a repository that already exists (from another box, for example), type its password.
   </Step>
   <Step title="Write the password down">
-    The box makes a password and shows it: **Download** it or copy it, and keep it away from this box.
+    The box makes a password and shows it (*Write this password down*): **Download** it, or select and copy it, and keep it away from this box.
   </Step>
 </Steps>
 
 <Warning>
-Without the restic password, the backups in the repository cannot be read, and the backup of the box does not hold it. **Restic password** in the destination's menu shows it again while this box still has it.
+Without the restic password, the backups in the repository cannot be read, and the backup of the box does not hold it. **Restic password** in the destination's menu shows it again.
 </Warning>
 
 ## Afterwards
