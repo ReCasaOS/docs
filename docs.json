@@ -41,7 +41,14 @@
     }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp"
+    ]
   },
   "api": {
     "playground": {
@@ -120,10 +127,8 @@
         "pages": [
           "troubleshooting/index",
           "troubleshooting/collect-logs",
-          "troubleshooting/app-stopped",
           "troubleshooting/app-unhealthy",
           "troubleshooting/app-restarts",
-          "troubleshooting/port-in-use",
           "troubleshooting/registry-unreachable",
           "troubleshooting/app-opens-wrong-address",
           "troubleshooting/ghost-containers",
@@ -135,7 +140,9 @@
       },
       {
         "group": "Help",
-        "pages": ["faq"]
+        "pages": [
+          "faq"
+        ]
       }
     ]
   }

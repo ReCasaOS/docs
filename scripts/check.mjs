@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 
 const LEVELS = new Set(['stub', 'docker', 'vm', 'ci', 'box', 'code']);
 const REQUIRED = ['title', 'description', 'proof', 'proofVersion', 'proofDate', 'proofRef'];
-const SKIP = new Set(['node_modules', '.git', 'snippets', 'scripts', '.superpowers']);
+// pending/ holds pages not yet walked on the stub: not published (.mintignore), not checked.
+const SKIP = new Set(['node_modules', '.git', 'snippets', 'scripts', '.superpowers', 'pending']);
 const BUILT_IN_FORBIDDEN = ['without any problem'];
 // The switch page names no upstream maintainer (owner's rule); other pages may, e.g. "Not affiliated with IceWhale".
 const PAGE_FORBIDDEN = { 'get-started/switch-from-casaos.mdx': ['icewhale', 'alvins82'] };
