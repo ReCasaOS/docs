@@ -1,10 +1,10 @@
 ---
 title: "Edit an app's compose file and .env"
 description: "Open the app's Settings, then the Compose or Environment tab: edit, then Apply."
-proof: "code"
+proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue"
+proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
 ---
 
 Every app has a compose file and can have a `.env`. Open the app's menu, **Settings**, then:
@@ -12,7 +12,7 @@ Every app has a compose file and can have a `.env`. Open the app's menu, **Setti
 - **Compose**: edit the Docker Compose file directly. Changes are validated before they are applied. Values from the app's `.env` stay as `${VAR}`.
 - **Environment**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it.
 
-Click **Apply**: the box checks the change, then applies it and restarts the app. **Discard** drops unsaved changes.
+Click **Apply**: changes are validated before being applied.
 
 - `TZ`, `PUID` and `PGID` are set by ReCasaOS and cannot be overridden here.
 - An app [deployed from git](/apps/apps-from-git) is defined by its repository: change it there. An edit here would modify tracked files and block every later deployment.
