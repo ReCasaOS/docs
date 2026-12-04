@@ -7,7 +7,7 @@ proofDate: 2026-12-04
 proofRef: "https://github.com/ReCasaOS/CasaOS/issues/207 (CasaOS-LocalStorage#39, v0.5.217); https://github.com/ReCasaOS/CasaOS/issues/226 (CasaOS-LocalStorage#44 and #45, v0.5.248); https://github.com/ReCasaOS/CasaOS/issues/175 (CasaOS-LocalStorage#36, v0.5.175); check commands run on a box on v0.5.258"
 ---
 
-**Your data is not lost.** When the merged storage `/DATA` is not mounted, apps start on the empty folder of the system disk underneath and look wiped. Once `/DATA` is mounted again, everything is there.
+This page is for a box whose `/DATA` is a **merged storage** of several drives (see the Merged Storage tab of the Storage Manager). **Your data is not lost.** When that merge is not mounted, apps start on the empty folder of the system disk underneath and look wiped. Once `/DATA` is mounted again, **restart the apps** (or the box): an app started on the empty folder keeps it until it restarts.
 
 ## Check
 
@@ -15,7 +15,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS/issues/207 (CasaOS-LocalStorage#39
 findmnt /DATA
 ```
 
-No output means `/DATA` is not mounted.
+On a box with a merged `/DATA`, no output means the merge is not mounted. (On a box without a merge, this prints nothing either: that is normal.)
 
 ## After an update (before v0.5.217)
 
