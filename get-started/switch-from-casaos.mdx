@@ -36,7 +36,11 @@ Already running CasaOS? Run the ReCasaOS install command on that box: it becomes
 Do not run `get.casaos.io/update` after switching: it installs the original, frozen CasaOS bundle over ReCasaOS. ReCasaOS updates itself from its own dashboard: see [Update ReCasaOS](/get-started/update).
 </Warning>
 
-A switched box sends anonymous statistics by default, like a new install: add `--no-telemetry` to the command to turn them off, or see the [FAQ](/faq).
+A switched box sends anonymous statistics by default, like a new install. To turn them off as you switch, run the command this way instead, or see the [FAQ](/faq):
+
+```bash
+curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash -s -- --no-telemetry
+```
 
 ## How it was checked
 
