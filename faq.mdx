@@ -25,11 +25,11 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
   </Accordion>
 
   <Accordion title="Does ReCasaOS send any data?">
-    Yes: **anonymous statistics, on by default**, so the maintainers know how many boxes run, which release they run, how fast they update and on what hardware. The installer says so at the end of every install and update, and the dashboard shows a notice once.
+    Yes: **anonymous statistics, on by default**, so the maintainers know how many boxes run, which release they run, how fast they update, whether updates fail, which modules run and on what hardware. The installer says so at the end of every install and update, and the dashboard shows a notice once.
 
     **Who receives them.** PostHog Cloud, in its EU region. The ReCasaOS core sends them; the dashboard sends nothing.
 
-    **When.** Two events: `heartbeat`, at most once every three hours, and `version_changed`, once after an install or an update. A send that fails waits for the next check; nothing is queued.
+    **When.** Four events: `heartbeat`, at most once every three hours; `version_changed`, once after an install or an update; `update_failed`, once after an install or an update that failed; and `module_failed`, once after a module's install, update or removal that failed. A send that fails waits for the next check; nothing is queued.
 
     **Which box.** A random identifier made on first use and kept in `/var/lib/casaos/telemetry.json` (readable by root only). It derives from nothing on the machine.
 
@@ -52,10 +52,21 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
     | `disks` | `3`, the number of physical disks |
     | `storage_tb` | `4-8`, the total size of the disks, in ranges |
     | `raid` | `true` when a software RAID array is active |
+    | `update_channel` | `release` or `prerelease`, the channel of the update button |
+    | `auto_update` | `true` when the night's automatic update is on |
+    | `module_<name>` | `module_virt: "v0.2.5"`, one per installed module, with its version |
+    | `modules_catalogue` | `17`, the online catalogue of the modules the box read, or why it read none |
+    | `data_fs` | `ext4`, `btrfs`, `zfs`, `mergerfs`, the filesystem that holds `/DATA` |
+    | `zfs`, `btrfs_mirror`, `mergerfs`, `lvm` | `true` when the box uses a ZFS pool, a Btrfs mirror, mergerfs or LVM |
+    | `cpu_model` | `Intel(R) N100`, or a board's chip such as `brcm,bcm2712` |
+    | `gpu` | `8086:46d1`, the graphics devices by their PCI identifiers, or `none` |
+    | `gpu_name` | `Alder Lake-N [UHD Graphics]`, their names when the box knows them |
+
+    An update that fails also sends the release it was installing, the step it stopped at and what was put back; a module's job that fails sends the module, the versions, the step and what was undone. The [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) lists every value.
 
     PostHog derives the country from the address an event comes from; the project discards the address and keeps only the country and the continent.
 
-    **Never sent:** IP address, hostname, MAC address, serial numbers, disk names, labels or paths, installed apps, user accounts, anything about your local network.
+    **Never sent:** IP address, hostname, MAC address, serial numbers, disk names, labels or paths, installed apps, user accounts, anything about your local network, error messages or logs.
 
     **Turn them off**, in any one of these ways. An update never turns them back on.
 
