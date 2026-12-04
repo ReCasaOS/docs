@@ -142,7 +142,8 @@
         "group": "Alerts and logs",
         "pages": [
           "alerts/alerts",
-          "alerts/logs"
+          "alerts/logs",
+          "alerts/address-monitoring"
         ]
       },
       {
