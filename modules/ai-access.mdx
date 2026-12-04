@@ -1,0 +1,27 @@
+---
+title: "AI access"
+description: "Let an AI assistant read and manage your box with a token you create: the AI access card, New token, then copy the command into your assistant."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 AIAccessOverview.vue; the mcp module (core tier)"
+---
+
+The **AI access** module (`mcp`) lets an assistant you choose, such as Claude, read and manage the box through the Model Context Protocol, with a token you create. It works for an assistant running on a computer of the same network as the box. Install it from the [Modules](/modules/modules) window; then open the **AI access** card in the app grid (owner only).
+
+## Connect an assistant
+
+1. Under **New token**, give it a **Name** and a **Level**: **Read only** (the default) or **Everything**.
+2. Click **Create**. Copy the token now: it is not shown again.
+3. The window gives the **URL**, the **Header**, and a ready **Command**, for example for Claude Code:
+
+   ```bash
+   claude mcp add --transport http recasaos <url> --header "Authorization: Bearer <token>"
+   ```
+
+<Warning>
+A token with the level **Everything** can change and delete things on the box. A stolen token, or an assistant misled by a booby-trapped text, can erase data; whether the assistant asks before acting depends on the assistant. Prefer **Read only** unless you need more.
+</Warning>
+
+- **Revoke** cuts an assistant off at once. A box holds 20 tokens at most.
+- On a plain `http://` address, the token travels unencrypted on your network.
