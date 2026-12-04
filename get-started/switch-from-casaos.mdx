@@ -1,0 +1,43 @@
+---
+title: "Switch from CasaOS"
+description: "Run the ReCasaOS install command on the box that runs CasaOS: it becomes ReCasaOS in place, with its apps, their data and your account."
+proof: "vm"
+proofVersion: v0.5.266
+proofDate: 2026-12-04
+proofRef: "Debian 12 QEMU guest: CasaOS v0.4.15 from its own installer, an app with a witness file, then the README command (ReCasaOS v0.5.266, core v0.4.146), then casaos-uninstall answering no twice; 2026-12-04"
+---
+
+Already running CasaOS? Run the ReCasaOS install command on that box: it becomes ReCasaOS in place. Nothing to uninstall or reinstall; your apps, their data and your account stay where they are.
+
+## Steps
+
+<Steps>
+  <Step title="Back up what matters">
+    The installer stops and restarts the services while it switches. Back up the data you cannot lose first.
+  </Step>
+  <Step title="Run the install command">
+    ```bash
+    curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash
+    ```
+    At the end it prints the address of the dashboard, as for a new [install](/get-started/install).
+  </Step>
+  <Step title="Check the release">
+    ```bash
+    cat /var/lib/casaos/fork-release
+    ```
+    It prints the ReCasaOS release, for example `v0.5.266`.
+  </Step>
+  <Step title="Sign in as before">
+    Open the dashboard and sign in with your usual account. Your apps are there and keep running.
+  </Step>
+</Steps>
+
+<Warning>
+Do not run `get.casaos.io/update` after switching: it installs the original, frozen CasaOS bundle over ReCasaOS. ReCasaOS updates itself from its own dashboard: see [Update ReCasaOS](/get-started/update).
+</Warning>
+
+A switched box sends anonymous statistics by default, like a new install: add `--no-telemetry` to the command to turn them off, or see the [FAQ](/faq).
+
+## How it was checked
+
+On a Debian 12 virtual machine: CasaOS v0.4.15 installed with its own installer, an account and an app holding a known file, then the command above. After the switch, every ReCasaOS service ran, the app was still up with its file unchanged, the same account signed in, and the app was still listed.
