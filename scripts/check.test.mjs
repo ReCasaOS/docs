@@ -31,3 +31,8 @@ test('private word given by the caller', () =>
   assert.ok(checkSite(fx('private-word'), ['secret-box']).includes("index.mdx: forbidden text 'secret-box'")));
 
 test('private word not given passes', () => assert.deepEqual(checkSite(fx('private-word')), []));
+
+test('upstream name on the switch page', () =>
+  assert.ok(checkSite(fx('switch-names')).includes("get-started/switch-from-casaos.mdx: forbidden text 'icewhale'")));
+
+test('upstream name allowed elsewhere', () => assert.deepEqual(checkSite(fx('icewhale-elsewhere')), []));
