@@ -1,0 +1,55 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "ReCasaOS",
+  "colors": {
+    "primary": "#BEF500",
+    "light": "#BEF500",
+    "dark": "#BEF500"
+  },
+  "background": {
+    "color": {
+      "dark": "#151515"
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  },
+  "logo": {
+    "light": "/logo/recasaos-logo-dark.svg",
+    "dark": "/logo/recasaos-logo.svg",
+    "href": "https://recasaos.org"
+  },
+  "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      {
+        "type": "github",
+        "href": "https://github.com/ReCasaOS/CasaOS"
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ReCasaOS",
+      "website": "https://recasaos.org"
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp"]
+  },
+  "api": {
+    "playground": {
+      "display": "none"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": ["index"]
+      }
+    ]
+  }
+}
