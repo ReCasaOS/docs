@@ -71,6 +71,12 @@
         ]
       },
       {
+        "group": "Apps",
+        "pages": [
+          "apps/clean-up-docker"
+        ]
+      },
+      {
         "group": "Backups and restore",
         "pages": [
           "backups/how-backups-work"
