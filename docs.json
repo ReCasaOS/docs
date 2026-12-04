@@ -58,7 +58,9 @@
           "get-started/requirements",
           "get-started/install",
           "get-started/first-steps",
-          "get-started/update"
+          "get-started/update",
+          "get-started/switch-from-casaos",
+          "get-started/uninstall"
         ]
       },
       {

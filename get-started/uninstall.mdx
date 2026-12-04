@@ -1,0 +1,37 @@
+---
+title: "Uninstall ReCasaOS"
+description: "Run sudo casaos-uninstall and answer its questions: keep or delete the containers, the images and the app data."
+proof: "vm"
+proofVersion: v0.5.266
+proofDate: 2026-12-04
+proofRef: "Debian 12 QEMU guest: CasaOS v0.4.15 from its own installer, an app with a witness file, then the README command (ReCasaOS v0.5.266, core v0.4.146), then casaos-uninstall answering no twice; 2026-12-04"
+---
+
+Run this on the box:
+
+```bash
+sudo casaos-uninstall
+```
+
+It removes the ReCasaOS services, and asks what to do with your apps.
+
+## The questions
+
+1. **Do you want delete all containers?**
+   - **n**: your apps' containers keep running. It then asks **Do you want to delete all images that are not used by the container?**
+   - **y**: every container is removed. It then asks **Do you want delete all images?** and **Do you want delete all AppData of CasaOS?**
+
+<Warning>
+Answering yes to *delete all AppData* deletes your apps' data in `/DATA/AppData`. It cannot be undone: back it up first if you may need it.
+</Warning>
+
+## What stays
+
+- **Docker** stays installed and running.
+- With **n** to the first question: the containers keep running, and `/DATA/AppData` keeps the apps' data.
+- `/var/lib/casaos` keeps the apps' compose files and a few records; `/etc/casaos` is removed.
+- **Optional modules** are removed first, one by one (`casaos module remove`). What a module needed stays on purpose, such as the virtual machines' data in `/DATA/VM`; the uninstaller prints the commands that purge it, and does not run them.
+
+## How it was checked
+
+On a Debian 12 virtual machine running ReCasaOS v0.5.266, answering **n** twice: every ReCasaOS service was removed, the app's container kept running, `/DATA/AppData` and Docker stayed.
