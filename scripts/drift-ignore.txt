@@ -1,0 +1,65 @@
+# Bold text in the pages that is not a dashboard label (emphasis, a terminal prompt, a version, a platform name).
+# scripts/drift.mjs skips these. Add a line when it reports bold text that was never a label; never add a real label
+# the dashboard renamed: walk the page and fix it instead.
+
+A disk shows 0 % used
+A merged
+Accounts, network and security.
+Alerts.
+Android
+anonymous statistics, on by default
+Apps.
+arm/v7
+arm64
+Available since v0.5.266.
+Backups and restore.
+browser's
+Do not open a public issue.
+Do you want delete all AppData of CasaOS?
+Do you want delete all containers?
+Do you want delete all images?
+Do you want to delete all images that are not used by the container?
+Docker 20 or later
+Docker CLI
+Each dataset
+Each pool
+every Docker container on this machine
+Fixed in v0.5.134.
+Fixed in v0.5.140 and v0.5.155.
+Fixed in v0.5.145.
+Fixed in v0.5.146.
+Fixed in v0.5.148.
+Fixed in v0.5.175
+Fixed in v0.5.209.
+Fixed in v0.5.217
+Fixed in v0.5.248
+Fixed in v0.5.258
+FTP (unencrypted)
+memory above 90 % for 5 minutes
+Never sent:
+Nothing is sent until you add a channel.
+Optional modules
+processor stays above 90 % for 10 minutes
+Report a vulnerability
+restart the apps
+S3 (Amazon, Backblaze, Wasabi, MinIO…)
+SFTP
+SMB (NAS, Windows share)
+stopped and disabled
+Storage and files.
+System and updates.
+The app grid.
+the app is stopped while it is copied
+The dashboard.
+The left column.
+The system disk is missing from the Storage card
+The top bar.
+Turn them off
+v0.5.266
+Virtual machines and statistics.
+WebDAV
+What is sent.
+When.
+Which box.
+Who receives them.
+Your data is not lost.
