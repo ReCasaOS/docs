@@ -18,7 +18,7 @@ Open **Account** in the top bar. It shows your **Name**, **Password** and **Two-
 From then on, signing in asks for the code from your app after your password. Turning two-factor authentication on or off ends your other sessions.
 
 <Warning>
-Lost your phone? At sign-in, click **Use a recovery code instead**. Each recovery code signs you in once. Without your app and your recovery codes, the box's owner can reset the account from the command line.
+Lost your phone? At sign-in, click **Use a recovery code instead**. Each recovery code signs you in once. Without your app and your recovery codes, someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password and turns two-factor authentication off.
 </Warning>
 
 ## Sign out everywhere else
