@@ -71,54 +71,21 @@
         ]
       },
       {
-        "group": "Apps",
-        "pages": [
-          "apps/install-an-app",
-          "apps/app-stores",
-          "apps/compose",
-          "apps/adopt-a-stack",
-          "apps/apps-from-git",
-          "apps/update-apps",
-          "apps/app-settings",
-          "apps/containers",
-          "apps/health-and-auto-heal",
-          "apps/clean-up-docker"
-        ]
-      },
-      {
         "group": "Backups and restore",
         "pages": [
-          "backups/how-backups-work",
-          "backups/destinations",
-          "backups/back-up-an-app",
-          "backups/back-up-the-box",
-          "backups/restic",
-          "backups/restore-an-app",
-          "backups/rebuild-a-box",
-          "backups/fleet-backups"
+          "backups/how-backups-work"
         ]
       },
       {
         "group": "Storage and files",
         "pages": [
-          "storage/storage-manager",
-          "storage/data-and-merged-storage",
-          "storage/software-raid",
-          "storage/snapraid",
-          "storage/btrfs-mirror",
-          "storage/zfs",
-          "storage/lvm",
-          "storage/disk-sleep-and-power",
-          "storage/files",
-          "storage/shared-folders"
+          "storage/lvm"
         ]
       },
       {
         "group": "The dashboard",
         "pages": [
           "dashboard/classic-and-new",
-          "dashboard/arrange-your-home",
-          "dashboard/built-in-widgets",
           "dashboard/api-widgets"
         ]
       },
