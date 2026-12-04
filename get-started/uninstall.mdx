@@ -19,7 +19,7 @@ It removes the ReCasaOS services, and asks what to do with your apps.
 
 1. **Do you want delete all containers?**
    - **n**: your apps' containers keep running. It then asks **Do you want to delete all images that are not used by the container?**
-   - **y**: every container is removed. It then asks **Do you want delete all images?** and **Do you want delete all AppData of CasaOS?**
+   - **y**: **every Docker container on this machine** is removed, including containers not installed from the dashboard. It then asks **Do you want delete all images?** (every image on the machine) and **Do you want delete all AppData of CasaOS?**
 
 <Warning>
 Answering yes to *delete all AppData* deletes your apps' data in `/DATA/AppData`. It cannot be undone: back it up first if you may need it.
@@ -29,8 +29,9 @@ Answering yes to *delete all AppData* deletes your apps' data in `/DATA/AppData`
 
 - **Docker** stays installed and running.
 - With **n** to the first question: the containers keep running, and `/DATA/AppData` keeps the apps' data.
+- **A merged `/DATA`** (several drives) is unmounted whatever you answer: your data stays on the drives, but no longer shows under `/DATA`, and apps that restart see an empty folder.
 - `/var/lib/casaos` keeps the apps' compose files and a few records; `/etc/casaos` is removed.
-- **Optional modules** are removed first, one by one (`casaos module remove`). What a module needed stays on purpose, such as the virtual machines' data in `/DATA/VM`; the uninstaller prints the commands that purge it, and does not run them.
+- **Optional modules** are removed one by one (`casaos module remove`), after the containers and images and before the services. What a module needed stays on purpose, such as the virtual machines' data in `/DATA/VM`; the uninstaller prints the commands that purge it, and does not run them.
 
 ## How it was checked
 

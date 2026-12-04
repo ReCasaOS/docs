@@ -11,12 +11,20 @@ The Tailscale app from the store starts its web client on each start, and after 
 
 ## Fix the Tailscale app
 
-1. Edit `/var/lib/casaos/apps/tailscale/docker-compose.yml`: change the command `tailscale web` to `tailscale web --listen 0.0.0.0:5253`, and set `port_map: "5253"`.
+1. Edit `/var/lib/casaos/apps/tailscale/docker-compose.yml`: change the `entrypoint` line to
+
+   ```yaml
+   entrypoint: /bin/sh -c "tailscaled --state=/var/lib/tailscale/tailscaled.state & sleep 10; tailscale web --listen 0.0.0.0:5253"
+   ```
+
+   and set `port_map: "5253"`.
 2. Start it again:
 
    ```bash
    cd /var/lib/casaos/apps/tailscale && sudo docker compose up -d
    ```
+
+The dashboard icon then opens the sign-in page on port 5253. Updating or reinstalling the app from the store puts the original line back: edit it again after.
 
 ## A VPN app fails to start after a backup
 
