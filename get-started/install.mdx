@@ -1,0 +1,74 @@
+---
+title: "Install ReCasaOS"
+description: "Run one command as root on a Debian or Ubuntu machine, then open the address it prints and create your account."
+proof: "ci, stub"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (install on every tested system); first-account screen on the CasaOS-UI v0.4.277 stub"
+---
+
+Run this command on the machine, as root or with `sudo`. When it ends, it prints the address of your dashboard: open it in a browser and create your account.
+
+```bash
+curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash
+```
+
+## Before you start
+
+- A [supported system](/get-started/requirements): Debian or Ubuntu, amd64, arm64 or arm/v7.
+- Access to the internet from the machine.
+- If the machine already runs CasaOS, back up what matters first: the same command switches it to ReCasaOS in place.
+
+## Steps
+
+<Steps>
+  <Step title="Run the installer">
+    Run the command above. It installs the ReCasaOS services, and Docker if the machine has none. It takes a few minutes.
+  </Step>
+  <Step title="Open the address it prints">
+    At the end, the installer prints one line per network card, such as `http://192.168.1.20`, and *Open your browser and visit the above address.* Open that address from a computer or a phone on the same network.
+  </Step>
+  <Step title="Create your account">
+    The dashboard shows *Welcome to CasaOS* and *Let's create your account*. Click **Go →**, fill in **Username**, **Password** and **Confirm password**, then click **Create**.
+
+    <Frame caption="The first account is the box's administrator.">
+      <img src="/images/get-started/create-account.png" alt="The Create account form: Username, Password, Confirm password and a Create button" />
+    </Frame>
+  </Step>
+</Steps>
+
+The dashboard also answers in HTTPS on port 443, with a certificate the box made for itself: your browser warns about it once.
+
+## Check which release you run
+
+```bash
+cat /var/lib/casaos/fork-release
+```
+
+It prints the ReCasaOS release installed, for example `v0.5.265`.
+
+## Options
+
+Add options after `bash -s --`, for example:
+
+```bash
+curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash -s -- --no-telemetry
+```
+
+| Option | What it does |
+|---|---|
+| `--no-telemetry` | Turns the anonymous statistics off (same as `RECASAOS_TELEMETRY=0`). |
+| `--use-debian-archive` | On Debian 11, takes the security repository from archive.debian.org when apt can no longer find a package (same as `RECASAOS_DEBIAN_ARCHIVE=1`). |
+| `--allow-proxmox-host` | Installs on a Proxmox VE host anyway. Docker there cuts the network of its virtual machines and containers. |
+| `--module <name>` | Once ReCasaOS runs, installs this optional module, for example `virt` for virtual machines. Repeat it for more than one. |
+| `--no-module-update` | Leaves the installed optional modules at their version instead of updating them with this release (same as `RECASAOS_MODULE_UPDATE=0`). |
+
+## What gets installed
+
+- The ReCasaOS services: the core, the dashboard, app management, the gateway, accounts, the message bus and local storage, plus rclone and restic for backups.
+- Docker, from get.docker.com, only if the machine has none. A Docker that is already there is left as it is.
+- tailscale, **stopped and disabled**. Only the Fleet turns it on, when the box joins several servers together. A tailscale already on the machine is left untouched.
+
+Every package the installer downloads comes from a ReCasaOS release and is checked against a SHA-256 digest before it is unpacked. The installer itself is signed: [how to verify it](https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/installer-signing.md).
+
+A box sends anonymous statistics by default (which release it runs, how fast it updated, what kind of hardware). `--no-telemetry` turns them off; [what is sent](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) is listed property by property.

@@ -1,0 +1,41 @@
+---
+title: "Requirements and supported systems"
+description: "ReCasaOS installs on Debian and Ubuntu, and on some of their derivatives, on amd64, arm64 and arm/v7, with Docker 20 or later."
+proof: "ci"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066"
+---
+
+ReCasaOS installs on **Debian** and **Ubuntu**, and on some of their derivatives, on **amd64**, **arm64** and **arm/v7** (detected when you install). It needs systemd and apt, and works with **Docker 20 or later**: if the machine has no Docker, the installer installs it.
+
+## Supported systems
+
+| Tested at every release | Not tested yet | Not supported |
+|---|---|---|
+| Debian 11, 12, 13 · Ubuntu 22.04 (amd64, arm64), 24.04, 26.04 · Armbian x86 and arm64 (Trixie) · DietPi x86 (Trixie) · Linux Mint 22.3 | Raspberry Pi OS 64-bit · Raspberry Pi OS 32-bit (Docker 28 at most) · LMDE, Pop!_OS, Zorin, elementary | Alpine, OpenWrt, Devuan (no systemd) · TrueNAS SCALE · Proxmox VE host, Proxmox Backup Server, Proxmox Mail Gateway |
+
+*Tested at every release* means CI installs each new release on that system from scratch and uses it. The Linux Mint check is an Ubuntu 24.04 that identifies itself as Linux Mint 22.3: it proves how the installer handles a derivative, not Mint itself. The Ubuntu 22.04 arm64 check stands in for a Raspberry Pi.
+
+## Special cases
+
+<AccordionGroup>
+  <Accordion title="Debian 11">
+    Debian 11 is out of security support, and its security repository still lists packages it no longer serves, so a fresh install would stop at the first one it needs from there. The installer says so and offers to take that repository from archive.debian.org. Add `--use-debian-archive` to the install command to answer yes in advance.
+  </Accordion>
+  <Accordion title="Proxmox VE">
+    On a Proxmox VE host, Docker cuts the network of its virtual machines and containers, so the installer refuses a first install there. Install ReCasaOS in a Debian or Ubuntu virtual machine on that host instead, or pass `--allow-proxmox-host` to install on the host anyway.
+  </Accordion>
+  <Accordion title="Derivatives of Ubuntu or Debian">
+    On Linux Mint, LMDE, Pop!_OS, Zorin or elementary, the installer adds Docker's own apt repository for the base release instead of running get.docker.com. If the system does not say which Ubuntu release it is based on, the installer stops at the Docker step and asks you to install Docker yourself.
+  </Accordion>
+  <Accordion title="OpenMediaVault">
+    The installer warns but goes on: OpenMediaVault manages Samba itself, so shared folders may conflict.
+  </Accordion>
+</AccordionGroup>
+
+The refusals above apply to a first install only. An existing installation is updated anyway, with a warning.
+
+## Docker
+
+The installer accepts Docker 20 or later and leaves a Docker that is already there as it is. Other versions are not tested on every release. ReCasaOS never updates Docker for you: the dashboard's *System packages* update leaves it out and shows it on a line of its own.

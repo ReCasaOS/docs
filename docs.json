@@ -48,7 +48,12 @@
     "groups": [
       {
         "group": "Get started",
-        "pages": ["index"]
+        "pages": [
+          "index",
+          "get-started/what-is-recasaos",
+          "get-started/requirements",
+          "get-started/install"
+        ]
       }
     ]
   }

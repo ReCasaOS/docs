@@ -1,0 +1,33 @@
+---
+title: "What is ReCasaOS"
+description: "A maintained distribution of CasaOS: the same home-server dashboard, kept installable and safe, with backups, alerts, storage tools and more."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/blob/318cf26874f4e97fdb8f0847eb8cbb321273681d/README.md"
+---
+
+ReCasaOS is a maintained release of **CasaOS**, the dashboard that turns a Debian or Ubuntu machine into a home server: you install apps in Docker, browse your files, manage your disks and back everything up from a web page. Upstream CasaOS stopped shipping in 2025; ReCasaOS keeps it installable on current systems and goes on from there.
+
+<Note>
+ReCasaOS is an independent, community-maintained distribution. It is not produced, endorsed or supported by Shanghai IceWhale Technology Limited or by the upstream CasaOS maintainers. CASAOS is a trademark of Shanghai IceWhale Technology Limited, used here only to name the project this software is a distribution of. Report problems with ReCasaOS in the [ReCasaOS issues](https://github.com/ReCasaOS/CasaOS/issues), not to IceWhale.
+</Note>
+
+## What it adds to CasaOS
+
+- **Apps.** A Compose editor and a `.env` for every app, your own `docker compose` stacks listed as apps, apps deployed from a git repository, and updates that say what they will change before they run.
+- **Backups and restore.** Apps and the box itself, to S3, SFTP, FTP, WebDAV, OneDrive, Google Drive, Dropbox and more, optionally encrypted, on a schedule, with a history and a restore. A destination can also be kept with restic.
+- **Alerts.** A notification on your phone or an e-mail when a backup fails, a disk fails or fills up, an app crashes or a machine stays busy too long (ntfy, Telegram, e-mail, Discord, Gotify, Matrix and more).
+- **Storage and files.** Software RAID and SnapRAID from the Storage manager, a trash in Files, shared folders that ask who can open them, merged storage kept across restarts.
+- **Virtual machines and statistics.** Virtual machines as an optional module, and a Statistics app for every container, virtual machine and the machine itself.
+- **System and updates.** An in-app updater, system package updates that leave Docker alone, optional modules, and a check of your operating system's support.
+- **Accounts, network and security.** Two-factor authentication, HTTPS on port 443 out of the box, and services built with a supported Go.
+- **The dashboard.** A dark theme, a grouped settings panel, a home page that fits a phone, a new dashboard offered as a beta, and widgets that read any address answering JSON.
+
+## How a release is checked
+
+Each release is installed from scratch by CI as soon as it is published, on each system marked *tested at every release* in [Requirements](/get-started/requirements), and then used end to end: apps, backup and restore, storage, alerts. Every package the installer downloads comes from a ReCasaOS release and is checked against a SHA-256 digest before it is unpacked.
+
+## Licence
+
+The CasaOS components are published under the Apache License 2.0 and keep their upstream copyright notices. The source is on GitHub, one repository per component: [github.com/ReCasaOS](https://github.com/ReCasaOS).
