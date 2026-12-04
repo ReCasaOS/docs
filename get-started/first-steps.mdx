@@ -1,0 +1,48 @@
+---
+title: "First steps on the dashboard"
+description: "Sign in, find your way around the home page and the settings panel, and try the new dashboard."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English; sign-in labels read in src/views/Login.vue at that commit"
+---
+
+Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
+
+## Sign in
+
+<Steps>
+  <Step title="Open the address of your box">
+    The address the installer printed, such as `http://192.168.1.20`.
+  </Step>
+  <Step title="Sign in">
+    The page says *Welcome back to ReCasaOS*. Type your **Username** and **Password**, then click **Login**.
+  </Step>
+  <Step title="If two-factor authentication is on">
+    Type the **Authentication code** from your app and click **Verify**. Lost your phone? Click **Use a recovery code instead**.
+  </Step>
+</Steps>
+
+## The home page
+
+<Frame caption="The classic dashboard, with sample data.">
+  <img src="/images/get-started/dashboard-home.jpg" alt="The home page: the time and widgets on the left, a search bar, suggestions and the app grid on the right" />
+</Frame>
+
+- **The top bar.** Three icons: **Account** (your name, password, two-factor authentication, **Logout**), **Settings**, and **Terminal and Logs**.
+- **The left column.** Widgets: the time, the system status (processor, memory), storage, the network, and the widgets you add.
+- **The app grid.** Every app installed on the box. **App Store**, **Files** and **Statistics** carry a small gear mark: they are part of the system, not apps you installed. Drag an icon to move it.
+
+An app's tile tells its state: the version it runs, the newer version in a green badge when an update is waiting, *Starting up* or *Unhealthy* when its container is not ready.
+
+## The settings panel
+
+Click **Settings** in the top bar. The panel has three columns: **Display**, **System** and **Updates**.
+
+<Frame caption="The Display column of the settings panel.">
+  <img width="420" src="/images/get-started/settings-display.png" alt="Display settings: search bar, search engine, language, appearance, wallpaper, recommended apps, new dashboard (beta), new login page (beta), terminal full screen, app launching" />
+</Frame>
+
+- **Language** and **Appearance** (Light, Dark or Follow the system) are under *Display*.
+- **New dashboard (beta)** switches to the new home page: a health strip across the top and the system apps in a row of their own. Turn it off to go back to the classic one.
+- **Updates** shows the version you run and updates the box: see [Update ReCasaOS](/get-started/update).

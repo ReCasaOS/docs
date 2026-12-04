@@ -22,6 +22,10 @@
     "href": "https://recasaos.org"
   },
   "favicon": "/favicon.svg",
+  "banner": {
+    "content": "These pages describe ReCasaOS **v0.5.265**. Your box shows its version under Settings, Updates.",
+    "dismissible": true
+  },
   "navbar": {
     "links": [
       {
@@ -52,7 +56,9 @@
           "index",
           "get-started/what-is-recasaos",
           "get-started/requirements",
-          "get-started/install"
+          "get-started/install",
+          "get-started/first-steps",
+          "get-started/update"
         ]
       }
     ]
