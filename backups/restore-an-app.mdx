@@ -1,0 +1,25 @@
+---
+title: "Restore an app"
+description: "From a destination, pick the app and the date, then Restore; an app that is not installed is installed first from its backup."
+proof: "stub, ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A restore of it, from that backup; A restore of it when it is not installed any more; Look inside a backup, and put back a folder and a file of it); labels from CasaOS-UI v0.4.277 RestoreFromDestinationModal.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
+---
+
+In the **Destinations** tab of the *Backups* window, click **Restore…** on the destination. The window lists every app it holds, with its backups (newest first). Pick a date, click **Restore**, then confirm with **Restore**.
+
+<Warning>
+Restoring an installed app stops it and replaces its data with the backup: files added since then are removed. This cannot be undone.
+</Warning>
+
+- **An app this box does not run** (*Not installed here*) is installed first, from the compose file its backup kept, then its data is put back.
+- The result appears in the **History** tab with the chip *Restore*.
+
+## Put back only some files
+
+**Choose files…** opens the backup: click a folder's name to open it, tick what to put back, then **Put back…** and confirm with **Put back**. The chosen files go back where the app keeps them now, over the files that are there; nothing else is deleted. The app is stopped while they are copied.
+
+## Delete a backup
+
+The bin icon next to a backup removes it from the destination. This cannot be undone.

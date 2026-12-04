@@ -1,0 +1,37 @@
+---
+title: "The Storage manager"
+description: "Open it from the Storage widget, see each storage and drive, and turn a blank drive into a storage."
+proof: "stub, ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A blank drive is formatted into a storage); labels from CasaOS-UI v0.4.277 StorageManagerPanel.vue, StorageItem.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+---
+
+The **Storage Manager** shows the storages of the box (a formatted drive, a RAID, a merge), its physical drives, and creates new storages. Open it with the gear of the *Storage* widget on the classic dashboard, or a click on the **Storage** card of the new dashboard.
+
+## Tabs
+
+- **Storage**: one card per storage, with its type, filesystem, drive, mount point, and *{free} free of {total}*. Buttons **Format**, **Rename** and **Remove** (not on the system storage, nor on a drive that is part of a merge or of SnapRAID).
+- **Merged Storage**: the merged storage and its sources. See [/DATA and merged storage](/storage/data-and-merged-storage).
+- **Drive**: the physical drives, what they carry, their SMART health and temperature, and [disk sleep](/storage/disk-sleep-and-power).
+- **ZFS**: only on a box with a ZFS pool. See [ZFS pools](/storage/zfs).
+
+## Make a storage of a new drive
+
+<Steps>
+  <Step title="Click Create Storage">
+    It is enabled when a free drive is plugged in.
+  </Step>
+  <Step title="Name it and choose the drive">
+    **Storage name** (letters, digits and underscores) and **Choose drive**.
+  </Step>
+  <Step title="Format and create">
+    **Format and create** erases the drive and creates the storage. A drive that can be used as it is also offers **Create**, which keeps its content.
+  </Step>
+</Steps>
+
+<Warning>
+**Format** and **Format and create** empty the drive. Format and Remove ask for your account password (*Enter the password to confirm:*).
+</Warning>
+
+A storage formatted in EXT4 keeps 1 % of its space reserved. **Rename** takes 16 characters at most.

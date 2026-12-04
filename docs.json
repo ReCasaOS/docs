@@ -71,27 +71,87 @@
         ]
       },
       {
+        "group": "Apps",
+        "pages": [
+          "apps/install-an-app",
+          "apps/app-stores",
+          "apps/compose",
+          "apps/adopt-a-stack",
+          "apps/apps-from-git",
+          "apps/update-apps",
+          "apps/app-settings",
+          "apps/containers",
+          "apps/health-and-auto-heal",
+          "apps/clean-up-docker"
+        ]
+      },
+      {
         "group": "Backups and restore",
         "pages": [
-          "backups/how-backups-work"
+          "backups/how-backups-work",
+          "backups/destinations",
+          "backups/back-up-an-app",
+          "backups/back-up-the-box",
+          "backups/restic",
+          "backups/restore-an-app",
+          "backups/rebuild-a-box",
+          "backups/fleet-backups"
         ]
       },
       {
         "group": "Storage and files",
         "pages": [
-          "storage/lvm"
+          "storage/storage-manager",
+          "storage/data-and-merged-storage",
+          "storage/software-raid",
+          "storage/snapraid",
+          "storage/btrfs-mirror",
+          "storage/zfs",
+          "storage/lvm",
+          "storage/disk-sleep-and-power",
+          "storage/files",
+          "storage/shared-folders"
         ]
       },
       {
         "group": "The dashboard",
         "pages": [
           "dashboard/classic-and-new",
+          "dashboard/arrange-your-home",
+          "dashboard/built-in-widgets",
           "dashboard/api-widgets"
+        ]
+      },
+      {
+        "group": "Several servers and remote access",
+        "pages": [
+          "fleet/fleet",
+          "fleet/remote-access",
+          "fleet/share-an-app"
+        ]
+      },
+      {
+        "group": "Virtual machines and statistics",
+        "pages": [
+          "vms/virtual-machines",
+          "vms/statistics",
+          "vms/resource-alerts"
+        ]
+      },
+      {
+        "group": "Alerts and logs",
+        "pages": [
+          "alerts/alerts",
+          "alerts/logs",
+          "alerts/address-monitoring"
         ]
       },
       {
         "group": "Accounts and security",
         "pages": [
+          "security/accounts-and-roles",
+          "security/two-factor-and-sessions",
+          "security/vulnerability-scan",
           "security/verify-the-installer",
           "security/report-a-vulnerability"
         ]
@@ -99,6 +159,8 @@
       {
         "group": "Modules",
         "pages": [
+          "modules/modules",
+          "modules/ai-access",
           "modules/write-a-module"
         ]
       },
@@ -107,8 +169,10 @@
         "pages": [
           "troubleshooting/index",
           "troubleshooting/collect-logs",
+          "troubleshooting/app-stopped",
           "troubleshooting/app-unhealthy",
           "troubleshooting/app-restarts",
+          "troubleshooting/port-in-use",
           "troubleshooting/registry-unreachable",
           "troubleshooting/app-opens-wrong-address",
           "troubleshooting/ghost-containers",

@@ -1,0 +1,16 @@
+---
+title: "The Statistics app"
+description: "Processor, memory, network, disk and health of every container, virtual machine and the machine itself, live and over the last 7 days."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 StatsPage.vue, statsData.js; README v0.5.265; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+---
+
+The **Statistics** app shows, for every container (including the ones you started by hand), every virtual machine and the machine itself: **Processor**, **Memory**, **Network**, **Disk**, free space, processes, restarts and **Health**. Open its card in the app grid.
+
+- Choose the items on the left: *Containers*, *Other containers*, *Virtual Machines*, *Machine*.
+- Choose the period: **Live** (every 5 seconds), **15 min**, **1 h**, **24 h** or **7 days**. A common cursor follows all charts; **Zoom in** narrows them.
+- **Show as a table** gives the last, minimum, average and maximum of each series.
+
+The history is kept on the box for 7 days and survives restarts. **Alert settings** sets the [resource alerts](/vms/resource-alerts) of an item.

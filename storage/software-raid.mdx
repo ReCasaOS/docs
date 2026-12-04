@@ -1,0 +1,53 @@
+---
+title: "Software RAID"
+description: "Create a RAID 1, 5, 6, 10 or 0 from blank drives, watch its state, repair it, change a RAID 1 to RAID 5, or delete it."
+proof: "stub, ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A RAID array is one storage; A RAID array is deleted and its disks come back blank); labels from CasaOS-UI v0.4.277 RaidCreate.vue, RaidStatus.vue, raid.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+---
+
+**Create RAID** in the [Storage Manager](/storage/storage-manager) turns two or more blank drives into one storage that survives the loss of a drive (except RAID 0). `mdadm` is installed for you if it is missing.
+
+## Create a RAID
+
+<Steps>
+  <Step title="Click Create RAID">
+    It is enabled when at least two blank drives are plugged in.
+  </Step>
+  <Step title="Name it and choose the level">
+    **Name of the storage** (letters, digits and underscores, 16 at most), then the **RAID level**. Only the levels your drives allow are offered; the window shows what the result holds and how many drives may fail.
+  </Step>
+  <Step title="Tick the drives and confirm">
+    Tick the **Drives to use**, type the storage's name again, then **Erase and create**. For RAID 0, also tick that you understand everything is lost if one drive fails.
+  </Step>
+</Steps>
+
+| Level | Drives | Survives |
+|---|---|---|
+| RAID 1 (a mirror) | 2 or more | all but one drive |
+| RAID 5 | 3 or more | one failed drive |
+| RAID 6 | 4 or more | two failed drives |
+| RAID 10 (mirrored pairs) | 4 or more | one failed drive |
+| RAID 0 | 2 or more | nothing |
+| [Btrfs mirror](/storage/btrfs-mirror) | 2 or more | one failed drive, and checks every file |
+
+<Warning>
+Everything on the chosen drives is erased. The storage is usable at once, while the RAID synchronizes in the background.
+</Warning>
+
+## Watch and repair
+
+The storage card shows the state: *Healthy*, *Degraded*, *Rebuilding*, *Resyncing*, *Checking*, *Reshaping*, *Not running*. An [alert](https://github.com/ReCasaOS/CasaOS-Install#alerts) can tell you when an array loses a drive.
+
+- **Add a disk** (when one is missing or faulty) erases a blank disk and rebuilds onto it. Type the disk's name to confirm.
+- **Take out** removes a failed disk; the array goes on with the others, then you can unplug it.
+- **Check now** reads the whole array.
+
+## Change a RAID 1 to RAID 5
+
+On a healthy RAID 1, **Change to RAID 5** makes it hold twice as much with a third drive. It stays usable while it reorganizes, which takes hours for large drives: do not switch the box off before it is over. Then **Use the new space** grows its filesystem.
+
+## Delete a RAID
+
+**Remove** on the RAID's card opens *Delete {array}?*: type the array's name (such as `md0`), then **Delete**. Everything on it is erased and its disks are left blank. This cannot be undone.

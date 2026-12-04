@@ -1,0 +1,40 @@
+---
+title: "Manage several boxes: the Fleet"
+description: "Make one box the master, give each other box a code, and see and update them all from the master's Fleet page."
+proof: "stub, ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Fleet relay); labels from CasaOS-UI v0.4.277 FleetModal.vue, AddBoxDialog.vue, FleetPage.vue, OverviewTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+---
+
+Several boxes can be seen and driven from one of them, the **master**. The master gives each box a code; the box joins with it. The boxes talk through a private network set up by a relay: the official one is `https://relay.recasaos.org`. The relay sees which boxes connect and when, never what they exchange.
+
+## Make this box the master
+
+**Settings**, **System**, **Fleet**, **Configure**: choose **This box is the master**, keep the official relay (or type your own), then **Enable**. The master adds itself to its fleet.
+
+## Add a box
+
+<Steps>
+  <Step title="On the master">
+    **Open the Fleet page**, tab **Overview**, **Add a box**: give it a **Name**, then **Add**. Copy the **Enrolment code**: it is shown once.
+  </Step>
+  <Step title="On the other box">
+    **Settings**, **System**, **Fleet**, **Configure**: choose **This box joins a fleet**, **Paste the enrolment code**, then **Join**. It shows *Connected since…* once the master accepts it.
+  </Step>
+</Steps>
+
+## The Fleet page
+
+On the master, **Open the Fleet page** (or the *Fleet* card on the home page). Its tabs:
+
+- **Overview**: every box, *Online* or *Offline since…*, its version, system and apps. A box's menu: **Rename**, **New code**, **Remove**.
+- **Containers** and **Virtual Machines** of every box.
+- **Updates**: update boxes from the master; each goes offline for a few minutes and comes back with its new version. The master is updated from its own settings.
+- **Backups**: see [the backups of every server](/backups/fleet-backups).
+
+## Leave or end a fleet
+
+- On a box: **Leave the fleet**. It forgets its master and stops answering it.
+- On the master: **Disable the master role**. The list of boxes is erased (and the fleet is deleted at the relay). Phones and PCs lose [remote access](/fleet/remote-access) too.
+- **Change the relay** makes every code stop working: each box needs a new code.

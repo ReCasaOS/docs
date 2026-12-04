@@ -1,0 +1,31 @@
+---
+title: "Reach your box from your phone or PC"
+description: "Turn on Remote access, add your phone or PC with a code in the Tailscale app: the box is reachable from anywhere, with nothing opened on the Internet."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 RemoteAccessModal.vue; no CI step and no real phone tried as of the release; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+---
+
+**Remote access** lets your phone or PC reach the box from anywhere, through the official Tailscale app and a relay. Nothing is opened on the Internet: only the devices you add can reach it.
+
+Open **Settings**, **System**, **Remote access**, **Configure**, keep the official relay (or type your own), then **Turn remote access on**. On a fleet, remote access comes with the master role, and phones and PCs are added on the master.
+
+## Add a phone or PC
+
+Click **Add a phone or PC**: the window shows a code, valid for a few minutes, and the steps for your device.
+
+| Device | In the Tailscale app |
+|---|---|
+| **iPhone / iPad** | menu at the top right, **Use a custom coordination server**, type the relay address, **Log in** |
+| **Android** | settings, **Accounts**, the **⋮** menu, **Use an alternate server**, type the relay address, **Log in** |
+| **Windows** | in a terminal: `tailscale login --login-server=<relay address>` |
+| **Mac** | Option+click the Tailscale icon in the menu bar, **Debug**, **Custom Login Server**, **Add Account**, type the relay address |
+
+A page then opens in the browser: type the code. The device appears under **Phones and PCs**, and reaches the box at the **Address of this box** shown at the top.
+
+<Note>
+Already using the Tailscale app for another network? Add an account in the app first: one network is active at a time.
+</Note>
+
+**Remove device** cuts a device off. **Turn remote access off** (on a box that is not a fleet's master) cuts them all; you would have to add them again.

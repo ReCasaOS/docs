@@ -1,0 +1,15 @@
+---
+title: "ZFS pools"
+description: "A box with ZFS shows its pools, datasets and snapshots in the ZFS tab of the Storage Manager, read only."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 ZfsPanel.vue, zfs.js; parsers tested on OpenZFS 2.1 to 2.3 outputs (CHANGELOG v0.5.257); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+---
+
+On a box that has ZFS pools, the [Storage Manager](/storage/storage-manager) has a **ZFS** tab. It shows them **read only**: ReCasaOS does not create, change or scrub a pool.
+
+- **Each pool**: its health (*Online*, *Degraded*, *Faulted*…), its layout and disks, the last scrub and any data errors, live reads and writes, its capacity and fragmentation. **Details: vdev tree, counters, raw status** shows them.
+- **Each dataset**: its mount, usage, available space and snapshots (*Taken on*, own size, written since).
+
+The tab reads ZFS again every 15 seconds while it is shown; **Refresh** reads it now. Manage the pools themselves with the `zpool` and `zfs` commands.

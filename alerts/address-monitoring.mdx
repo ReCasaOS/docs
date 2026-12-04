@@ -1,0 +1,17 @@
+---
+title: "Address monitoring"
+description: "The box asks up to 20 addresses every minute and alerts you when one stops answering: Settings, Address monitoring."
+proof: "stub, code"
+proofVersion: v0.5.266
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.278 (commit 1d28bd12) MonitorsModal.vue; CHANGELOG v0.5.266; the window and the add form walked on the CasaOS-UI v0.4.278 stub"
+---
+
+**Available since v0.5.266.** The box can watch addresses for you, an app of the box, a site or another machine, and tell you when one stops answering.
+
+Open **Settings**, **Address monitoring**, **Configure** (owner only), then **Add an address**: a **Name** and the **Address to watch** (starting with `http://` or `https://`), then **Save**. Tick **Accept a self-signed certificate** for an address with a certificate of its own.
+
+- The box asks each address every minute, dashboard open or not. An answer in the 2xx or 3xx range counts as up.
+- After three failed reads in a row, an alert is sent (category *An address the box watches stops answering*), and another when it answers again. Add a [channel](/alerts/alerts) to receive them.
+- Watch an app of this box by the box's address on the network, not by `localhost`.
+- Up to 20 addresses. On the new dashboard, the *Addresses* card shows how many answer.
