@@ -1,0 +1,17 @@
+---
+title: "Btrfs mirror"
+description: "A mirror of two or more drives where Btrfs checks every file and repairs it from the other copy; a drive of another size can join it later."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 RaidCreate.vue, RaidStatus.vue, raid.js; no CI leg makes a Btrfs mirror (proven by LocalStorage tests and a loop-disk cycle); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+---
+
+A Btrfs mirror keeps two copies of every file on two or more drives. Btrfs checks every file when it reads it and repairs a damaged one from the other copy. Unlike a RAID 1, a drive of another size can join it later.
+
+Create it from **Create RAID** in the [Storage Manager](/storage/storage-manager), with the level **Btrfs mirror**: it is listed first, and chosen by default when exactly two blank drives are plugged in. Then follow [Create a RAID](/storage/software-raid#create-a-raid).
+
+- It holds about half of the drives' total, and survives one failed drive.
+- A check runs every month at the hour shown (**Monthly check at**); **Check now** runs one now.
+- **Replace the disk** (when one is missing) or **Add a disk** adds a drive. **Take out** (with three disks or more) moves the drive's data to the others first, which takes a while: unplug it only once it is no longer listed.
+- A mirror made outside ReCasaOS is shown but managed by hand.

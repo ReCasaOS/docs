@@ -1,0 +1,24 @@
+---
+title: "Shared folders (SMB)"
+description: "Share a folder on your network, choose whether anyone or only some share accounts can open it, and offer it to Macs as a Time Machine disk."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 ShareAccessModal.vue, ShareListView.vue, SambaUsersModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+---
+
+A shared folder is reachable from the other computers of your network (Windows, Mac, Linux) over SMB. Open **Files**, then **Shared** at the bottom of the sidebar: the *Shared folders* page lists them.
+
+## Share a folder
+
+Right-click the folder in Files, then **Share**. In *Share this folder*:
+
+- **Require an account** off: *Anyone on the network can read and write this folder.* The list then shows the share as *Everyone*, in warning colours.
+- **Require an account** on: tick the share accounts that can open it, each with **Read and write** or **Read only**.
+- **Use as a Time Machine destination**: Macs on the network offer this folder as a Time Machine backup disk.
+
+Click **Share**. Files already in the folder keep their permissions. On an empty *Shared folders* page, **Start** shares several folders at once, with one account. The lock button of a shared folder (**Who can open this folder**) changes this later.
+
+## Share accounts
+
+Share accounts exist only for network shares: they are separate from your dashboard account and cannot sign in. Manage them in **Settings**, **System**, **Share accounts**, **Configure** (or **Manage accounts**): add one (**Account name**: 1 to 31 lowercase letters, digits, underscores and hyphens, starting with a letter or underscore; and a **Password**), change its password, see its **Folders**, or delete it.

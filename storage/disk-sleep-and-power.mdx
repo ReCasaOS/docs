@@ -1,15 +1,15 @@
 ---
 title: "Disk sleep and power saving"
 description: "Let hard disks stop spinning when idle (Drive tab), and let parts of the machine sleep (Settings, Power saving)."
-proof: "code"
+proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "Power saving tried on real hardware by a user (issue ReCasaOS/CasaOS#221); disk sleep tried by a user on real disks (#213); labels from CasaOS-UI v0.4.277 SpindownPanel.vue, PowerTuningModal.vue"
+proofRef: "Power saving tried on real hardware by a user (issue ReCasaOS/CasaOS#221); disk sleep tried by a user on real disks (#213); labels from CasaOS-UI v0.4.277 SpindownPanel.vue, PowerTuningModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
 ---
 
 ## Hard disk sleep
 
-In the **Drive** tab of the [Storage Manager](/storage/storage-manager), the **Hard disk sleep** card: turn it **On** and choose **Sleep after** (60 minutes by default). A hard disk that was not read or written for that time stops spinning, and starts again when it is needed. Each disk can have its own time, or **Never**. SSDs do not need it.
+In the **Drive** tab of the [Storage Manager](/storage/storage-manager), the **Hard disk sleep** card: turn it **On** and choose **Sleep after** (60 minutes by default). A hard disk that was not read or written for that time stops spinning, and starts again when it is needed. Each disk can have its own time, or **Never**. Click **Save**. SSDs do not need it.
 
 - Every spin-up wears a disk a little: a short time saves nothing if the disk is read every few minutes.
 - No disk sleeps while SnapRAID works.

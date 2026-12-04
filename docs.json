@@ -101,13 +101,24 @@
       {
         "group": "Storage and files",
         "pages": [
-          "storage/lvm"
+          "storage/storage-manager",
+          "storage/data-and-merged-storage",
+          "storage/software-raid",
+          "storage/snapraid",
+          "storage/btrfs-mirror",
+          "storage/zfs",
+          "storage/lvm",
+          "storage/disk-sleep-and-power",
+          "storage/files",
+          "storage/shared-folders"
         ]
       },
       {
         "group": "The dashboard",
         "pages": [
           "dashboard/classic-and-new",
+          "dashboard/arrange-your-home",
+          "dashboard/built-in-widgets",
           "dashboard/api-widgets"
         ]
       },

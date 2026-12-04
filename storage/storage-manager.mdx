@@ -1,13 +1,13 @@
 ---
 title: "The Storage manager"
 description: "Open it from the Storage widget, see each storage and drive, and turn a blank drive into a storage."
-proof: "ci, code"
+proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A blank drive is formatted into a storage); labels from CasaOS-UI v0.4.277 StorageManagerPanel.vue, StorageItem.vue"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A blank drive is formatted into a storage); labels from CasaOS-UI v0.4.277 StorageManagerPanel.vue, StorageItem.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
 ---
 
-The **Storage Manager** shows the storages of the box (a formatted drive, a RAID, a merge), its physical drives, and creates new storages. Open it with the gear of the *Storage* widget, **Manage storage** on the new dashboard, or the **Storage Manager** action of the *Found a new drive* notice.
+The **Storage Manager** shows the storages of the box (a formatted drive, a RAID, a merge), its physical drives, and creates new storages. Open it with the gear of the *Storage* widget on the classic dashboard, or a click on the **Storage** card of the new dashboard.
 
 ## Tabs
 
@@ -34,4 +34,4 @@ The **Storage Manager** shows the storages of the box (a formatted drive, a RAID
 **Format** and **Format and create** empty the drive. Format and Remove ask for your account password (*Enter the password to confirm:*).
 </Warning>
 
-A storage formatted in EXT4 keeps 1 % of its space reserved. A storage name has 16 characters at most.
+A storage formatted in EXT4 keeps 1 % of its space reserved. **Rename** takes 16 characters at most.

@@ -1,10 +1,10 @@
 ---
 title: "Software RAID"
 description: "Create a RAID 1, 5, 6, 10 or 0 from blank drives, watch its state, repair it, change a RAID 1 to RAID 5, or delete it."
-proof: "ci, code"
+proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A RAID array is one storage; A RAID array is deleted and its disks come back blank); labels from CasaOS-UI v0.4.277 RaidCreate.vue, RaidStatus.vue, raid.js"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A RAID array is one storage; A RAID array is deleted and its disks come back blank); labels from CasaOS-UI v0.4.277 RaidCreate.vue, RaidStatus.vue, raid.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
 ---
 
 **Create RAID** in the [Storage Manager](/storage/storage-manager) turns two or more blank drives into one storage that survives the loss of a drive (except RAID 0). `mdadm` is installed for you if it is missing.
@@ -25,7 +25,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 | Level | Drives | Survives |
 |---|---|---|
-| RAID 1 (a mirror) | 2 or more | one failed drive |
+| RAID 1 (a mirror) | 2 or more | all but one drive |
 | RAID 5 | 3 or more | one failed drive |
 | RAID 6 | 4 or more | two failed drives |
 | RAID 10 (mirrored pairs) | 4 or more | one failed drive |
@@ -50,4 +50,4 @@ On a healthy RAID 1, **Change to RAID 5** makes it hold twice as much with a thi
 
 ## Delete a RAID
 
-**Remove** on the RAID's card: type its name to confirm. Everything on it is erased and its disks are left blank. This cannot be undone.
+**Remove** on the RAID's card opens *Delete {array}?*: type the array's name (such as `md0`), then **Delete**. Everything on it is erased and its disks are left blank. This cannot be undone.
