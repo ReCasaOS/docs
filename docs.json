@@ -90,35 +90,8 @@
         ]
       },
       {
-        "group": "Several servers and remote access",
-        "pages": [
-          "fleet/fleet",
-          "fleet/remote-access",
-          "fleet/share-an-app"
-        ]
-      },
-      {
-        "group": "Virtual machines and statistics",
-        "pages": [
-          "vms/virtual-machines",
-          "vms/statistics",
-          "vms/resource-alerts"
-        ]
-      },
-      {
-        "group": "Alerts and logs",
-        "pages": [
-          "alerts/alerts",
-          "alerts/logs",
-          "alerts/address-monitoring"
-        ]
-      },
-      {
         "group": "Accounts and security",
         "pages": [
-          "security/accounts-and-roles",
-          "security/two-factor-and-sessions",
-          "security/vulnerability-scan",
           "security/verify-the-installer",
           "security/report-a-vulnerability"
         ]
@@ -126,8 +99,6 @@
       {
         "group": "Modules",
         "pages": [
-          "modules/modules",
-          "modules/ai-access",
           "modules/write-a-module"
         ]
       },
