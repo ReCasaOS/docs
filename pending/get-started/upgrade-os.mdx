@@ -1,0 +1,73 @@
+---
+title: "Upgrade the operating system"
+description: "The dashboard tells when your Debian or Ubuntu release runs out of support, and a beta guide moves the machine to the next release: check, plan, rehearsal, upgrade, restart."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "os-upgrade-proof runs per hop (see the end of this page); labels from CasaOS-UI v0.4.277 en_US and core v0.4.145 pkg/osplan"
+---
+
+The top bar shows how long your Debian or Ubuntu release is supported. When it runs out, an **Upgrade guide** can move the machine to the next release: it checks the machine, prepares and rehearses the upgrade, runs it, and checks the machine after the restart. The guide is a **beta, switched off by default**; nothing changes on the machine until you start a step.
+
+<Warning>
+An upgrade of the operating system has no way back after its point of no return, except a snapshot of the machine. **Take a snapshot first**, back up your apps, and be where you can see the machine's screen when it restarts.
+</Warning>
+
+## Which upgrades
+
+| From | To |
+|---|---|
+| Debian 11 | Debian 12 |
+| Debian 12 | Debian 13 |
+| Ubuntu 22.04 | Ubuntu 24.04 |
+| Ubuntu 24.04 | Ubuntu 26.04 |
+
+- Ubuntu upgrades are offered only while Canonical offers them for your release.
+- The guide works on 64-bit Intel and AMD machines (amd64) only: it has not been proven on ARM.
+- It refuses, among others: a machine in a container (upgrade the host instead), Ubuntu Pro, a desktop system, a system disk on ZFS or encrypted with LUKS, a boot loader other than GRUB, Docker Swarm, a Docker that does not come from Docker's own packages. The readiness report says why.
+
+## See how long your system is supported
+
+The top bar shows a badge such as *System supported until {date}*, *System support ends soon* or *System support ended*. Click it to open the **Operating system** window: it says when security support ends, which release comes next, and opens the upgrade guide.
+
+## Upgrade with the guide
+
+<Steps>
+  <Step title="Check the machine">
+    The guide reads the machine and says whether it can be upgraded (*Can this machine be upgraded?*). The report sorts about fifty-five checks into **Blockers**, **Things to look at** and **Passed**; it changes nothing on the machine. Mend the blockers, then **Check again**.
+  </Step>
+  <Step title="Switch the upgrade on">
+    Click **Switch the upgrade on**, then **Switch on**. This only lets you start the next steps.
+  </Step>
+  <Step title="Bring the current release up to date">
+    The guide updates the packages of the release you run first. Take your snapshot before this step.
+  </Step>
+  <Step title="Prepare the plan">
+    It works out what apt would do to upgrade, with the machine unchanged. This takes a few minutes.
+  </Step>
+  <Step title="Rehearse (recommended)">
+    **Rehearse** runs the half of the upgrade that can be undone (checks, the sources of the next release, the download of the packages) and then puts everything back. Do not run apt or restart the machine meanwhile.
+  </Step>
+  <Step title="Start the upgrade">
+    Type the name of the machine, tick every box (a snapshot taken, console access and a backup, ready to reinstall, no restart or apt while it works), then click **Start the upgrade**. Backups and automatic updates are held while it runs.
+  </Step>
+  <Step title="Restart and check">
+    When the upgrade is done, click **Restart now**. ReCasaOS never restarts the machine by itself. The machine is away for a few minutes; the page goes on by itself when it is back, checks the machine and says *Upgrade done*.
+  </Step>
+</Steps>
+
+## Optional modules and virtual machines
+
+Optional modules are paused during the upgrade and started again after it. With the `virt` module, the virtual machines are shut down first, and the ones that were running are started again. A module that cannot get ready stops the upgrade before anything is changed: update it to its latest version, or remove it, then try again.
+
+## GRUB set on a RAID array
+
+If the report says *GRUB is set to be written to something that is not a disk, such as a RAID array*, the upgrade would fail after its point of no return. Choose the disks the machine starts from, then check again:
+
+```bash
+sudo dpkg-reconfigure grub-pc
+```
+
+## How it was checked
+
+Each upgrade path is run end to end in CI on a virtual machine, including failures in the middle of the upgrade: Debian 11 → 12 and 12 → 13 (runs [39151928207](https://github.com/ReCasaOS/CasaOS-Install/actions/runs/39151928207), [42475572832](https://github.com/ReCasaOS/CasaOS-Install/actions/runs/42475572832), [42478316704](https://github.com/ReCasaOS/CasaOS-Install/actions/runs/42478316704)), Ubuntu 22.04 → 24.04 ([42624706117](https://github.com/ReCasaOS/CasaOS-Install/actions/runs/42624706117)) and 24.04 → 26.04 ([42573083461](https://github.com/ReCasaOS/CasaOS-Install/actions/runs/42573083461)).

@@ -1,0 +1,12 @@
+---
+title: "The old dashboard still shows after an update"
+description: "On a box running CasaMOD, CasaMOD put the old page back after each update. Fixed in v0.5.258."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/pull/476 in v0.5.258 (not yet tried on a real CasaMOD box); https://github.com/ReCasaOS/CasaOS/issues/82"
+---
+
+**Fixed in v0.5.258**, for boxes running CasaMOD. CasaMOD keeps a copy of the dashboard's page from its first start and puts it back each time it starts, so after an update the browser kept loading the old dashboard. Since v0.5.258 the installer refreshes that copy after an update and restarts the CasaMOD container.
+
+If you run CasaMOD and still see the old dashboard after updating to v0.5.258 or later, reload the page without the cache (Ctrl+Shift+R), then open an issue. Issue: [#82](https://github.com/ReCasaOS/CasaOS/issues/82).

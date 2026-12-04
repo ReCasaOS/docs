@@ -1,0 +1,22 @@
+---
+title: "The time is wrong in the dashboard or for backups"
+description: "The clock shows your browser's time; backup schedules follow the box's time zone since v0.5.134."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/136 (CasaOS-AppManagement#63, v0.5.134); https://github.com/ReCasaOS/CasaOS/issues/165 (closed, not planned: browser time)"
+---
+
+## The clock on the home page is wrong
+
+The clock shows your **browser's** time, not the box's. Browsers that hide your time zone (Firefox with `privacy.resistFingerprinting`, LibreWolf and similar) show UTC everywhere. Allow your time zone for the dashboard's address, or open it in another browser. Issue: [#165](https://github.com/ReCasaOS/CasaOS/issues/165).
+
+## A backup runs at the wrong hour
+
+**Fixed in v0.5.134.** The app service read the time zone once, when it started: on a box whose time zone was set later (a cloud image starts in UTC), schedules stayed in the old zone. Since v0.5.134, schedules and the *last* and *next* times follow the box's current time zone. Check the box's zone:
+
+```bash
+timedatectl | grep "Time zone"
+```
+
+Issue: [#136](https://github.com/ReCasaOS/CasaOS/issues/136).

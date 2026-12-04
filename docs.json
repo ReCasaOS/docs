@@ -22,6 +22,10 @@
     "href": "https://recasaos.org"
   },
   "favicon": "/favicon.svg",
+  "banner": {
+    "content": "These pages describe ReCasaOS **v0.5.266**. Your box shows its version under Settings, Updates.",
+    "dismissible": true
+  },
   "navbar": {
     "links": [
       {
@@ -37,7 +41,14 @@
     }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp"
+    ]
   },
   "api": {
     "playground": {
@@ -48,7 +59,38 @@
     "groups": [
       {
         "group": "Get started",
-        "pages": ["index"]
+        "pages": [
+          "index",
+          "get-started/what-is-recasaos",
+          "get-started/requirements",
+          "get-started/install",
+          "get-started/first-steps",
+          "get-started/update",
+          "get-started/switch-from-casaos",
+          "get-started/uninstall"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/index",
+          "troubleshooting/collect-logs",
+          "troubleshooting/app-unhealthy",
+          "troubleshooting/app-restarts",
+          "troubleshooting/registry-unreachable",
+          "troubleshooting/app-opens-wrong-address",
+          "troubleshooting/ghost-containers",
+          "troubleshooting/data-empty-after-update",
+          "troubleshooting/storage-card-empty",
+          "troubleshooting/wrong-time",
+          "troubleshooting/old-dashboard-after-update"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "faq"
+        ]
       }
     ]
   }

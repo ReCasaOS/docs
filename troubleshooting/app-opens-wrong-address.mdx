@@ -1,0 +1,16 @@
+---
+title: "An app opens on the wrong address, or says Unauthorized"
+description: "qBittorrent refused a page opened from the dashboard (fixed in v0.5.209); an app with a hostname got a guessed port added (fixed in v0.5.148)."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/202 (CasaOS-UI#253, v0.5.209); https://github.com/ReCasaOS/CasaOS/issues/151 (CasaOS-AppManagement#67, CasaOS-UI#194, v0.5.148)"
+---
+
+## qBittorrent says Unauthorized
+
+**Fixed in v0.5.209.** qBittorrent 4 refuses a page opened from another site, and a click on its tile told it the dashboard's address. Since v0.5.209 the tile no longer does. If it still happens after an update, check that the app's published port is the port of qBittorrent's web interface. Issue: [ReCasaOS/CasaOS#202](https://github.com/ReCasaOS/CasaOS/issues/202).
+
+## An app behind a reverse proxy opens with a port added
+
+**Fixed in v0.5.148.** An app with a hostname set (for an app behind a reverse proxy) opened at that hostname with a guessed port added, or the dashboard said it had no web interface to open. Since v0.5.148 a hostname alone is enough, and no port is added to it. Issue: [ReCasaOS/CasaOS#151](https://github.com/ReCasaOS/CasaOS/issues/151).

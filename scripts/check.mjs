@@ -7,8 +7,11 @@ import { pathToFileURL } from 'node:url';
 
 const LEVELS = new Set(['stub', 'docker', 'vm', 'ci', 'box', 'code']);
 const REQUIRED = ['title', 'description', 'proof', 'proofVersion', 'proofDate', 'proofRef'];
-const SKIP = new Set(['node_modules', '.git', 'snippets', 'scripts', '.superpowers']);
+// pending/ holds pages not yet walked on the stub: not published (.mintignore), not checked.
+const SKIP = new Set(['node_modules', '.git', 'snippets', 'scripts', '.superpowers', 'pending']);
 const BUILT_IN_FORBIDDEN = ['without any problem'];
+// The switch page names no upstream maintainer (owner's rule); other pages may, e.g. "Not affiliated with IceWhale".
+const PAGE_FORBIDDEN = { 'get-started/switch-from-casaos.mdx': ['icewhale', 'alvins82'] };
 
 function navPages(node, out = []) {
   if (Array.isArray(node)) node.forEach((n) => navPages(n, out));
@@ -61,7 +64,7 @@ export function checkSite(root, forbidden = []) {
     if (meta.proofVersion && !/^v\d+\.\d+\.\d+$/.test(meta.proofVersion)) errors.push(`${file}: proofVersion '${meta.proofVersion}' is not vX.Y.Z`);
     if (meta.proofDate && !/^\d{4}-\d{2}-\d{2}$/.test(meta.proofDate)) errors.push(`${file}: proofDate '${meta.proofDate}' is not YYYY-MM-DD`);
     const lower = text.toLowerCase();
-    for (const word of words) if (lower.includes(word)) errors.push(`${file}: forbidden text '${word}'`);
+    for (const word of [...words, ...(PAGE_FORBIDDEN[file] || [])]) if (lower.includes(word)) errors.push(`${file}: forbidden text '${word}'`);
   }
   return errors;
 }
