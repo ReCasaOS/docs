@@ -90,6 +90,19 @@
         ]
       },
       {
+        "group": "Accounts and security",
+        "pages": [
+          "security/verify-the-installer",
+          "security/report-a-vulnerability"
+        ]
+      },
+      {
+        "group": "Modules",
+        "pages": [
+          "modules/write-a-module"
+        ]
+      },
+      {
         "group": "Troubleshooting",
         "pages": [
           "troubleshooting/index",

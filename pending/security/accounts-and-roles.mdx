@@ -1,0 +1,39 @@
+---
+title: "Accounts and what each one sees"
+description: "The owner creates accounts and chooses, for each, the parts of the dashboard it reads, its Files folders and its network access; apps can be hidden per account."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 AccountsModal.vue, AppVisibility.vue, AccountPanel.vue"
+---
+
+The first account of a box is its **owner**: it reads and changes everything. The owner can create other **accounts**, which read only what the owner gives them. **Settings**, **System**, **Accounts**, **Configure** (owner only).
+
+## Create an account
+
+Under **New account**, give a **Username** and a **Password** (6 characters at least), then **Create**. A new account reads nothing until you tick what it may see.
+
+## What an account sees
+
+For each account, tick the parts of the dashboard it reads:
+
+| Part | What the account sees |
+|---|---|
+| **Storage** | the disks and their health, RAID, SnapRAID and ZFS, on the new dashboard |
+| **Virtual Machines** | the virtual machines and their state, and their statistics. No console, no change. |
+| **Backups** | the last backup of each app, and the backups card. No restore, no keys. |
+| **Fleet** | the boxes of the fleet and whether they are online. No access to the boxes. |
+| **System** | the load, memory, network and disk space of the box, and its statistics |
+
+- **Folders in Files**: **Add a folder**, each with **Read** or **Read and write**. Without a folder, Files stays closed to the account.
+- **Network shares**: **Give network access** lets the account open its folders over the network with its own password.
+
+Only the owner changes the box: installs, settings, restarts. An account that tries gets *You do not have the right to do this.*
+
+## Hide apps
+
+In an app's **Settings**, tab **Visibility**: tick **Hidden for {name}** to hide it from an account, or **Hide from the dashboard** to hide it from every account, yours included (the app keeps running).
+
+## Delete an account
+
+**Delete {name}**: its apps and files stay.

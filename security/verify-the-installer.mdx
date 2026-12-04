@@ -1,0 +1,23 @@
+---
+title: "Verify the installer"
+description: "Each release signs install.sh, and the box checks that signature before it runs an update; you can check the release's provenance with gh attestation verify."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (VM legs: Check the published installer's signature); CasaOS-Install docs/installer-signing.md at v0.5.265"
+---
+
+Each ReCasaOS release signs its `install.sh` with an Ed25519 key; the signature is published beside it as `install.sh.sig`. The box's core runs a downloaded installer only if the signature is good, made by a key it trusts, and the script announces the release it expects. Every package the installer then downloads is checked against a SHA-256 digest before it is unpacked.
+
+## Check the provenance yourself
+
+Each published file comes with a GitHub attestation of where and how it was built. With the GitHub CLI:
+
+```bash
+curl -fsSLO https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh
+gh attestation verify install.sh -R ReCasaOS/CasaOS-Install
+```
+
+The public key that checks `install.sh.sig` is `release/installer-signing.pub` in the [installer repository](https://github.com/ReCasaOS/CasaOS-Install). The full description, keys included, is in [docs/installer-signing.md](https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/installer-signing.md).
+
+Docker and tailscale are the exceptions: they come from their own repositories, and apt verifies them against their own keys.
