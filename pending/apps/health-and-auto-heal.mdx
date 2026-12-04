@@ -1,0 +1,16 @@
+---
+title: "Health checks and auto-heal"
+description: "An app's health check says whether it works. Starting up and Unhealthy show on its tile; ReCasaOS can restart an unhealthy app for you."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 containerSummary.js, ContainersTab.vue, TopBar.vue (auto-heal switch)"
+---
+
+Many images define a **health check**: a command Docker runs regularly to know whether the app works. The tile shows *Starting up* while the first checks run, and *Unhealthy* when they keep failing. A healthy app, or an app without a check, shows nothing.
+
+To see why, open the app's **Containers** and click the health chip: the check's command, how often it runs, and its last results. See also [An app says Unhealthy](/troubleshooting/app-unhealthy).
+
+## Restart unhealthy apps automatically
+
+**Settings**, **System**, **Restart an unhealthy app automatically** (owner only): an app whose health check fails for 5 minutes is restarted, 3 times at most in 6 hours. You get an alert each time.

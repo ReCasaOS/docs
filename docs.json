@@ -71,6 +71,25 @@
         ]
       },
       {
+        "group": "Backups and restore",
+        "pages": [
+          "backups/how-backups-work"
+        ]
+      },
+      {
+        "group": "Storage and files",
+        "pages": [
+          "storage/lvm"
+        ]
+      },
+      {
+        "group": "The dashboard",
+        "pages": [
+          "dashboard/classic-and-new",
+          "dashboard/api-widgets"
+        ]
+      },
+      {
         "group": "Troubleshooting",
         "pages": [
           "troubleshooting/index",

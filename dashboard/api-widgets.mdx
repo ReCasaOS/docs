@@ -1,0 +1,40 @@
+---
+title: "API widgets"
+description: "Turn any address that answers JSON into a card of your home page, without code: Settings, API widgets, Add a widget, Test, click the values to show, Save."
+proof: "stub, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 ApiWidgetsModal.vue and ApiWidgetEditor.vue; the five steps walked on the stub (CasaOS-UI main 2696f350) on 2026-12-03; reference: CasaOS-Install docs/widgets.md at v0.5.265"
+---
+
+An API widget is a card the box fills by reading an address you choose: an app's API, a sensor, anything that answers JSON. You build it by clicking values, without code.
+
+<Steps>
+  <Step title="Add a widget">
+    **Settings**, **System**, **API widgets**, **Configure**, then **Add a widget**.
+  </Step>
+  <Step title="Say what to read">
+    Give a **Name**, a **Base address** and a **Path**. Add **Headers**, **Query parameters** or **Basic authentication** if the service needs them; turn on **Secret** for a key or a token.
+  </Step>
+  <Step title="Test">
+    **Test** makes the box read the address once and show the **Answer** as a tree. Nothing is saved yet.
+  </Step>
+  <Step title="Click the values to show">
+    Each click adds a row, with its label, unit, an optional bar and up to three colour rules. **Preview** shows the card.
+  </Step>
+  <Step title="Save">
+    The card appears on your home page.
+  </Step>
+</Steps>
+
+## Secrets
+
+A secret stays on the box: it is never shown again and never goes into an exported recipe. If you change the address or the request, type every secret again: a saved secret is only ever sent to the address it was typed for.
+
+## Share a recipe
+
+**Export** saves the widget as a `.recasaos-widget.json` file: the recipe only, without its address or its secrets. Check the fixed texts it lists before you share it. **Import a recipe** builds a widget from such a file; nothing is sent before you press **Test**.
+
+## Limits
+
+12 widgets per box, 8 rows (or 4 large figures) per card, a refresh between 60 and 3,600 seconds (300 by default), a recipe of 16 KiB at most. The full reference is in [docs/widgets.md](https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/widgets.md).

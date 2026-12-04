@@ -1,0 +1,27 @@
+---
+title: "How backups work"
+description: "Backups copy an app's data, or the box's own settings, to a destination you choose: on demand or on a schedule, optionally encrypted, with a history and a restore."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup destination, and the daemon answers for it; A backup of it, through rclone, found on disk; A retention on demand); labels from CasaOS-UI v0.4.277"
+---
+
+A backup copies an app's data (the folders it mounts, and its compose file) or the box's own settings to a **destination**: a cloud bucket, a server, a NAS or a cloud drive. You run backups by hand or on a schedule, keep as many as you choose, and restore them from the same window.
+
+Everything starts in **Settings**, **System**, **Backup destinations**, **Configure**. The *Backups* window has five tabs: **Running**, **Destinations**, **Schedules**, **Left out** and **History**. On the new dashboard, the *Backups* card opens it too.
+
+## A copy you can restore
+
+- By default **the app is stopped while it is copied** and started again afterwards, whatever happens: copying a database while it writes gives a backup that looks fine and does not restore. You can turn this off per backup (*Stop the app while it is copied*) or per schedule (*Stop the apps during the copy*).
+- Backups run **one after the other**. One asked for while another runs waits its turn; the **Running** tab shows what is copied now and what waits.
+- A **scheduled** backup that failed is said at the top of the dashboard the next time you open it: *Scheduled backup of {app} to {destination} failed*. A later success clears it.
+- The **History** tab keeps the last few hundred runs, failures included.
+
+## What a backup does not hold
+
+- The files of your own folders (Documents, Media…) unless an app mounts them.
+- The folders listed in the **Left out** tab.
+- For the box's own backup: the apps and their data, and the restic passwords. Back the apps up on their own.
+
+Step-by-step pages for destinations, backups and restores come once they have been walked on the dashboard.

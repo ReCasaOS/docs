@@ -1,0 +1,26 @@
+---
+title: "Free space: Docker cleanup"
+description: "Free the space apps leave behind: old versions, build cache, unused images and volumes, folders of removed apps."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 DockerCleanupModal.vue, widgets/Disks.vue"
+---
+
+**Settings**, **System**, **Docker cleanup**, **Open** (owner only) lists what apps left on the disk. Installed apps are never touched, stopped ones included.
+
+| Section | What it frees |
+|---|---|
+| **Old app versions** | the images an update replaced. **Free up**. |
+| **Build cache** | what speeds up builds of apps from git; the next build is slower. **Free up**. |
+| **Images of no installed app** | images no container uses; an app that needs one downloads it again. Tick, then delete. |
+| **Volumes of no installed app** | volumes no container uses, which can hold data you kept when you removed an app. Tick, then delete. |
+| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. |
+
+<Warning>
+A deleted volume cannot be recovered, and is in no backup made after its app was removed.
+</Warning>
+
+**Clean up every week** (off by default) frees the old versions and the build cache every Sunday at 4 in the morning. Images and volumes are only ever deleted here, after a list.
+
+The *Storage* widget also shows *Old app versions* with a **Free up** button.

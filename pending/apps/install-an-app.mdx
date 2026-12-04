@@ -1,0 +1,33 @@
+---
+title: "Install an app"
+description: "Click the App Store icon, pick an app and click Install; or install your own compose file with Install a customized app."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: The store, on the ReCasaOS catalogue; An app, from a compose file); labels from CasaOS-UI v0.4.277 AppPanel.vue, ImportPanel.vue, AppSection.vue"
+---
+
+Click the **App Store** icon on your home page (the icon, not its name), find an app, and click **Install**. To install an app the store does not have, use **Install a customized app** in the **+** menu of the app grid.
+
+## From the App Store
+
+1. Click the **App Store** icon. The store lists *Featured Apps* and every app; **Search an app...** filters them.
+2. Click **Install** on an app. An app that does not run on your machine's processor cannot be installed.
+3. The first time, choose the **App installation location**: a storage with enough space and a stable connection. It cannot be changed afterwards.
+4. The install shows its progress; the app's tile then appears on your home page.
+
+To get more apps, add a store: see [App stores](/apps/app-stores).
+
+## Your own compose file
+
+In the **+** menu of the app grid, **Install a customized app**, then **Import**:
+
+- Paste or drop a **Compose file** (`.yml` or `.yaml`), and optionally its **.env**.
+- **Submit** fills the install form from the file, where you can change ports, volumes and limits, then **Install**.
+- **Install as written** skips the form and installs the file exactly as it is. A file without a top-level `name` asks for an **App name** (lowercase letters, digits, `-` and `_`).
+
+A compose file can also be edited after install: see [Compose and .env](/apps/compose).
+
+## Variables for every app
+
+**Settings**, **System**, **Global variables**, **Configure** (owner only): **Add a variable** with a **Name** and a **Value**, such as an API key. Every app of the box receives it; an app that sets a variable of the same name keeps its own. A change restarts the running apps.
