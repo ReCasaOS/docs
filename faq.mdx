@@ -1,0 +1,76 @@
+---
+title: "FAQ"
+description: "Short answers: price, CasaOS, ARM, Docker, the anonymous statistics and where to ask for help."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Statistics are off after an install with --no-telemetry; Statistics reach a local capture server, never PostHog); README of CasaOS-Install at v0.5.265"
+---
+
+<AccordionGroup>
+  <Accordion title="Is ReCasaOS free?">
+    Yes. ReCasaOS is open source: the CasaOS components are published under the Apache License 2.0, and the source is on [GitHub](https://github.com/ReCasaOS). You can [support the project on Ko-fi](https://ko-fi.com/recasaos).
+  </Accordion>
+
+  <Accordion title="How is it related to CasaOS?">
+    ReCasaOS is a maintained release of CasaOS, made after upstream CasaOS stopped shipping in 2025. It is independent: it is not produced, endorsed or supported by IceWhale. A box that runs CasaOS becomes ReCasaOS in place with the [install command](/get-started/install).
+  </Accordion>
+
+  <Accordion title="Does it run on ARM and on a Raspberry Pi?">
+    ReCasaOS installs on arm64 and arm/v7. Each release is tested on Ubuntu 22.04 arm64, which stands in for a Raspberry Pi, and on Armbian arm64. Raspberry Pi OS itself is not tested at every release yet; on Raspberry Pi OS 32-bit, Docker 28 is the newest that works. See [Requirements](/get-started/requirements).
+  </Accordion>
+
+  <Accordion title="Does ReCasaOS update Docker?">
+    No. The installer installs Docker only on a machine that has none, and never changes a Docker that is already there. The dashboard's *System packages* update leaves Docker out, because updating Docker restarts it and stops every container until it is back. See [Docker](/get-started/requirements#docker).
+  </Accordion>
+
+  <Accordion title="Does ReCasaOS send any data?">
+    Yes: **anonymous statistics, on by default**, so the maintainers know how many boxes run, which release they run, how fast they update and on what hardware. The installer says so at the end of every install and update, and the dashboard shows a notice once.
+
+    **Who receives them.** PostHog Cloud, in its EU region. The ReCasaOS core sends them; the dashboard sends nothing.
+
+    **When.** Two events: `heartbeat`, at most once every three hours, and `version_changed`, once after an install or an update. A send that fails waits for the next check; nothing is queued.
+
+    **Which box.** A random identifier made on first use and kept in `/var/lib/casaos/telemetry.json` (readable by root only). It derives from nothing on the machine.
+
+    **What is sent.** In the dashboard, **Settings**, then **Anonymous usage statistics**, **See what is sent** shows the exact values your box would send.
+
+    | Property | Example |
+    |---|---|
+    | `distribution` | `v0.5.265`, the ReCasaOS release |
+    | `previous_distribution` | the release an update replaced, `new` or `upstream` (only on `version_changed`) |
+    | `core` | the version of the core service |
+    | `arch` | `amd64`, `arm64`, `arm-7` |
+    | `os` | `ubuntu 24.04`, `debian 12` |
+    | `os_variant` | `raspberrypi`, `armbian`, `dietpi`, `proxmox`, `openmediavault`, `truenas`… or `none` |
+    | `kernel` | `6.8` |
+    | `virtualization` | `none`, `kvm`, `lxc`, `wsl` |
+    | `model` | `Raspberry Pi 5 Model B Rev 1.0`, `ZimaBoard` |
+    | `docker` | `28.3.1` |
+    | `cpu_cores` | `4` |
+    | `ram_gb` | `8`, rounded to 1, 2, 4, 8, 16, 32, 64 or `128+` |
+    | `disks` | `3`, the number of physical disks |
+    | `storage_tb` | `4-8`, the total size of the disks, in ranges |
+    | `raid` | `true` when a software RAID array is active |
+
+    PostHog derives the country from the address an event comes from; the project discards the address and keeps only the country and the continent.
+
+    **Never sent:** IP address, hostname, MAC address, serial numbers, disk names, labels or paths, installed apps, user accounts, anything about your local network.
+
+    **Turn them off**, in any one of these ways. An update never turns them back on.
+
+    - In the dashboard: the **Anonymous usage statistics** switch in **Settings**. It takes effect at once.
+    - At install or update: add `--no-telemetry`.
+
+      ```bash
+      curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash -s -- --no-telemetry
+      ```
+    - By hand: stop the core (`sudo systemctl stop casaos`), set `"enabled": false` in `/var/lib/casaos/telemetry.json` (or create the file with `{"enabled": false}`), then start it again (`sudo systemctl start casaos`).
+
+    The full list, with where each value comes from, is in the [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics).
+  </Accordion>
+
+  <Accordion title="Where do I ask for help?">
+    Search these pages first (Ctrl K). Then open an issue in [ReCasaOS/CasaOS](https://github.com/ReCasaOS/CasaOS/issues), with the steps that lead to the problem and the logs it asks for. Do not report ReCasaOS problems to IceWhale.
+  </Accordion>
+</AccordionGroup>

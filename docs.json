@@ -60,6 +60,10 @@
           "get-started/first-steps",
           "get-started/update"
         ]
+      },
+      {
+        "group": "Help",
+        "pages": ["faq"]
       }
     ]
   }
