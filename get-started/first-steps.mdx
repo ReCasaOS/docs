@@ -4,7 +4,7 @@ description: "Sign in, find your way around the home page and the settings panel
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English; sign-in labels read in src/views/Login.vue at that commit"
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue"
 ---
 
 Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
@@ -16,12 +16,11 @@ Open your box's address in a browser and sign in with the account you created at
     The address the installer printed, such as `http://192.168.1.20`.
   </Step>
   <Step title="Sign in">
-    The page says *Welcome back to ReCasaOS*. Type your **Username** and **Password**, then click **Login**.
-  </Step>
-  <Step title="If two-factor authentication is on">
-    Type the **Authentication code** from your app and click **Verify**. Lost your phone? Click **Use a recovery code instead**.
+    Type your **Username** and **Password**, then click **Login**.
   </Step>
 </Steps>
+
+If two-factor authentication is on for your account, the box then asks for the code from your authenticator app.
 
 ## The home page
 
