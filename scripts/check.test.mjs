@@ -36,3 +36,5 @@ test('upstream name on the switch page', () =>
   assert.ok(checkSite(fx('switch-names')).includes("get-started/switch-from-casaos.mdx: forbidden text 'icewhale'")));
 
 test('upstream name allowed elsewhere', () => assert.deepEqual(checkSite(fx('icewhale-elsewhere')), []));
+
+test('pages waiting in pending/ are neither checked nor orphans', () => assert.deepEqual(checkSite(fx('pending-skipped')), []));
