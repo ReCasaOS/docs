@@ -1,0 +1,13 @@
+---
+title: "Use a stack you started yourself"
+description: "A stack you started with docker compose up shows as an app: its settings and .env can be saved from the dashboard."
+proof: "ci, code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A stack started by hand, built from a Dockerfile); CasaOS-UI v0.4.277 AppCard.vue, ContainerDetailPanel.vue"
+---
+
+A compose stack you started by hand (`docker compose up`, built from a Dockerfile, with an override file or a relative `env_file`) appears in the app grid like any app. Its settings and `.env` can be read and saved from the dashboard; saving recreates it from its files.
+
+- A container that was not started from compose shows **Import to CasaOS**: click it to make it an app.
+- A stack whose compose file ReCasaOS cannot read is shown with the reason on its tile; it is not managed until the file loads.

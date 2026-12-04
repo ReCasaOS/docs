@@ -1,0 +1,31 @@
+---
+title: "App settings"
+description: "Open an app's Settings: image and tag, address, ports, volumes, environment, resources and restart policy; and, for the owner, who sees it."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue"
+---
+
+Open the app's menu, **Settings**. The **Settings** tab has one card per service:
+
+| Card | What it sets |
+|---|---|
+| **Image** | the **Docker Image** and its **Tag**; newer tags are listed |
+| **General** | name, icon, and the **Web UI** address: `http://` or `https://`, a hostname (for an app behind a reverse proxy), the **Port** and a path |
+| **Network** | the network and the **Ports** (*Host*, *Container*, *Protocol*) |
+| **Volumes** | the folders and volumes the app mounts |
+| **Environment** | environment variables and labels |
+| **Devices and command** | devices and the container command |
+| **Resources** | **Privileged**, **Memory Limit**, **CPU Limit**, **CPU Shares** |
+| **Container** | **Restart Policy** (`no`, `on-failure`, `always`, `unless-stopped`), capabilities, container name |
+
+Click **Save**: the app is recreated with the new settings.
+
+<Note>
+Choosing a newer major version in **Tag** can change how the app works: read its release notes first.
+</Note>
+
+## Who sees the app
+
+The **Visibility** tab (owner only): **Hide from the dashboard** hides it for every account, yours included (it keeps running), or tick **Hidden for {name}** for some accounts.

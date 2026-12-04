@@ -62,6 +62,21 @@
         ]
       },
       {
+        "group": "Apps",
+        "pages": [
+          "apps/install-an-app",
+          "apps/app-stores",
+          "apps/compose",
+          "apps/adopt-a-stack",
+          "apps/apps-from-git",
+          "apps/update-apps",
+          "apps/app-settings",
+          "apps/containers",
+          "apps/health-and-auto-heal",
+          "apps/clean-up-docker"
+        ]
+      },
+      {
         "group": "Backups and restore",
         "pages": [
           "backups/how-backups-work",

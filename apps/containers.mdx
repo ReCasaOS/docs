@@ -1,0 +1,18 @@
+---
+title: "An app's containers: logs, terminal and files"
+description: "The app's menu, Containers, lists its containers with their state; open the logs, a terminal or the files of each."
+proof: "code"
+proofVersion: v0.5.265
+proofDate: 2026-12-04
+proofRef: "CasaOS-UI v0.4.277 ContainersTab.vue, ContainerFiles.vue"
+---
+
+Open the app's menu, **Containers**: one card per container of the app, as Docker sees it now, with its state, health, processor and memory use, published ports and image. Each has three buttons:
+
+- **Logs**: what the container prints.
+- **Terminal**: a shell inside the container (running containers only).
+- **Files**: the files inside the container (running containers only). You can open, edit, download, upload, create and delete files.
+
+<Warning>
+A folder that is not a volume lives in the container itself: what it holds is lost when the app is updated or recreated. The Files view says which folders are on a volume.
+</Warning>
