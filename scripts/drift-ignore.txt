@@ -55,7 +55,6 @@ The left column.
 The system disk is missing from the Storage card
 The top bar.
 Turn them off
-v0.5.266
 Virtual machines and statistics.
 WebDAV
 What is sent.
