@@ -1,0 +1,40 @@
+name: drift
+
+# Every Monday: do the pages still match the dashboard of the latest ReCasaOS release?
+# Opens (or updates) one "Docs drift" issue when they do not, closes it once they do again.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The drift check's own tests
+        run: node --test scripts/drift.test.mjs
+      - name: Compare the pages with the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/drift.mjs . > drift.md
+          code=$?
+          set -e
+          cat drift.md
+          [ "${code}" -le 1 ] || exit "${code}"
+          open="$(gh issue list --state open --search 'in:title "Docs drift"' --json number --jq '.[0].number // empty')"
+          if [ "${code}" = 1 ]; then
+            if [ -n "${open}" ]; then gh issue edit "${open}" --body-file drift.md
+            else gh issue create --title 'Docs drift' --body-file drift.md; fi
+          elif [ -n "${open}" ]; then
+            gh issue close "${open}" --comment 'The pages match the latest release again.'
+          fi

@@ -28,6 +28,12 @@ npx -y mint@4.3.134 dev
 
 `node scripts/check.mjs .` checks these rules; the CI runs it with `node --test scripts/check.test.mjs` and `mint validate`.
 
+## Keeping the pages current
+
+- **Every release.** Each release section of the [CasaOS-Install changelog](https://github.com/ReCasaOS/CasaOS-Install/blob/main/CHANGELOG.md) carries a `Docs:` line: the pull request here that follows the release, or `Docs: none, …` with the reason no reader sees a difference. A release pull request without one fails its check.
+- **Every Monday.** `.github/workflows/drift.yml` runs `node scripts/drift.mjs .`: every bold text of the pages is looked up in the English strings of the CasaOS-UI that the latest release ships. A label the dashboard no longer shows, a page proven more than 30 releases ago, or a banner more than 10 releases behind opens (or updates) a **Docs drift** issue; walk those pages again on the stub. Bold text that was never a label goes in `scripts/drift-ignore.txt`.
+- **Every month.** Read the questions the site's assistant could not answer, in the Mintlify dashboard, and write the missing answers.
+
 ## Licence
 
 Apache-2.0, like ReCasaOS.
