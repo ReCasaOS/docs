@@ -9,6 +9,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps and services print.
 
+<Frame caption="The Logs app: apps on the left, filters and the lines on the right.">
+  <img src="/images/alerts/logs-window.png" alt="Logs window: Jellyfin and Other containers on the left; Search the logs, Regex, All streams, All levels and Live; Pause, Now, Download, Clear and Time: Full; log lines with WARN and ERROR badges" />
+</Frame>
+
 - **Search the logs** (or a **Regex**), choose the stream, the level (**Warnings and errors**, **Errors only**) and the period (**Live**, last hour, 24 hours, 7 days, or a custom range).
 - **Pause** stops the live view; **Download** saves what is shown.
 - Warnings and errors carry a badge. **Time** shows full, short or no time on each line.
@@ -17,5 +21,9 @@ The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps
 ## Keep them
 
 **Settings**, **System**, **Logs**, **Configure**: **Retention (days)** (7 by default) and **Size cap (MB)** (2048 by default). **Other containers** also follows containers started outside ReCasaOS. The logs are kept under `/DATA/AppData/casaos/logs`.
+
+<Frame caption="The Logs settings window.">
+  <img src="/images/alerts/logs-settings.png" alt="Logs settings window: Retention (days) 7, Size cap (MB) 2048 with a usage bar, Other containers tick box, Used (MB), Oldest line and Path, Close and Save" />
+</Frame>
 
 To send logs with a bug report, see [Collect logs for a bug report](/troubleshooting/collect-logs).

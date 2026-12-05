@@ -13,11 +13,19 @@ Several boxes can be seen and driven from one of them, the **master**. The maste
 
 **Settings**, **System**, **Fleet**, **Configure**: choose **This box is the master**, keep the official relay (or type your own), then **Enable**. The master adds itself to its fleet.
 
+<Frame caption="The Fleet window with This box is the master chosen, before Enable.">
+  <img src="/images/fleet/fleet-master-form.png" alt="Fleet window: None, This box is the master (selected), This box joins a fleet; Relay server field with https://relay.recasaos.org, Advanced settings switch, Enable button" />
+</Frame>
+
 ## Add a box
 
 <Steps>
   <Step title="On the master">
     **Open the Fleet page**, tab **Overview**, **Add a box**: give it a **Name**, then **Add**. Copy the **Enrolment code**: it is shown once.
+
+    <Frame caption="The code to copy into the other box.">
+      <img src="/images/fleet/fleet-add-box-code.png" alt="Add a box window: Copy this code into the box's settings. It is shown once. Enrolment code field with a Copy button, Close button" />
+    </Frame>
   </Step>
   <Step title="On the other box">
     **Settings**, **System**, **Fleet**, **Configure**: choose **This box joins a fleet**, **Paste the enrolment code**, then **Join**. It shows *Connected since…* once the master accepts it.
@@ -32,6 +40,10 @@ On the master, **Open the Fleet page** (or the *Fleet* card on the home page). I
 - **Containers** and **Virtual Machines** of every box.
 - **Updates**: update boxes from the master; each goes offline for a few minutes and comes back with its new version. The master is updated from its own settings.
 - **Backups**: see [the backups of every server](/backups/fleet-backups).
+
+<Frame caption="The Overview tab: one card per box, with its status, version and use.">
+  <img src="/images/fleet/fleet-overview.png" alt="Fleet page with tabs Overview, Containers, Virtual Machines, Updates, Backups; totals for Boxes, Applications, Virtual Machines and Updates; filters All, Online, Offline, To update; Add a box button; cards for the boxes Cabin and Home" />
+</Frame>
 
 ## Leave or end a fleet
 

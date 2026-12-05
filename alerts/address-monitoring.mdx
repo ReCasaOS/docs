@@ -11,6 +11,10 @@ proofRef: "CasaOS-UI v0.4.278 (commit 1d28bd12) MonitorsModal.vue; CHANGELOG v0.
 
 Open **Settings**, **Address monitoring**, **Configure** (owner only), then **Add an address**: a **Name** and the **Address to watch** (starting with `http://` or `https://`), then **Save**. Tick **Accept a self-signed certificate** for an address with a certificate of its own.
 
+<Frame caption="The window with the add form open under the watched addresses.">
+  <img src="/images/alerts/address-monitoring-add.png" alt="Address monitoring window: Immich, Site vitrine and Vaultwarden with their status, Edit and Delete; below, the form with Name, Address to watch, Accept a self-signed certificate, Save and Cancel" />
+</Frame>
+
 - The box asks each address every minute, dashboard open or not. An answer in the 2xx or 3xx range counts as up.
 - After three failed reads in a row, an alert is sent (category *An address the box watches stops answering*), and another when it answers again. Add a [channel](/alerts/alerts) to receive them.
 - Watch an app of this box by the box's address on the network, not by `localhost`.

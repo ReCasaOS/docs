@@ -17,6 +17,10 @@ SnapRAID merges several drives into one storage and keeps a drive that can rebui
   </Step>
   <Step title="Choose the drives">
     Tick the **Drives to merge**, and the **Drive that protects them** (the biggest remaining drive is suggested). Blank drives are marked *Will be erased*.
+
+    <Frame caption="The Create a SnapRAID storage window.">
+      <img src="/images/storage/snapraid-create.png" alt="The Create a SnapRAID storage window: Drives to merge (Data2, Data1, and two blank drives marked Will be erased), Drive that protects them, a Folder field set to /media/Pool, and the buttons Cancel and Create and protect" />
+    </Frame>
   </Step>
   <Step title="Choose the folder">
     `/media/Pool` by default. If you choose `/DATA`, your apps are stopped for a moment.
@@ -36,6 +40,11 @@ On the **Merged Storage** tab, the card **Disk failure protection (SnapRAID)**: 
 
 - The box syncs every day. Files written after the last sync are not protected until the next one. **Sync now** runs it now.
 - A sync that finds many files removed is held back instead of overwriting the parity: check what happened, then **Sync anyway** if it is right.
+
+<Frame caption="The SnapRAID card after a sync was held back.">
+  <img src="/images/storage/snapraid-status.png" alt="The card Disk failure protection (SnapRAID) with the state Sync held back, the parity drive, the last sync, a warning that 52 files were removed with a Sync anyway button, and the buttons Sync now, Look for changes, Check the disks, Repair… and Remove protection" />
+</Frame>
+
 - Nothing is synced while a disk is not mounted where it was set up.
 - **Repair…** brings lost files back from the parity, as they were at the last sync: type the disk's name (such as `d1`) or `all`. A repaired file comes back owned by root and readable by root only.
 - **Remove protection** leaves the disks and their files untouched; the parity files stay on the parity disks until you delete them.

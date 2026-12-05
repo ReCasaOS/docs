@@ -12,6 +12,11 @@ Virtual machines come with the optional `virt` module: install it from the [Modu
 ## Create a virtual machine
 
 1. In **Virtual Machines**, click **+** at the top (*New virtual machine*).
+
+    <Frame caption="The New virtual machine window.">
+      <img src="/images/vms/virtual-machines-new.png" alt="New virtual machine window: Installation image field with Browse… and a download button, Upload an image area, General with Name, Operating system, CPU cores, Memory (GB), Firmware, then Storage & CD, Cancel and Create" />
+    </Frame>
+
 2. **Installation image**: **Browse…** an ISO or a disk image under `/DATA` (put them in `/DATA/VM/iso` with Files), **Upload an image**, or the download icon (*Download from a URL*, with its SHA-256 if the site gives one). Or none, for an empty disk.
 3. **General**: **Name**, **Operating system**, **CPU cores**, **Memory (GB)**, **Firmware** (UEFI or BIOS). **Storage & CD**: disk size and where it is saved. **Network**.
 4. **Start it once it is created**, and **Start it when this machine starts** if it must come back after a power cut. Then **Create**.
@@ -21,6 +26,10 @@ Each virtual machine gets a tile in the app grid, with its state. Click it to op
 ## Manage it
 
 Open it in **Virtual Machines**: **Start**, **Shut down**, **Restart**, **Force off**, and the tabs **General**, **Storage & CD**, **Network & ports**, **USB**, **Shared folders** and **Snapshots**. Processor and memory changes take effect the next time it starts.
+
+<Frame caption="A virtual machine open on its Shared folders tab.">
+  <img src="/images/vms/virtual-machines-shared-folders.png" alt="Virtual Machines window: list of machines Debian and Windows 11; Debian running with Shut down, Restart and Force off; tabs General, Storage & CD, Network & ports, USB, Shared folders, Snapshots; one shared folder media with its fstab line, Remove and Share a folder…" />
+</Frame>
 
 - **Shared folders** (when the module offers it): folders of the box the virtual machine mounts by a tag, as it would a disk. **Share a folder…** adds one; the window gives the line for the VM's `/etc/fstab`. Without `virtiofsd` on the box, the tab says how to install it.
 - **Snapshots**: **Take snapshot** keeps the disks and firmware settings as they are, even with the VM running (it pauses for an instant); memory is not kept. **Go back** and **Delete** need the VM off.

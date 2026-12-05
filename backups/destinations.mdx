@@ -9,6 +9,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 Open **Settings**, **System**, **Backup destinations**, **Configure**, then the **Destinations** tab. Fill in the *New destination* form, then **Save destination**: nothing is sent before you save, and the box then checks that it reaches the destination. **Check** checks it again later (*Reachable, … free*).
 
+<Frame caption="The New destination form, at the bottom of the Destinations tab.">
+  <img src="/images/backups/destinations-form.png" alt="The New destination form: Name, Backend set to S3 (Amazon, Backblaze, Wasabi, MinIO…), Bucket, then the rclone options provider, access_key_id, secret_access_key, region and endpoint" />
+</Frame>
+
 ## Types
 
 | Backend | What it asks |
@@ -46,3 +50,7 @@ Keep the encryption password somewhere else. It cannot be read back, and without
 ## Change or forget a destination
 
 In the row's **Other actions** menu: **Change…** (fill in only what changes; the folder and the encryption stay as they are) or **Forget this destination…** (the box forgets it and its credentials; backups already sent there are not touched).
+
+<Frame caption="The menu at the end of a destination row.">
+  <img src="/images/backups/destinations-actions.png" alt="The Destinations tab with two destinations, Dropbox and S3, each with Check, Restore… and a menu button; the S3 menu is open and lists Keep with restic…, Change… and Forget this destination…" />
+</Frame>

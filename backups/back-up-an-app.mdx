@@ -14,6 +14,10 @@ Open the app's menu on its tile and click **Back up**, or schedule it in the **S
 <Steps>
   <Step title="Open the app's menu, click Back up">
     The *Backup of {name}* window opens.
+
+    <Frame caption="The window opened by Back up, here for Jellyfin.">
+      <img src="/images/backups/back-up-an-app-window.png" alt="The Backup of Jellyfin window: a Destination list, the switch Stop the app while it is copied, a Backups to keep here field, and the buttons Cancel and Back up" />
+    </Frame>
   </Step>
   <Step title="Choose the destination">
     Leave **Stop the app while it is copied** on unless the app must keep running; a database that writes during the copy may not restore.
@@ -29,6 +33,11 @@ Open the app's menu on its tile and click **Back up**, or schedule it in the **S
 ## On a schedule
 
 In the **Schedules** tab, **Add a schedule**:
+
+<Frame caption="A schedule opened in the Schedules tab; Add a schedule and Save are below the list.">
+  <img src="/images/backups/back-up-an-app-schedules.png" alt="The Schedules tab: a schedule reading Every day at 03:00 to S3, with This box and blog ticked under What to back up, and Destination, Frequency (Every day, Every week), Time, Keep and Stop the apps during the copy under When" />
+</Frame>
+
 
 - **What to back up**: **This box** and/or **Applications** (tick them; **All** and **None** tick every app or none).
 - **Destination**, **Frequency** (*Every day* or *Every week*, with the **Weekday**), **Time** (03:00 by default).

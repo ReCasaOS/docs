@@ -13,7 +13,16 @@ A **module** is an optional part of ReCasaOS that lives in its own repository an
 
 **Settings**, under **Updates**, **Modules**, **Manage**. Each module shows its version, who wrote it, and **Install**, **Update** or **Remove**.
 
+<Frame caption="The Modules window.">
+  <img src="/images/modules/modules-window.png" alt="The Modules window: the date of the ReCasaOS catalogue, then Virtual machines (virt), installed, with a newer version, Update and Remove; and MCP (mcp), with Install." />
+</Frame>
+
+
 - **Install** first makes a **plan**, without changing anything: what the install does, what it downloads, the room it takes, and the checks ReCasaOS ran (the module is in the catalogue, fits this system, processor and release, the disk has room, apt changes nothing else). Read it, then **Install the module**.
+
+<Frame caption="The plan of an install, before anything is changed.">
+  <img src="/images/modules/modules-install-plan.png" alt="The Install MCP window: the version, what the install does, the line The 9 checks passed with See the details, and the buttons Cancel and Install the module." />
+</Frame>
 - **Update** shows what the update does; if something fails, the old version is put back.
 - **Remove**: the module stops and its files are deleted. The packages it installed and its data stay.
 

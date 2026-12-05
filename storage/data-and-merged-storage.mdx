@@ -9,10 +9,18 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 Apps keep their data under `/DATA` (in `/DATA/AppData`). With several drives, the **Merged Storage** tab of the [Storage Manager](/storage/storage-manager) merges them into one storage, *CasaOS HD*, seen at `/DATA`: each file lives on one drive, and the merge shows them all together. A merge is mounted again after every restart.
 
+<Frame caption="The Merged Storage tab, with a merge of two drives at /DATA.">
+  <img src="/images/storage/data-and-merged-storage-tab.png" alt="The Merged Storage tab: the card CasaOS HD, mergerfs at /DATA, with a Merge storages button and its two sources, Data2 and Data1, and below it the card Disk failure protection (SnapRAID)" />
+</Frame>
+
 ## Merge storages
 
 1. Format each drive as a storage first: a merge works best with formatted sources.
 2. In **Merged Storage**, click **Merge storages**, tick the **Storages** to merge, then **Submit**. The system storage is always left out.
+
+<Frame caption="The Merge storages window.">
+     <img src="/images/storage/data-and-merged-storage-merge.png" alt="The Merge storages window: the system storage excluded, a Storages list with Data1 and Data2 ticked and Parity not, two warnings, and the buttons Remove merged storage and Submit" />
+   </Frame>
 3. When the merge is `/DATA` and apps are running, *Apps need restart* asks you to **Restart** them.
 
 <Warning>

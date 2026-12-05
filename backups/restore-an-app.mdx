@@ -9,6 +9,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 In the **Destinations** tab of the *Backups* window, click **Restore…** on the destination. The window lists every app it holds, with its backups (newest first). Pick a date, click **Restore**, then confirm with **Restore**.
 
+<Frame caption="The window opened by Restore…, with every app the destination holds.">
+  <img src="/images/backups/restore-an-app-window.png" alt="The Restore from S3 window: the apps blog, gone-app (Not installed here) and This box, each with a date list and a Restore button; blog also has Choose files…; a Rebuild this box button is at the bottom" />
+</Frame>
+
 <Warning>
 Restoring an installed app stops it and replaces its data with the backup: files added since then are removed. This cannot be undone.
 </Warning>
@@ -19,6 +23,10 @@ Restoring an installed app stops it and replaces its data with the backup: files
 ## Put back only some files
 
 **Choose files…** opens the backup: click a folder's name to open it, tick what to put back, then **Put back…** and confirm with **Put back**. The chosen files go back where the app keeps them now, over the files that are there; nothing else is deleted. The app is stopped while they are copied.
+
+<Frame caption="The Put back files window, before anything is ticked.">
+  <img src="/images/backups/restore-an-app-files.png" alt="The Put back files of blog window: a folder data/ and a file config.yml, each with a tick box, a count 0 chosen, and the buttons Close and Put back…" />
+</Frame>
 
 ## Delete a backup
 

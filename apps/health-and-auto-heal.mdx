@@ -9,7 +9,12 @@ proofRef: "CasaOS-UI v0.4.277 containerSummary.js, ContainersTab.vue, TopBar.vue
 
 Many images define a **health check**: a command Docker runs regularly to know whether the app works. The tile shows *Starting up* while the first checks run, and *Unhealthy* when they keep failing. A healthy app, or an app without a check, shows nothing.
 
-To see why, open the app's **Containers** and click the health chip: the check's command, how often it runs, and its last results. See also [An app says Unhealthy](/troubleshooting/app-unhealthy).
+To see why, open the app's **Containers** and click the health chip: the check's command, how often it runs, and its last results.
+
+<Frame caption="The health chip open: the check's command, its timing and its last results.">
+  <img src="/images/apps/health-and-auto-heal-health-check.png" alt="The Containers tab with the Unhealthy chip open: a Health check section with its interval, the command curl -f http://localhost:8096/health, and the last checks, each failed, with the buttons Edit in Compose and Logs." />
+</Frame>
+ See also [An app says Unhealthy](/troubleshooting/app-unhealthy).
 
 ## Restart unhealthy apps automatically
 

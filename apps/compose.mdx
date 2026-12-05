@@ -10,7 +10,17 @@ proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; wa
 Every app has a compose file and can have a `.env`. Open the app's menu, **Settings**, then:
 
 - **Compose**: edit the Docker Compose file directly. Changes are validated before they are applied. Values from the app's `.env` stay as `${VAR}`.
+
+<Frame caption="The Compose tab of an app: the compose file in an editor, with Apply at the bottom.">
+  <img src="/images/apps/compose-compose-tab.png" alt="The Settings window of an app on the Compose tab, with the tabs Settings, Compose, Environment, Visibility and Containers, the compose file in an editor, and an Apply button." />
+</Frame>
+
 - **Environment**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it.
+
+<Frame caption="The Environment tab: the .env file, one KEY=VALUE per line.">
+  <img src="/images/apps/compose-environment-tab.png" alt="The Environment tab: a short help text about KEY=VALUE lines, the .env file in an editor, and an Apply button." />
+</Frame>
+
 
 Click **Apply**: changes are validated before being applied.
 

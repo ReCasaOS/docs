@@ -9,13 +9,18 @@ proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI 
 
 **Settings**, **System**, **Docker cleanup**, **Open** (owner only) lists what apps left on the disk. Installed apps are never touched, stopped ones included.
 
+<Frame caption="The Docker cleanup window.">
+  <img src="/images/apps/clean-up-docker-window.png" alt="The Docker cleanup window: Apps that left a folder behind (Review), Old app versions (Free up), Build cache (Free up), Images of no installed app (Review), Volumes of no installed app (Review), a Clean up every week switch with the last cleanups, and Refresh and Close buttons." />
+</Frame>
+
+
 | Section | What it frees |
 |---|---|
 | **Old app versions** | the images an update replaced. **Free up**. |
 | **Build cache** | what speeds up builds of apps from git; the next build is slower. **Free up**. |
-| **Images of no installed app** | images no container uses; an app that needs one downloads it again. Tick, then delete. |
-| **Volumes of no installed app** | volumes no container uses, which can hold data you kept when you removed an app. Tick, then delete. |
-| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. |
+| **Images of no installed app** | images no container uses; an app that needs one downloads it again. **Review**, tick, then delete. |
+| **Volumes of no installed app** | volumes no container uses, which can hold data you kept when you removed an app. **Review**, tick, then delete. |
+| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. **Review** lists them. |
 
 <Warning>
 A deleted volume cannot be recovered, and is in no backup made after its app was removed.
