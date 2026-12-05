@@ -20,7 +20,8 @@ export function boldLabels(text) {
 
 export function missingLabels(labels, values, ignore) {
   const skip = new Set(ignore);
-  return [...new Set(labels)].filter((l) => !skip.has(l) && !values.some((v) => v === l || v.includes(l)));
+  // a release number in bold (the version the pages describe) is never a label
+  return [...new Set(labels)].filter((l) => !skip.has(l) && !/^v\d+\.\d+\.\d+$/.test(l) && !values.some((v) => v === l || v.includes(l)));
 }
 
 export function releasesBehind(from, to) {

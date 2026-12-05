@@ -1,21 +1,21 @@
 ---
 title: "Requirements and supported systems"
-description: "ReCasaOS installs on Debian and Ubuntu, and on some of their derivatives, on amd64, arm64 and arm/v7, with Docker 20 or later."
+description: "ReCasaOS installs on Debian and Ubuntu and some of their derivatives (amd64, arm64, arm/v7), and on Rocky Linux and AlmaLinux 9 and 10 (x86_64) as a reduced box, with Docker 20 or later."
 proof: "ci"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066"
+proofVersion: v0.5.275
+proofDate: 2026-12-05
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47502534071 (v0.5.275: 18 of 19 legs green, the Armbian x86 leg stopped at the download of its image); https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47445722106 (v0.5.274: 19 of 19); CasaOS-Install README at v0.5.275, Supported systems"
 ---
 
-ReCasaOS installs on **Debian** and **Ubuntu**, and on some of their derivatives, on **amd64**, **arm64** and **arm/v7** (detected when you install). It needs systemd and apt, and works with **Docker 20 or later**: if the machine has no Docker, the installer installs it.
+ReCasaOS installs on **Debian** and **Ubuntu**, and on some of their derivatives, on **amd64**, **arm64** and **arm/v7** (detected when you install). It also installs on Rocky Linux and AlmaLinux 9 and 10 on x86_64, as a reduced box (see below). It needs systemd, and works with **Docker 20 or later**: if the machine has no Docker, the installer installs it.
 
 ## Supported systems
 
 | Tested at every release | Not tested yet | Not supported |
 |---|---|---|
-| Debian 11, 12, 13 · Ubuntu 22.04 (amd64, arm64), 24.04, 26.04 · Armbian x86 and arm64 (Trixie) · DietPi x86 (Trixie) · Linux Mint 22.3 | Raspberry Pi OS 64-bit · Raspberry Pi OS 32-bit (Docker 28 at most) · LMDE, Pop!_OS, Zorin, elementary | Alpine, OpenWrt, Devuan (no systemd) · TrueNAS SCALE · Proxmox VE host, Proxmox Backup Server, Proxmox Mail Gateway |
+| Debian 11, 12, 13 · Ubuntu 22.04 (amd64, arm64), 24.04, 26.04 · Armbian x86 and arm64 (Trixie) · DietPi x86 (Trixie) · Raspberry Pi OS 64-bit and 32-bit (Trixie; Docker 28 at most on 32-bit) · Linux Mint 22.3 · Rocky Linux and AlmaLinux 9 and 10 (x86_64, a reduced box) | Raspberry Pi OS 32-bit on a 32-bit kernel (Pi 2, Zero) · LMDE, Pop!_OS, Zorin, elementary | Alpine, OpenWrt, Devuan (no systemd) · TrueNAS SCALE · Proxmox VE host, Proxmox Backup Server, Proxmox Mail Gateway |
 
-*Tested at every release* means CI installs each new release on that system from scratch and uses it. The Linux Mint check is an Ubuntu 24.04 that identifies itself as Linux Mint 22.3: it proves how the installer handles a derivative, not Mint itself. The Ubuntu 22.04 arm64 check stands in for a Raspberry Pi.
+*Tested at every release* means CI installs each new release on that system from scratch and uses it. The Linux Mint check is an Ubuntu 24.04 that identifies itself as Linux Mint 22.3: it proves how the installer handles a derivative, not Mint itself. The Raspberry Pi OS checks boot the image people write to a card in an emulated machine, on Debian's 64-bit kernel: they prove the installer on Raspberry Pi OS's packages and settings, not on a Pi's own kernel or hardware. The Rocky Linux and AlmaLinux checks install the systems' cloud images with firewalld on and SELinux enforcing, not a machine installed from the ISO.
 
 ## Special cases
 
@@ -31,6 +31,11 @@ ReCasaOS installs on **Debian** and **Ubuntu**, and on some of their derivatives
   </Accordion>
   <Accordion title="OpenMediaVault">
     The installer warns but goes on: OpenMediaVault manages Samba itself, so shared folders may conflict.
+  </Accordion>
+  <Accordion title="Rocky Linux and AlmaLinux">
+    These systems run a reduced box: the install, the dashboard, apps, files, shares and backups. Not there: the modules, the dashboard's updates of Docker and of the system's packages, the upgrade to the next release of the system, mounting a USB drive by itself, and a Btrfs mirror where the kernel has no Btrfs; each of them says so where you ask for it.
+
+    The installer changes three things on the machine, once, and says each one: it enables EPEL when `ntfs-3g` is missing; with SELinux on, it turns on the booleans `samba_export_all_rw` and `samba_share_fusefs` and leaves SELinux on; with firewalld running, it opens the dashboard's port, 443 and Samba. The uninstaller puts the booleans and the firewall back as they were, and leaves EPEL. If you later change the dashboard's port, open the new one yourself: `sudo firewall-cmd --permanent --add-port=<port>/tcp && sudo firewall-cmd --reload`.
   </Accordion>
 </AccordionGroup>
 

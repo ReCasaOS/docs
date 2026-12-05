@@ -12,6 +12,10 @@ test('a label the dashboard no longer shows is missing; one it shows, or one ign
   assert.deepEqual(missingLabels(['Save', 'Keep backups', 'Hidden for {name}', 'Your data is not lost.'], values, ['Your data is not lost.']), ['Keep backups']);
 });
 
+test('a release number in bold is not a label', () => {
+  assert.deepEqual(missingLabels(['v0.5.275', 'Keep backups'], ['Save'], []), ['Keep backups']);
+});
+
 test('a label found inside a longer string still counts as shown', () => {
   assert.deepEqual(missingLabels(['Update now'], ['Update now · v0.5.300'], []), []);
 });
