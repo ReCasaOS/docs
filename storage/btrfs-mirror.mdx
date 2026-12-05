@@ -11,7 +11,16 @@ A Btrfs mirror keeps two copies of every file on two or more drives. Btrfs check
 
 Create it from **Create RAID** in the [Storage Manager](/storage/storage-manager), with the level **Btrfs mirror**: it is listed first, and chosen by default when exactly two blank drives are plugged in. Then follow [Create a RAID](/storage/software-raid#create-a-raid).
 
+<Frame caption="The Create a RAID storage window with the Btrfs mirror level.">
+  <img src="/images/storage/btrfs-mirror-create.png" alt="The Create a RAID storage window with RAID level set to Btrfs mirror (checks every file, from 2 drives), two drives ticked, and the line Holds 1.82 TB. One failed drive loses nothing." />
+</Frame>
+
 - It holds about half of the drives' total, and survives one failed drive.
 - A check runs every month at the hour shown (**Monthly check at**); **Check now** runs one now.
+
+<Frame caption="The card of a Btrfs mirror.">
+  <img src="/images/storage/btrfs-mirror-card.png" alt="The storage card of a Btrfs mirror: state Healthy, members sdh and sdi, the buttons Add a disk and Check now, and Monthly check at 03:00" />
+</Frame>
+
 - **Replace the disk** (when one is missing) or **Add a disk** adds a drive. **Take out** (with three disks or more) moves the drive's data to the others first, which takes a while: unplug it only once it is no longer listed.
 - A mirror made outside ReCasaOS is shown but managed by hand.

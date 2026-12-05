@@ -20,6 +20,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
   </Step>
   <Step title="Tick the drives and confirm">
     Tick the **Drives to use**, type the storage's name again, then **Erase and create**. For RAID 0, also tick that you understand everything is lost if one drive fails.
+
+    <Frame caption="The Create a RAID storage window, filled in for a RAID 1; the confirmation field is still empty.">
+      <img src="/images/storage/software-raid-create.png" alt="The Create a RAID storage window: Name of the storage set to Mirror1, RAID level set to RAID 1 (a mirror, from 2 drives), two drives ticked under Drives to use, a line saying it holds 1.82 TB, and the field Type Mirror1 to confirm above the buttons Cancel and Erase and create" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -43,6 +47,10 @@ The storage card shows the state: *Healthy*, *Degraded*, *Rebuilding*, *Resyncin
 - **Add a disk** (when one is missing or faulty) erases a blank disk and rebuilds onto it. Type the disk's name to confirm.
 - **Take out** removes a failed disk; the array goes on with the others, then you can unplug it.
 - **Check now** reads the whole array.
+
+<Frame caption="A degraded RAID 5 card: one member is faulty and one is missing.">
+  <img src="/images/storage/software-raid-status.png" alt="A RAID 5 storage card, Fast5, with the state Degraded, the members sde, sdf and sdg (Faulty, 3 errors, Take out), Missing: 1, and the buttons Add a disk and Check now" />
+</Frame>
 
 ## Change a RAID 1 to RAID 5
 

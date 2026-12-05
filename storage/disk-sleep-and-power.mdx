@@ -11,6 +11,10 @@ proofRef: "Power saving tried on real hardware by a user (issue ReCasaOS/CasaOS#
 
 In the **Drive** tab of the [Storage Manager](/storage/storage-manager), the **Hard disk sleep** card: turn it **On** and choose **Sleep after** (60 minutes by default). A hard disk that was not read or written for that time stops spinning, and starts again when it is needed. Each disk can have its own time, or **Never**. Click **Save**. SSDs do not need it.
 
+<Frame caption="The Hard disk sleep card in the Drive tab.">
+  <img src="/images/storage/disk-sleep-card.png" alt="The Hard disk sleep card: a switch On, Sleep after 60 min, two disks each with a state (Asleep, Spinning) and a time list (As the others (60 min), Never), a warning that hd-idle also puts disks to sleep, and a Save button" />
+</Frame>
+
 - Every spin-up wears a disk a little: a short time saves nothing if the disk is read every few minutes.
 - No disk sleeps while SnapRAID works.
 - If another tool on the box also puts disks to sleep, the card says so: turn one of them off.
@@ -18,6 +22,10 @@ In the **Drive** tab of the [Storage Manager](/storage/storage-manager), the **H
 ## Power saving
 
 **Settings**, **System**, **Power saving**, **Configure**. Each switch lets one part of the machine sleep when it is idle: the NMI watchdog, gathered disk writes, USB controllers, SATA ports, the processor's energy preference. The window shows the processor's power now.
+
+<Frame caption="The Power saving window, with sample hardware.">
+  <img src="/images/storage/disk-sleep-power.png" alt="The Power saving window: Processor package now, then switches for the NMI watchdog, gathered disk writes, a USB controller and a SATA port, a Processor: energy or performance list, and the buttons Put everything back, Turn everything on and Close" />
+</Frame>
 
 Nothing is turned on by itself: turn one on, check that everything still works, then the next. A switch turned off puts the part back as it was. **Put everything back** undoes them all.
 

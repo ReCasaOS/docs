@@ -9,5 +9,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 A compose stack you started by hand (`docker compose up`, built from a Dockerfile, with an override file or a relative `env_file`) appears in the app grid like any app. Its settings and `.env` can be read and saved from the dashboard; saving recreates it from its files.
 
-- A container that nothing manages is listed under *Containers nothing here manages.* Its icon's tooltip reads *Import to CasaOS*: click the icon to make it an app.
+- A container that nothing manages is listed under *Unmanaged containers.* (its hint reads *Containers nothing here manages.*). Its icon's tooltip reads *Import to CasaOS*: click the icon to make it an app.
+
+<Frame caption="An unmanaged container on the home page, with the *Import to CasaOS* tooltip.">
+  <img src="/images/apps/adopt-a-stack-unmanaged.png" alt="The Unmanaged containers. heading with the hint Containers nothing here manages., and a tile loose-nginx, nginx:1.27, with the tooltip Import to CasaOS over its icon." width="560" />
+</Frame>
+
 - A stack whose compose file ReCasaOS cannot read says *CasaOS cannot read its compose file.* on its tile; hover that line for the reason. It is not managed until the file loads.

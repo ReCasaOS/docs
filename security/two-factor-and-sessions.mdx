@@ -9,11 +9,24 @@ proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; C
 
 Open **Account** in the top bar. It shows your **Name**, **Password** and **Two-factor authentication** (*On* or *Off*).
 
+<Frame caption="The Account menu.">
+  <img width="420" src="/images/security/two-factor-account-menu.png" alt="Account menu: casaos Owner and Logout; Name casaos, Password, Two-factor authentication Off, each with Edit; Sign out everywhere else" />
+</Frame>
+
 ## Turn on two-factor authentication
 
 1. Next to **Two-factor authentication**, click **Edit**, type your **Password**, then **Continue**.
 2. Scan the QR code with your authenticator app (or *Can't scan? Enter this key instead*), type the 6-digit **Authentication code**, then **Enable**.
+
+    <Frame caption="The QR code step.">
+      <img width="420" src="/images/security/two-factor-qr-code.png" alt="Two-factor authentication panel, step 2 QR code: a QR code, Can't scan? Enter this key instead with the key and Copy, an Authentication code field, Enable and Back" />
+    </Frame>
+
 3. Save the **recovery codes** somewhere safe, then **I have saved these codes**. They are not shown again.
+
+    <Frame caption="The recovery codes, shown once.">
+      <img width="420" src="/images/security/two-factor-recovery-codes.png" alt="Two-factor authentication panel, step 3 Recovery codes: four codes, Copy and I have saved these codes" />
+    </Frame>
 
 From then on, signing in asks for the code from your app after your password. Turning two-factor authentication on or off ends your other sessions.
 

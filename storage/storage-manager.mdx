@@ -9,6 +9,10 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (
 
 The **Storage Manager** shows the storages of the box (a formatted drive, a RAID, a merge), its physical drives, and creates new storages. Open it with the gear of the *Storage* widget on the classic dashboard, or a click on the **Storage** card of the new dashboard.
 
+<Frame caption="The Storage tab, with two data drives and the system storage.">
+  <img src="/images/storage/storage-manager-window.png" alt="The Storage Manager on the Storage tab: tabs Storage, Merged Storage and Drive, the buttons Create Storage and Create RAID, a Create SnapRAID banner, and one card per storage (Data2, Data1, System) with Format, Rename and Remove and the free space" />
+</Frame>
+
 ## Tabs
 
 - **Storage**: one card per storage, with its type, filesystem, drive, mount point, and *{free} free of {total}*. Buttons **Format**, **Rename** and **Remove** (not on the system storage, nor on a drive that is part of a merge or of SnapRAID).
@@ -21,6 +25,10 @@ The **Storage Manager** shows the storages of the box (a formatted drive, a RAID
 <Steps>
   <Step title="Click Create Storage">
     It is enabled when a free drive is plugged in.
+
+    <Frame caption="The Create Storage window, before a name and a drive are chosen.">
+      <img src="/images/storage/storage-manager-create.png" alt="The Create Storage window: Storage name, Choose drive with two drives listed, a warning that the selected drive will be emptied, and the buttons Cancel and Format and create" />
+    </Frame>
   </Step>
   <Step title="Name it and choose the drive">
     **Storage name** (letters, digits and underscores) and **Choose drive**.
