@@ -1,0 +1,87 @@
+---
+title: "GPU for apps"
+description: "Give an app your graphics card: in its settings, under Resources, turn on Use the GPU. Intel, AMD and boards such as a Raspberry Pi need nothing installed; an NVIDIA card needs its driver and NVIDIA's container toolkit, which the dashboard can install."
+proof: "stub, code"
+proofVersion: v0.5.275
+proofDate: 2026-12-05
+proofRef: "Walked on the CasaOS-UI v0.4.286 stub: the switch turned on, the lines in use, restart the app to use it and the container toolkit is missing with Install, the toolkit window from Install to Done; the stub has no /v2/app_management/gpu nor /v1/sys/nvidia-toolkit routes, they were answered from fixtures (_work/docs-shots/fixtures/apps/gpu-*.json, nvidia-*.json); code: CasaOS-AppManagement v0.4.153 route/v2/gpu.go, CasaOS v0.4.152 pkg/nvidiatoolkit, CasaOS-UI v0.4.286 ComposeConfig.vue and NvidiaToolkitModal.vue; reference: CasaOS-Install docs/gpu.md at v0.5.275"
+---
+
+An app can use the box's graphics card: for hardware transcoding in Jellyfin or Plex, face detection in Immich, or an AI model. You turn it on for each service of the app, in its settings.
+
+## Turn it on
+
+<Steps>
+  <Step title="Open the Resources card">
+    Open the app's menu, **Settings**. In the card of the service, unfold **Resources** (owner only).
+  </Step>
+  <Step title="Turn on Use the GPU">
+    The line under the switch names the card and says what the service does with it.
+
+    <Frame caption="Use the GPU in the Resources card of a service, with the card in use.">
+      <img src="/images/apps/gpu-for-apps-in-use.png" alt="The Resources card of a service: its summary starts with GPU, then Privileges, and the Use the GPU switch turned on, with the line Alder Lake-S GT1 [UHD Graphics 770] — in use." />
+    </Frame>
+  </Step>
+  <Step title="Click Save">
+    The app is recreated, and its containers get the card.
+  </Step>
+</Steps>
+
+The choice is kept in the app's compose file, under the service, so it goes with the app's backup and its restore on another box:
+
+```yaml
+x-casaos:
+  gpu: true
+```
+
+If no card can be used when the app starts (no card, a driver that is not loaded, a restore on a box without a card), the app starts anyway, without it, and the line under the switch says why. The box never restarts a running app because a card became usable: open the app's menu and click **Restart**.
+
+## What the line under the switch says
+
+| Line | Meaning |
+|---|---|
+| `<card> — in use` | The service has the card. |
+| `<card> — restart the app to use it` | The card can be used, but the container was created before. Restart the app from its menu. |
+| `No GPU on this box` | The box sees no card. The app runs without one. |
+| `<card> — its driver is not loaded. The app runs without the GPU.` | The card is there, its driver is not running. |
+| `NVIDIA — its driver does not answer.` | `nvidia-smi` fails on the box: install or repair the driver. |
+| `NVIDIA — the container toolkit is missing.` | Install NVIDIA's container toolkit, below. |
+| `NVIDIA — Docker is not set up for it yet.` | The toolkit is there, but Docker does not offer the card to containers yet. Click **Install** next to the line. |
+
+## Intel, AMD and boards
+
+Nothing to install. The service gets the card's render node, under `/dev/dri`, and the group that owns it. A Raspberry Pi and boards like it work the same way.
+
+## NVIDIA
+
+An NVIDIA card needs two things on the box: its driver, so that `nvidia-smi` answers, and NVIDIA's container toolkit. The box does not install the driver: the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.275/docs/gpu.md#1-the-driver) gives the commands for Debian and Ubuntu. Once the driver answers, the dashboard installs the toolkit:
+
+<Steps>
+  <Step title="Click Install next to the NVIDIA line">
+    Under **Use the GPU**, the line `NVIDIA — the container toolkit is missing.` has an **Install** button (owner only).
+
+    <Frame caption="An NVIDIA card whose container toolkit is missing.">
+      <img src="/images/apps/gpu-for-apps-toolkit-missing.png" alt="The Resources card: Use the GPU turned on, the line GA102 [GeForce RTX 3080], then NVIDIA — the container toolkit is missing. with a Help link and an Install button." />
+    </Frame>
+  </Step>
+  <Step title="Click Install in the window">
+    The window checks the box, adds NVIDIA's package source (it accepts NVIDIA's signing key only if it is the one ReCasaOS expects), installs the toolkit, then waits for Docker to see the card. Docker is not restarted: your apps keep running.
+
+    <Frame caption="The NVIDIA container toolkit window while it installs.">
+      <img src="/images/apps/gpu-for-apps-toolkit-installing.png" alt="The NVIDIA container toolkit window with four steps: Checking the box and Adding NVIDIA's package source done, Installing the toolkit in progress, Waiting for Docker to see the card to do." />
+    </Frame>
+  </Step>
+  <Step title="Restart the app">
+    When the window says *Done. Restart the app to use the card.*, open the app's menu and click **Restart**.
+  </Step>
+</Steps>
+
+The window works on Debian and Ubuntu. It installs nothing, and says why, when the driver does not answer, when another update is running, when Docker is too old to find the card by itself, when the box lacks `gnupg` or `curl`, or when the toolkit is already there. If the installation fails, the window shows its log; the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.275/docs/gpu.md#2-the-nvidia-container-toolkit) explains each message.
+
+You can also install the toolkit by hand, from [NVIDIA's page](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). Its last step restarts Docker, which stops every app for a moment.
+
+## What the switch does not do
+
+- It does not set up the app itself: turn on hardware transcoding inside Jellyfin, Plex or Immich.
+- It does not choose one card among several: a service that asks gets every card it can use.
+- It does not install or repair a driver.

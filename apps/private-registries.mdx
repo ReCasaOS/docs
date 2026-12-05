@@ -1,0 +1,43 @@
+---
+title: "Private registries"
+description: "Sign the box in to a registry once, so it can install and update apps whose images are not public: Settings, System, Private registries, Configure, Add a registry."
+proof: "stub, code"
+proofVersion: v0.5.275
+proofDate: 2026-12-05
+proofRef: "Settings, System, Private registries walked on the CasaOS-UI v0.4.286 stub: the list, the form sent empty, a login refused, a login kept, the deletion; code: CasaOS-AppManagement v0.4.153 pkg/docker/logins.go (the login tried before it is kept, Docker Hub, credential helpers) and service/backup_system.go (root's Docker configuration in the box backup), CasaOS-UI v0.4.286 RegistriesModal.vue"
+---
+
+An app whose image sits in a private registry (ghcr.io, a GitLab registry, your own) installs only on a box signed in to that registry. Give the box the login once: every later pull from that registry uses it, for installs and for updates.
+
+<Steps>
+  <Step title="Open the window">
+    **Settings**, **System**, **Private registries**, **Configure** (owner only). It lists the registries the box is signed in to, each with its user name.
+
+    <Frame caption="The Private registries window.">
+      <img src="/images/apps/private-registries-list.png" alt="The Private registries window: ghcr.io with the user octocat and Docker Hub with the user acme, each with a Delete button, then Add a registry and Close." />
+    </Frame>
+  </Step>
+  <Step title="Add a registry">
+    Click **Add a registry**, then fill in:
+
+    - **Registry**: its name, with its port when it has one, such as `ghcr.io` or `registry.example.org:5000`. Leave it empty for Docker Hub.
+    - **User name**.
+    - **Password or token**: where the registry offers it, a token that can only read is enough.
+
+    <Frame caption="The form of a new registry.">
+      <img src="/images/apps/private-registries-form.png" alt="The Private registries window with the form open: Registry registry.example.org:5000 (Leave empty for Docker Hub.), User name alice, Password or token hidden, and the buttons Sign in and Cancel." />
+    </Frame>
+  </Step>
+  <Step title="Click Sign in">
+    The box tries the login with the registry before it keeps it. A login the registry refuses is not kept: the window says *Not signed in:* followed by the registry's answer.
+  </Step>
+</Steps>
+
+To forget a login, click **Delete** next to it, then confirm. The window warns: *The apps that pull from it will not be updated any more.*
+
+## Good to know
+
+- Once the box is signed in to Docker Hub, every pull from Docker Hub uses that login, public images included.
+- The box keeps its logins where Docker keeps those of `docker login`: in root's Docker configuration, `/root/.docker/config.json`. A `docker login` made as root on the box shows in the list too; one made by another user does not.
+- That file is part of the box backup, logins included: see [Back up the box](/backups/back-up-the-box).
+- If root's Docker configuration keeps its logins in a credential helper, the window lists none and refuses changes: sign in with `docker login` on the box instead.
