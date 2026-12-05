@@ -1,13 +1,13 @@
 ---
-title: "Two-factor authentication and sessions"
-description: "Turn on two-factor authentication from your Account menu, keep the recovery codes, and sign out every other session."
-proof: "stub, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+title: "Two-factor authentication, passkeys and sessions"
+description: "Turn on two-factor authentication from your Account menu, keep the recovery codes, sign in with a passkey, and sign out every other session."
+proof: "stub, code, docker"
+proofVersion: v0.5.277
+proofDate: 2026-12-05
+proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Chrome with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused"
 ---
 
-Open **Account** in the top bar. It shows your **Name**, **Password** and **Two-factor authentication** (*On* or *Off*).
+Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-factor authentication** (*On* or *Off*) and **Passkeys** (how many, or *None*).
 
 <Frame caption="The Account menu.">
   <img width="420" src="/images/security/two-factor-account-menu.png" alt="Account menu: casaos Owner and Logout; Name casaos, Password, Two-factor authentication Off, each with Edit; Sign out everywhere else" />
@@ -31,8 +31,33 @@ Open **Account** in the top bar. It shows your **Name**, **Password** and **Two-
 From then on, signing in asks for the code from your app after your password. Turning two-factor authentication on or off ends your other sessions.
 
 <Warning>
-Lost your phone? At sign-in, use one of your recovery codes instead of the app's code. Each recovery code signs you in once. Without your app and your recovery codes, someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password and turns two-factor authentication off.
+Lost your phone? At sign-in, use one of your recovery codes instead of the app's code. Each recovery code signs you in once. Without your app and your recovery codes, someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password, turns two-factor authentication off and removes the account's passkeys.
 </Warning>
+
+## Passkeys
+
+A passkey signs you in with your phone, your computer or a security key, unlocked by its fingerprint, face or PIN: no password and no two-factor code. Your password keeps working beside it.
+
+<Note>
+Passkeys need the box opened at an `https://` address with a domain name, such as `https://nas.example.com` behind a reverse proxy or a tunnel, or at `localhost` on the box itself. They do not work at an IP address (`http://192.168.1.20`), which is how most boxes are opened at home: there the sign-in page shows no passkey button, and the Passkeys screen says why. If the browser warns about the certificate, open ReCasaOS at an address with a trusted one.
+</Note>
+
+**Add a passkey**
+
+1. Next to **Passkeys**, click **Edit**, then **Add a passkey**.
+2. Type your **Password**, then **Continue**.
+3. Your browser or phone asks to create the passkey: confirm with your fingerprint, face or PIN.
+4. Give it a name you will recognize (*Laptop*, *Phone*), then **Save**.
+
+A passkey belongs to the address you opened the box at when you made it: the screen says *A passkey signs in through* that address *only*. If you reach the box at two addresses, add a passkey at each.
+
+**Sign in with a passkey**
+
+On the sign-in page, click **Sign in with a passkey** and confirm on your device. A passkey the box does not know (deleted, or made at another address) reads *This passkey is not known here.*
+
+**Rename or delete a passkey**
+
+The Passkeys screen lists each passkey with when it was created and last used. **Rename** asks only for the new name. **Delete** asks for your **Password** and signs out your other sessions, in case the passkey was on a lost device; one already open keeps working for up to 3 hours. Delete the passkey on your device too, or it keeps offering it.
 
 ## Sign out everywhere else
 
