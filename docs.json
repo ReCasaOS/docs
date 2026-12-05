@@ -80,6 +80,8 @@
           "apps/apps-from-git",
           "apps/update-apps",
           "apps/app-settings",
+          "apps/gpu-for-apps",
+          "apps/private-registries",
           "apps/containers",
           "apps/health-and-auto-heal",
           "apps/clean-up-docker"
