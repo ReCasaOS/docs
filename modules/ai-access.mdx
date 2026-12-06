@@ -1,10 +1,10 @@
 ---
 title: "AI access"
 description: "Let an AI assistant read and manage your box with a token you create: the AI access card, New token, then copy the command into your assistant."
-proof: "stub, code"
+proof: "stub, code, docker"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 AIAccessOverview.vue; the mcp module (core tier); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+proofRef: "CasaOS-UI v0.4.277 AIAccessOverview.vue; the mcp module (core tier); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); the dashboard summary: ReCasaOS-MCP#25 on the real Gateway and accounts service in Docker"
 ---
 
 The **AI access** module (`mcp`) lets an assistant you choose, such as Claude, read and manage the box through the Model Context Protocol, with a token you create. It works for an assistant running on a computer of the same network as the box. Install it from the [Modules](/modules/modules) window; then open the **AI access** card in the app grid (owner only).
@@ -30,3 +30,12 @@ A token with the level **Everything** can change and delete things on the box. A
 
 - **Revoke** cuts an assistant off at once. A box holds 20 tokens at most.
 - On a plain `http://` address, the token travels unencrypted on your network.
+
+## Show the box on a dashboard
+
+From ReCasaOS v0.5.285, a dashboard can show the box's state with a **Read only** token: the version and whether an update exists, the processor, the memory, the network, the volumes and the disks.
+
+1. Create a **Read only** token as above.
+2. Give the dashboard the address the window shows under **URL**, with `summary` in place of `server`, and the header `Authorization: Bearer <token>`.
+
+The box answers with one JSON document. The [module's README](https://github.com/ReCasaOS/ReCasaOS-MCP#homarr-and-other-dashboards) lists every field.
