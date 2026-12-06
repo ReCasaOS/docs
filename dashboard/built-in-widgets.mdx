@@ -4,7 +4,7 @@ description: "The time, system status, storage and network widgets; on the new d
 proof: "stub, docker, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue; one app failed among good ones: CasaOS-UI v0.4.294 healthTiles.js, metricCards.js, walked on its mock"
+proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue; one app failed among good ones: CasaOS-UI v0.4.294 healthTiles.js, metricCards.js, walked on its mock; Intel graphics and the video part of the load: CasaOS v0.4.154 pkg/gpustats (intel.go, perf_linux.go, nvidia.go), CasaOS-UI v0.4.295 MetricCards.vue; seen on an Intel Iris Xe test box and an RTX 3080 before v0.5.282 (CHANGELOG v0.5.282, Proof)"
 ---
 
 ## On the classic dashboard
@@ -14,7 +14,7 @@ The left column holds the time, **System status** (processor and memory), **Stor
 ## On the new dashboard
 
 - **CPU**, **Memory**, **Storage**, **Network** and **Backups** at the top. A figure above 90 % gets a word in its head, such as *High* or *Almost full*.
-- **Graphics card**, between **Network** and **Backups**, on a box with an NVIDIA or AMD card: its load, the card's own memory in use, its power draw and temperature when the card reports them, and a curve of the last 15 minutes; with two cards, one row each. A card set aside for virtual machines, asleep or unreadable says so instead of showing figures. Intel graphics are not followed yet.
+- **Graphics card**, between **Network** and **Backups**, on a box with an NVIDIA, AMD or Intel card: its load (the busiest of its 3D and video parts; 3D only on AMD), the card's own memory in use, its power draw and temperature when the card reports them, and a curve of the last 15 minutes; with two cards, one row each. A card set aside for virtual machines, asleep or unreadable says so instead of showing figures. Intel cards on the newer `xe` driver are not measured yet.
 
 <Frame caption="The measures at the top of the new dashboard, on a box without a graphics card.">
   <img src="/images/dashboard/built-in-widgets-measures.png" alt="The row of measure cards: CPU, Memory, Storage, Network and Backups." />
