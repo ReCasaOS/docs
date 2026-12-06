@@ -1,13 +1,13 @@
 ---
 title: "Two-factor authentication, passkeys and sessions"
-description: "Turn on two-factor authentication from your Account menu, keep the recovery codes, sign in with a passkey, and sign out every other session."
+description: "Turn on two-factor authentication from your Account menu, keep the recovery codes, sign in with a passkey or without a password, and sign out every other session."
 proof: "stub, code, docker"
 proofVersion: v0.5.277
-proofDate: 2026-12-05
-proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused"
+proofDate: 2026-12-06
+proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused. The passwordless part was walked on the real stack in headless Edge with virtual authenticators on 2026-12-06 (UserService feat/passwordless 4740b5f, Gateway ff996fc, UI fed5c618, PRs CasaOS-UserService#27, CasaOS-Gateway#28, CasaOS-UI#337)."
 ---
 
-Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-factor authentication** (*On* or *Off*) and **Passkeys** (how many, or *None*).
+Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-factor authentication** (*On* or *Off*) and **Passkeys** (how many, or *None*). When two-factor authentication is on, or the account has no password, a **Recovery codes** row shows how many codes are left.
 
 <Frame caption="The Account menu.">
   <img width="420" src="/images/security/two-factor-account-menu.png" alt="Account menu: casaos Owner and Logout; Name casaos, Password, Two-factor authentication Off, each with Edit; Sign out everywhere else" />
@@ -15,7 +15,7 @@ Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-fac
 
 ## Turn on two-factor authentication
 
-1. Next to **Two-factor authentication**, click **Edit**, type your **Password**, then **Continue**.
+1. Next to **Two-factor authentication**, click **Edit**, type your **Password**, then **Continue**. With a passkey for this address, **Confirm with a passkey** works too.
 2. Scan the QR code with your authenticator app (or *Can't scan? Enter this key instead*), type the 6-digit **Authentication code**, then **Enable**.
 
     <Frame caption="The QR code step.">
@@ -31,36 +31,80 @@ Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-fac
 From then on, signing in asks for the code from your app after your password. Turning two-factor authentication on or off ends your other sessions.
 
 <Warning>
-Lost your phone? At sign-in, use one of your recovery codes instead of the app's code. Each recovery code signs you in once. Without your app and your recovery codes, someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password, turns two-factor authentication off and removes the account's passkeys.
+Lost your phone? At sign-in, use one of your recovery codes instead of the app's code. Each recovery code signs you in once. Without your app and your recovery codes, someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password, turns two-factor authentication off and removes the account's recovery codes and passkeys.
 </Warning>
 
 ## Passkeys
 
-A passkey signs you in with your phone, your computer or a security key, unlocked by its fingerprint, face or PIN: no password and no two-factor code. Your password keeps working beside it.
+A passkey signs you in with your phone, your computer or a security key, unlocked by its fingerprint, face or PIN: no password and no two-factor code. Your password keeps working beside it, unless you choose to [sign in without a password](#sign-in-without-a-password).
 
 <Note>
 Passkeys need the box opened at an `https://` address with a domain name, such as `https://nas.example.com` behind a reverse proxy or a tunnel, or at `localhost` on the box itself. They do not work at an IP address (`http://192.168.1.20`), which is how most boxes are opened at home: there the sign-in page shows no passkey button, and the Passkeys screen says why. If the browser warns about the certificate, open ReCasaOS at an address with a trusted one.
 </Note>
 
-**Add a passkey**
+### Add a passkey
 
 1. Next to **Passkeys**, click **Edit**, then **Add a passkey**.
-2. Type your **Password**, then **Continue**.
+2. Type your **Password**, then **Continue**. Once you have a passkey for this address, **Confirm with a passkey** works too.
 3. Your browser or phone asks to create the passkey: confirm with your fingerprint, face or PIN.
 4. Give it a name you will recognize (*Laptop*, *Phone*), then **Save**.
 
 A passkey belongs to the address you opened the box at when you made it: the screen says *A passkey signs in through* that address *only*. If you reach the box at two addresses, add a passkey at each.
 
-**Sign in with a passkey**
+### Sign in with a passkey
 
 On the sign-in page, click **Sign in with a passkey** and confirm on your device. A passkey the box does not know (deleted, or made at another address) reads *This passkey is not known here.*
 
-**Rename or delete a passkey**
+### Rename or delete a passkey
 
-The Passkeys screen lists each passkey with when it was created and last used. **Rename** asks only for the new name. **Delete** asks for your **Password** and signs out your other sessions, in case the passkey was on a lost device; one already open keeps working for up to 3 hours. Delete the passkey on your device too, or it keeps offering it.
+The Passkeys screen lists each passkey with when it was created and last used. **Rename** asks only for the new name. **Delete** asks for your **Password** (or **Confirm with a passkey**) and signs out your other sessions, in case the passkey was on a lost device; one already open keeps working for up to 3 hours. Delete the passkey on your device too, or it keeps offering it.
+
+## Sign in without a password
+
+Once you have passkeys, you can drop your password. The account then signs in with a passkey or a recovery code, and every step that asked for your password takes one of them instead.
+
+### Before you start
+
+- Keep at least two passkeys, on two devices: if you lose one, the other still signs you in.
+- Open the box at an address where one of your passkeys works: **Go passwordless** is offered only there.
+- If you often reach the box through remote access, keep your password (see the warning below).
+
+### Go passwordless
+
+1. Next to **Password**, click **Edit**. Under the change-password form, **Sign in without a password** lists the addresses your passkeys work at.
+2. Click **Go passwordless**, then **Confirm with a passkey** and confirm on your device. Only a passkey confirms this step.
+3. The box shows 8 recovery codes, once. **Copy** or **Download** them, keep them somewhere safe, then **I have saved these codes**.
+
+Your password is erased, two-factor authentication is turned off and your other sessions are signed out. In the Account menu, **Password** reads *None · signs in with a passkey*, **Two-factor authentication** reads *Not needed without a password*, and a **Recovery codes** row shows how many codes are left.
+
+### Sign in afterwards
+
+Click **Sign in with a passkey** and confirm on your device. Without your passkey, click **Sign in with a recovery code**, type your **Username** and one code in **Recovery code**, then **Login**. Each code signs you in once. Typing a password for this account shows *This account has no password: sign in with a passkey or a recovery code.*
+
+### Confirm a step
+
+Adding or deleting a passkey, **Sign out everywhere else**, new recovery codes and **Set a password** ask you to confirm: **Confirm with a passkey**, or **Use a recovery code**, type a code, then **Confirm**. That code is used up.
+
+The last passkey of an account without a password cannot be deleted: the screen says *Set a password first: this is the last passkey of an account without a password.*
+
+### New recovery codes
+
+Next to **Recovery codes**, click **Regenerate**, confirm, then save the 8 new codes as above. The old codes stop working.
+
+<Warning>
+Passkeys do not work at an IP address such as `http://192.168.x.x`, nor through [remote access](/fleet/remote-access), which opens the box by an IP address. There, the sign-in page shows no passkey button, and only a recovery code signs this account in or confirms a step. Each use spends a code. If you use remote access often, keep your password.
+</Warning>
+
+### Get a password back
+
+Next to **Password**, click **Set a password**, type the new password twice, then confirm with a passkey or a recovery code. You sign in with a password again, your recovery codes are removed and your other sessions are signed out. Your passkeys stay. Two-factor authentication stays off: turn it on again if you want it.
+
+### Lost every passkey and every code
+
+Someone with root access to the box can reset the account: `sudo casaos-user-service -ru -user <name>` sets a new password and prints it, turns two-factor authentication off and removes the account's recovery codes and passkeys. Sign in with that password, then add your passkeys again. Delete the old ones on your devices: the box no longer knows them.
 
 ## Sign out everywhere else
 
-**Sign out everywhere else** at the bottom of the Account menu, then your **Password** and **Submit**: every other session is signed out. One already open keeps working for up to 3 hours.
+**Sign out everywhere else** at the bottom of the Account menu, then your **Password** and **Submit**, or **Confirm with a passkey**: every other session is signed out. One already open keeps working for up to 3 hours. An account with no password confirms with a passkey or a recovery code.
 
 Passwords are stored with argon2id, and a session survives a restart of the box.
