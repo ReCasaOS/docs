@@ -42,7 +42,7 @@ If no card can be used when the app starts (no card, a driver that is not loaded
 |---|---|
 | `<card> — in use` | The service has the card. |
 | `<card> — restart the app to use it` | The card can be used, but the container was created before. Restart the app from its menu. |
-| `No GPU on this box` | The box sees no card. The app runs without one. |
+| `No GPU on this box` | The box sees no Intel, AMD or NVIDIA card. The app runs without one. The small display chip of a server board's remote management (its BMC, often a Matrox or an ASPEED) does not count: it cannot do an app's work. |
 | `<card> — its driver is not loaded. The app runs without the GPU.` | The card is there, its driver is not running. |
 | `NVIDIA — its driver does not answer.` | `nvidia-smi` fails on the box: install or repair the driver. |
 | `NVIDIA — the container toolkit is missing.` | Install NVIDIA's container toolkit, below. |
