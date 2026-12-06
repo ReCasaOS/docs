@@ -1,10 +1,10 @@
 ---
 title: "Built-in widgets"
-description: "The time, system status, storage and network widgets; on the new dashboard the five measures, Needs attention, Fleet, the weather and the footer news."
-proof: "stub, code"
+description: "The time, system status, storage and network widgets; on the new dashboard the measures (the graphics card's too), Needs attention, Fleet, the weather and the footer news."
+proof: "stub, docker, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue"
 ---
 
 ## On the classic dashboard
@@ -14,9 +14,10 @@ The left column holds the time, **System status** (processor and memory), **Stor
 ## On the new dashboard
 
 - **CPU**, **Memory**, **Storage**, **Network** and **Backups** at the top. A figure above 90 % gets a word in its head, such as *High* or *Almost full*.
+- **Graphics card**, between **Network** and **Backups**, on a box with an NVIDIA or AMD card: its load, the card's own memory in use, its power draw and temperature when the card reports them, and a curve of the last 15 minutes; with two cards, one row each. A card set aside for virtual machines, asleep or unreadable says so instead of showing figures. Intel graphics are not followed yet.
 
-<Frame caption="The five measures at the top of the new dashboard.">
-  <img src="/images/dashboard/built-in-widgets-measures.png" alt="The row of five measure cards: CPU, Memory, Storage, Network and Backups." />
+<Frame caption="The measures at the top of the new dashboard, on a box without a graphics card.">
+  <img src="/images/dashboard/built-in-widgets-measures.png" alt="The row of measure cards: CPU, Memory, Storage, Network and Backups." />
 </Frame>
 
 - **Needs attention**: what asks for you now.
