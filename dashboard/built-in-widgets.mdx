@@ -4,7 +4,7 @@ description: "The time, system status, storage and network widgets; on the new d
 proof: "stub, docker, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue"
+proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue; one app failed among good ones: CasaOS-UI v0.4.294 healthTiles.js, metricCards.js, walked on its mock"
 ---
 
 ## On the classic dashboard
@@ -22,7 +22,7 @@ The left column holds the time, **System status** (processor and memory), **Stor
 
 - **Needs attention**: what asks for you now.
 - **Fleet**: the boxes of your fleet, with **Open the Fleet page**.
-- **Backups**: the backups of the week. With **Compact tiles** on, a *Backups* panel on the left shows the last and next backup, with **Back up** and **Manage**.
+- **Backups**: the backups of the week, one block a day. A day is red when one app failed, even if the others went well, and the card then names that app and why; the *Backups* panel says how many failed. With **Compact tiles** on, a *Backups* panel on the left shows the last and next backup, with **Back up** and **Manage**.
 
 ## The weather
 

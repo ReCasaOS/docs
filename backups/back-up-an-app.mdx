@@ -4,7 +4,7 @@ description: "Click Back up on the app, or add a schedule; choose how many backu
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup of it, through rclone, found on disk; A retention on demand; Every app at once); labels from CasaOS-UI v0.4.277 BackupAppModal.vue, BackupSchedules.vue, BackupHistory.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup of it, through rclone, found on disk; A retention on demand; Every app at once); labels from CasaOS-UI v0.4.277 BackupAppModal.vue, BackupSchedules.vue, BackupHistory.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups); Finish the backup: CasaOS-UI v0.4.294 BackupDestinations.vue, walked on its mock with stubbed states, and CasaOS-AppManagement v0.4.155 backup_force.go"
 ---
 
 Open the app's menu on its tile and click **Back up**, or schedule it in the **Schedules** tab of the *Backups* window. You need a [destination](/backups/destinations) first.
@@ -53,3 +53,5 @@ In the **Left out** tab, list one folder per line, with its full path on the box
 ## See what happened
 
 The **History** tab lists the last few hundred runs, newest first, with *Done*, *Failed* or *Stopped from the interface* and what was copied. A failure shows its reason under the result, and **Restore** on a finished row restores it.
+
+When the last run of a scheduled backup failed or was stopped, the top of the *Backups* window says so: *The last backup did not reach the end for {apps}.* **Finish the backup** runs those backups again now, with their schedule’s settings, one after the other. It is not offered while a backup runs. An app backed up to two destinations is done again one destination per click: the second comes back once the first has run. A backup that is only late is not offered, the scheduler catches it up by itself.
