@@ -4,7 +4,7 @@ description: "Install ReCasaOS on the new machine, add the destination, then Reb
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box rebuilt from its backups); labels from CasaOS-UI v0.4.277 RebuildModal.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: The box rebuilt from its backups); labels from CasaOS-UI v0.4.277 RebuildModal.vue; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups); the section What else a rebuild brings back is read from the code of v0.5.289 (CasaOS-AppManagement v0.4.157, CasaOS-VirtManagement v0.2.11, labels from CasaOS-UI v0.4.300 RebuildModal.vue), not walked"
 ---
 
 When a box dies, a new machine can take its place from its backups: [install ReCasaOS](/get-started/install) on it, add the destination that holds the old box's backups, then open **Restore…** on that destination and click **Rebuild this box**. The settings go back first, then each app, one after the other.
@@ -33,3 +33,11 @@ Make sure the old box is off: both would otherwise use the same accounts, shares
 </Warning>
 
 An app whose disk is not mounted is listed under *Not mounted* and left unticked; ticking it asks whether to write its data on the system disk.
+
+## What else a rebuild brings back
+
+From v0.5.289, after the apps:
+
+- Modules: the rebuild installs again the modules the old box had, the way the *Modules* window installs them. Before you start, the window lists them (*Modules installed again: …*); while it runs it shows *Installing the modules again…*; the report has one line per module. A module that could not be installed says why, with *Install it from the Modules window.*
+- Virtual machines: the backup of the box holds the definitions of the virtual machines, never their disks. Put the disks back on the new machine at the paths they had, and the rebuild defines the machines again, with their fixed address and their start with the box. The window lists *Virtual machines put back: …* and, as a warning, *Virtual machines whose disk is not on this machine: …*; the report has one line per machine.
+- The relay's private network: a box that reached its fleet through a relay comes back as the same box on the relay's private network, and the report says whether it is connected again. This needs a backup of the box taken on v0.5.289 or later.
