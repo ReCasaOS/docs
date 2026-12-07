@@ -4,7 +4,7 @@ description: "Open Settings, and under Updates click Update when a new version i
 proof: "ci, stub"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (Automatic update step); https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47359829745 (update-undo-proof); Settings panel and the ReCasaOS update window (What changes, Update now) walked on the CasaOS-UI v0.4.277 stub; the notes of every release since yours: ReCasaOS/CasaOS#246 (core v0.4.148, in v0.5.267); one tab per release: ReCasaOS/CasaOS-UI#322 (UI v0.4.285, in v0.5.274), seen in the dashboard's mock"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (Automatic update step); https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47359829745 (update-undo-proof); Settings panel and the ReCasaOS update window (What changes, Update now) walked on the CasaOS-UI v0.4.277 stub; the notes of every release since yours: ReCasaOS/CasaOS#246 (core v0.4.148, in v0.5.267); one tab per release: ReCasaOS/CasaOS-UI#322 (UI v0.4.285, in v0.5.274), seen in the dashboard's mock; keeping your own rclone: ReCasaOS/CasaOS-Install#265, scripts/test-install-hard-cases.sh (with /etc/casaos/keep-rclone, the box's own rclone is not replaced), run by every release"
 ---
 
 Click **Settings** in the top bar. Under **Updates**, *Current version* shows the release you run; when a newer one is out it says *A new version is available!* with an **Update** button. You can also let the box update itself at night.
@@ -57,6 +57,21 @@ Then check the release you run:
 ```bash
 cat /var/lib/casaos/fork-release
 ```
+
+## Keep your own rclone
+
+An update installs the rclone version the release was tested with, in place of any other. If you run your own build of rclone (a fork, a patched version), create this file once and updates leave rclone alone:
+
+```bash
+sudo touch /etc/casaos/keep-rclone
+```
+
+If an update already replaced your build, put it back after creating the file. The next update then prints `Keeping your rclone` instead of replacing it.
+
+- Your build must be the `rclone` found on the `PATH` (normally `/usr/bin/rclone`): ReCasaOS calls it by that name.
+- Backups and the cloud storage in Files use this rclone. A build based on an older rclone may lack what they rely on: if one of them misbehaves, try again with the stock version (delete the file, then update).
+
+Only rclone can be kept this way. The other components are parts of ReCasaOS and are updated together.
 
 ## System packages and Docker
 
