@@ -2,9 +2,9 @@
 title: "Two-factor authentication, passkeys and sessions"
 description: "Turn on two-factor authentication from your Account menu, keep the recovery codes, sign in with a passkey or without a password, and sign out every other session."
 proof: "stub, code, docker"
-proofVersion: v0.5.277
+proofVersion: v0.5.287
 proofDate: 2026-12-06
-proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused. The passwordless part was walked on the real stack in headless Edge with virtual authenticators on 2026-12-06 (UserService feat/passwordless 4740b5f, Gateway ff996fc, UI bc151ee5, PRs CasaOS-UserService#27, CasaOS-Gateway#28, CasaOS-UI#337)."
+proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused. The passwordless part was walked on the real stack in headless Edge with virtual authenticators on 2026-12-06 (UserService feat/passwordless 4740b5f, Gateway ff996fc, UI bc151ee5, PRs CasaOS-UserService#27, CasaOS-Gateway#28, CasaOS-UI#337), re-checked on UserService 7d06edf and UI 0e3cc4b3; released in v0.5.287 (CasaOS-UserService v0.4.45, CasaOS-Gateway v0.4.47, CasaOS-UI v0.4.298)."
 ---
 
 Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-factor authentication** (*On* or *Off*) and **Passkeys** (how many, or *None*). When two-factor authentication is on, or the account has no password, a **Recovery codes** row shows how many codes are left.
