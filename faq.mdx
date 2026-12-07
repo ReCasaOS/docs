@@ -2,9 +2,9 @@
 title: "FAQ"
 description: "Short answers: price, CasaOS, ARM, Docker, the anonymous statistics and where to ask for help."
 proof: "ci, code"
-proofVersion: v0.5.270
-proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47434765937 (steps: Statistics are off after an install with --no-telemetry; Statistics reach a local capture server, never PostHog, heartbeat with the new properties and update_failed included); README of CasaOS-Install at v0.5.270"
+proofVersion: v0.5.290
+proofDate: 2026-12-07
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47813064228 (steps: Statistics are off after an install with --no-telemetry; Statistics reach a local capture server, never PostHog, heartbeat with the new properties and update_failed included); the cause of a failure: scripts/test-install-telemetry.sh and ReCasaOS/CasaOS#261's tests; README of CasaOS-Install at v0.5.290"
 ---
 
 <AccordionGroup>
@@ -62,7 +62,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47434765937 (
     | `gpu` | `8086:46d1`, the graphics devices by their PCI identifiers, or `none` |
     | `gpu_name` | `Alder Lake-N [UHD Graphics]`, their names when the box knows them |
 
-    An update that fails also sends the release it was installing, the step it stopped at and what was put back; a module's job that fails sends the module, the versions, the step and what was undone. The [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) lists every value.
+    An update that fails also sends the release it was installing, the step it stopped at, what was put back and, when the installer can tell, why, as one word such as `dpkg_locked` or `no_network`, never the text of an error; a module's job that fails sends the module, the versions, the step and what was undone. The [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) lists every value.
 
     PostHog derives the country from the address an event comes from; the project discards the address and keeps only the country and the continent.
 
