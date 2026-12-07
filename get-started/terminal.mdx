@@ -1,0 +1,49 @@
+---
+title: "The terminal"
+description: "Open a shell on the box from the dashboard, with a password or a private key."
+proof: "stub, docker"
+proofVersion: v0.5.291
+proofDate: 2026-12-07
+proofRef: "Prompts walked on the CasaOS-UI v0.4.301 stub (e984c00d), its ssh-login answered by fixtures with the core's own replies (the stub has no SSH server); the login itself proven on a real stack in Docker in ReCasaOS/CasaOS#263 (key-only sshd, locked user; ed25519 keys with and without a passphrase, an RSA PEM key, and each refusal); messages from route/v1/ssh.go at CasaOS v0.4.157; ReCasaOS/CasaOS-UI#350"
+---
+
+The terminal opens a shell on the box itself, through its SSH server, without leaving the dashboard. Click **Terminal and Logs** in the top bar: the *CasaOS* window opens on its **Terminal** tab.
+
+At `recasaos login:`, type the user name of an account of the box's system (not your dashboard account), then press Enter. To use an SSH port other than 22, type it after the name: `ubuntu:2222`. The terminal remembers the last name and port.
+
+At `Password or private key:`, type that user's password. Nothing you type is shown.
+
+## Log in with a private key
+
+Some servers have no password for their user: cloud machines often allow keys only. Paste the private key at the same prompt instead of a password.
+
+1. Open the private key file in a text editor and copy all of it, from the `-----BEGIN` line to the `-----END` line.
+2. At `Password or private key:`, paste it and press Enter. Nothing of it is shown.
+3. If the key is protected by a passphrase, `Passphrase:` follows: type the passphrase and press Enter.
+
+<Frame caption="A key protected by a passphrase, then a refusal that says why.">
+  <img src="/images/get-started/terminal-key-login.png" alt="The CasaOS window, Terminal tab: recasaos login: ubuntu, Password or private key:, Passphrase:, then Login incorrect (The passphrase does not open this key.) and the login prompt again" />
+</Frame>
+
+The key must be one the user's `~/.ssh/authorized_keys` on the box accepts. It works for OpenSSH keys and PEM keys (`-----BEGIN RSA PRIVATE KEY-----`). The key and its passphrase are used for this connection only: they are not kept on the box and are not written to any log.
+
+<Tip>
+A PuTTY key (a `.ppk` file) does not work as it is. Convert it once: open it in PuTTYgen, then *Conversions*, *Export OpenSSH key*, and paste the file that this saves.
+</Tip>
+
+Hardware keys (types starting with `sk-`, such as a security key) cannot be used here.
+
+## When the login fails
+
+The terminal says `Login incorrect`, followed by the reason, then asks for the user again:
+
+| The reason says | What to do |
+| --- | --- |
+| The passphrase does not open this key. | Type the passphrase again; it is case sensitive. |
+| This is not a private key in OpenSSH or PEM format, or its type is not supported. | Paste the private key, not the public one (`.pub`), and all of it. Convert a `.ppk` key first. |
+| The box refused this user with this key (or password). | Check the user name, and that the key is in that user's `authorized_keys`. The SSH server does not say which of the two is wrong. |
+| No SSH server answers on port … of this box. | Check the port, and that the SSH server runs on the box. |
+| The SSH server on port … is not this box's own. | Another program answers on that port: use the port of the box's SSH server. |
+| The host keys of this box's SSH server cannot be read. | The dashboard cannot check that it talks to the box's own SSH server; it refuses to log in. |
+
+Each attempt, whatever its result, leaves a `terminal login` line in the [CasaOS log](/alerts/logs#the-casaos-log), the **Logs** tab beside the terminal.

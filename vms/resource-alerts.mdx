@@ -2,16 +2,16 @@
 title: "Resource alerts"
 description: "Each container, virtual machine and the machine itself raises an alert when its processor or memory stays above a threshold; a crashed virtual machine raises one too."
 proof: "stub, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 AlertSettingsDialog.vue, StatsPage.vue; README v0.5.265 (defaults); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+proofVersion: v0.5.291
+proofDate: 2026-12-07
+proofRef: "CasaOS-UI v0.4.277 AlertSettingsDialog.vue, StatsPage.vue; README v0.5.265 (defaults); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Alert settings of one container of a multi-container app walked on the CasaOS-UI v0.4.301 stub (e984c00d)"
 ---
 
 By default, an alert is raised when an item's **processor stays above 90 % for 10 minutes**, or its **memory above 90 % for 5 minutes**. A virtual machine that crashes raises one too. Alerts show as a banner, a count on the Statistics icon and a pop-up, and reach your phone under the *resources* category if you [added a channel](/alerts/alerts).
 
 ## Change the thresholds
 
-In **Statistics**, choose the item, then **Alert settings**: for **Processor** and **Memory**, **Enabled**, **Threshold (%)** (1 to 100) and **Duration (minutes)** (1 to 120). **Save**.
+In **Statistics**, choose the item, then **Alert settings**. For an app of several containers, open the app and choose one of its containers: the thresholds are set per container, so the whole app has no **Alert settings**. Then, for **Processor** and **Memory**, **Enabled**, **Threshold (%)** (1 to 100) and **Duration (minutes)** (1 to 120). **Save**.
 
 <Frame caption="The Alert settings dialog of one container.">
   <img width="450" src="/images/vms/resource-alerts-dialog.png" alt="Alert settings dialog for Immich / server: Processor and Memory, each with Enabled ticked, Threshold (%) 90 and Duration (minutes) 10 and 5, Cancel and Save" />

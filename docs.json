@@ -23,7 +23,7 @@
   },
   "favicon": "/favicon.svg",
   "banner": {
-    "content": "These pages describe ReCasaOS **v0.5.279**. Your box shows its version under Settings, Updates.",
+    "content": "These pages describe ReCasaOS **v0.5.291**. Your box shows its version under Settings, Updates.",
     "dismissible": true
   },
   "navbar": {
@@ -66,6 +66,7 @@
           "get-started/requirements",
           "get-started/install",
           "get-started/first-steps",
+          "get-started/terminal",
           "get-started/update",
           "get-started/switch-from-casaos",
           "get-started/uninstall"

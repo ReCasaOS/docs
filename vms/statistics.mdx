@@ -2,8 +2,8 @@
 title: "The Statistics app"
 description: "Processor, memory, network, disk and health of every container, virtual machine and the machine itself, live and over the last 7 days."
 proof: "stub, docker, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
+proofVersion: v0.5.291
+proofDate: 2026-12-07
 proofRef: "CasaOS-UI v0.4.277 StatsPage.vue, statsData.js; README v0.5.265; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 statsData.js; Intel graphics (load, Arc temperature): CasaOS v0.4.154 pkg/gpustats intel.go, statsData.js unchanged in CasaOS-UI v0.4.295 (CHANGELOG v0.5.282, Proof)"
 ---
 
@@ -12,11 +12,30 @@ The **Statistics** app shows, for every container (including the ones you starte
 On a box with an NVIDIA, AMD or Intel graphics card, *Machine* also shows **Graphics card** (its load and its memory in use, in %) and **Graphics card temperature**. An Intel card has the load only, and a temperature only on Arc cards, on recent kernels.
 
 <Frame caption="The Statistics app: items on the left, charts on the right.">
-  <img src="/images/vms/statistics-window.png" alt="Statistics window: lists Containers, Other containers, Virtual Machines and Machine on the left; Immich / server selected with Alert settings; Live, 15 min, 1 h, 24 h, 7 days and Zoom in; Processor, Memory, Network charts with Show as a table" />
+  <img src="/images/vms/statistics-window.png" alt="Statistics window: Containers, Other containers, Virtual Machines and Machine on the left; the app Immich selected, Application · 4 containers; Live, 15 min, 1 h, 24 h, 7 days and Zoom in; Processor, Memory and Network charts of the whole app, with Show as a table" />
 </Frame>
 
 - Choose the items on the left: *Containers*, *Other containers*, *Virtual Machines*, *Machine*.
 - Choose the period: **Live** (every 5 seconds), **15 min**, **1 h**, **24 h** or **7 days**. A common cursor follows all charts; **Zoom in** narrows them.
 - **Show as a table** gives the last, minimum, average and maximum of each series.
 
-The history is kept on the box for 7 days and survives restarts. **Alert settings** sets the [resource alerts](/vms/resource-alerts) of an item.
+The history is kept on the box for 7 days and survives restarts. **Alert settings** sets the [resource alerts](/vms/resource-alerts) of a container, a virtual machine or the machine.
+
+## Apps with several containers
+
+*Containers* lists your apps, not their containers, as the [Logs](/alerts/logs) app does. An app's line shows the whole app: its figures and charts add up all its containers.
+
+The arrow at the end of an app's line opens it and lists its containers. Choose one to see that container alone, with its image, since when it runs, and its **Alert settings**. An app of a single container has nothing to open: its line is that container.
+
+<Frame caption="Immich opened: the container machine-learning chosen.">
+  <img src="/images/vms/statistics-app-opened.png" alt="Statistics window: Immich opened on its containers database, machine-learning, redis and server; immich / machine-learning selected, with Container, Immich, Running, Running since and Alert settings, its image immich-app/immich-machine-learning:release, and its charts" />
+</Frame>
+
+A few figures of a whole app are not a plain sum:
+
+- *Throttled* is the figure of its most throttled container.
+- *Health* is healthy only when every container is.
+- A processor or memory limit is drawn only when every container has one.
+- A stopped container counts as 0.
+- On **24 h** and **7 days** the charts also draw each line's maximum. For a whole app it adds up the maximum of each container, which can be higher than the app ever reached at one time.
+- If the figures of one of its containers cannot be read, the app shows that the measurements could not be read, rather than a smaller sum.
