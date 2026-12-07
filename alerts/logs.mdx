@@ -2,9 +2,9 @@
 title: "Logs"
 description: "The Logs app shows the logs of every app and service, live or over a period, with search, filters and download."
 proof: "stub, ci, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts, whose logs check asserts 7 days and 2048 MB); labels from CasaOS-UI v0.4.277 LogsPage.vue, LogsSettingsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+proofVersion: v0.5.291
+proofDate: 2026-12-07
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts, whose logs check asserts 7 days and 2048 MB); labels from CasaOS-UI v0.4.277 LogsPage.vue, LogsSettingsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Logs app and the CasaOS log of the top bar walked on the CasaOS-UI v0.4.301 stub (e984c00d), the CasaOS log answered from a fixture of 1 209 core lines (the stub has no core log), as in ReCasaOS/CasaOS-UI#351"
 ---
 
 The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps and services print.
@@ -25,5 +25,20 @@ The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps
 <Frame caption="The Logs settings window.">
   <img src="/images/alerts/logs-settings.png" alt="Logs settings window: Retention (days) 7, Size cap (MB) 2048 with a usage bar, Other containers tick box, Used (MB), Oldest line and Path, Close and Save" />
 </Frame>
+
+## The CasaOS log
+
+The Logs app shows your apps. ReCasaOS's own log is elsewhere: click **Terminal and Logs** in the top bar, then the **Logs** tab of the *CasaOS* window.
+
+<Frame caption="The CasaOS log: a warning, and an error opened with a click.">
+  <img src="/images/alerts/casaos-log.png" alt="The CasaOS window, Logs tab: one line per event with its time, its level (INFO, WARN in orange, ERROR in red), its message and its fields dimmed; the WARN line tinted orange; the ERROR line could not mount the network share opened in red with every field on its own line; a terminal login line at the end" />
+</Frame>
+
+- Each line reads: the time, the level in colour, the message, then its fields, dimmed, as `key=value`.
+- Warnings and errors are tinted, so they stand out in a long log.
+- Click a line to open it with every field, one per line; click it again to close it.
+- Only the last 1 000 lines are shown. A note at the top says how many earlier lines there are: the download icon at the top of the window saves the whole log.
+
+Each login to the [terminal](/get-started/terminal) leaves a `terminal login` line here, with the user, the port, the method (`key` or `password`) and the result.
 
 To send logs with a bug report, see [Collect logs for a bug report](/troubleshooting/collect-logs).
