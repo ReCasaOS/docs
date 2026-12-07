@@ -1,0 +1,28 @@
+---
+title: "Clone a box to a second box"
+description: "On a fresh install, add the other box's destination, then Clone to this box: its accounts, settings and chosen apps come here, and both boxes keep running."
+proof: "code"
+proofVersion: v0.5.289
+proofDate: 2026-12-07
+proofRef: "CasaOS-AppManagement v0.4.157; labels from CasaOS-UI v0.4.300 RebuildModal.vue and RestoreFromDestinationModal.vue; steps not walked"
+---
+
+A second box of yours can take the accounts, the settings and the apps you choose from the first one, through the first one's backups. Unlike [a rebuild](/backups/rebuild-a-box), the new box does not replace the other: both keep running.
+
+<Steps>
+  <Step title="Prepare the second box">
+    [Install ReCasaOS](/get-started/install) and [add the destination](/backups/destinations) that holds the first box's backups.
+  </Step>
+  <Step title="Clone to this box">
+    In the *Restore from {name}* window, click **Clone to this box**. Choose the **Backup of the box**, then, for each app, **No**, **Without data** or **With data**.
+  </Step>
+  <Step title="Confirm, then sign in again">
+    Click **Clone to this box**. Sign in again with the account of the other box, read the report and click **Close the report**.
+  </Step>
+</Steps>
+
+The window says what moves: *Comes back: accounts and passwords, settings, file shares, destinations, backup plans and syncs (switched off).* and *Stays from here: this box's identity, fleet, public sharing, disks and storage.*
+
+<Warning>
+The backup plans and the syncs that came from the other box stay switched off. Before switching a plan on, give this box a destination in another folder: two boxes writing to one destination mix their backups, and one's retention deletes the other's.
+</Warning>
