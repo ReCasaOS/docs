@@ -62,7 +62,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47434765937 (
     | `gpu` | `8086:46d1`, the graphics devices by their PCI identifiers, or `none` |
     | `gpu_name` | `Alder Lake-N [UHD Graphics]`, their names when the box knows them |
 
-    An update that fails also sends the release it was installing, the step it stopped at and what was put back; a module's job that fails sends the module, the versions, the step and what was undone. The [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) lists every value.
+    An update that fails also sends the release it was installing, the step it stopped at, what was put back and, when the installer can tell, why, as one word such as `dpkg_locked` or `no_network`, never the text of an error; a module's job that fails sends the module, the versions, the step and what was undone. The [installer's README](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) lists every value.
 
     PostHog derives the country from the address an event comes from; the project discards the address and keeps only the country and the continent.
 
