@@ -1,10 +1,10 @@
 ---
 title: "The terminal"
 description: "Open a shell on the box from the dashboard, with a password or a private key."
-proof: "stub, docker"
-proofVersion: v0.5.291
-proofDate: 2026-12-07
-proofRef: "Prompts walked on the CasaOS-UI v0.4.301 stub (e984c00d), its ssh-login answered by fixtures with the core's own replies (the stub has no SSH server); the login itself proven on a real stack in Docker in ReCasaOS/CasaOS#263 (key-only sshd, locked user; ed25519 keys with and without a passphrase, an RSA PEM key, and each refusal); messages from route/v1/ssh.go at CasaOS v0.4.157; ReCasaOS/CasaOS-UI#350"
+proof: "stub, docker, code"
+proofVersion: v0.5.296
+proofDate: 2026-12-08
+proofRef: "Prompts walked on the CasaOS-UI v0.4.301 stub (e984c00d), its ssh-login answered by fixtures with the core's own replies (the stub has no SSH server); the login itself proven on a real stack in Docker in ReCasaOS/CasaOS#263 (key-only sshd, locked user; ed25519 keys with and without a passphrase, an RSA PEM key, and each refusal); messages from route/v1/ssh.go at CasaOS v0.4.157; ReCasaOS/CasaOS-UI#350. Key file, .ppk and kept key (v0.5.292, CasaOS-UI#354): the Choose a key file button walked at the login prompt of a CasaOS-UI v0.4.306 mock; the key login, the passphrase and the kept-key bar read in the code only, not walked: TerminalCard.vue, terminalLogin.js and router/index.js of CasaOS-UI main (59da7de4), labels from src/assets/lang/en_US.json, the version 2 message from route/v1/ssh.go of CasaOS main"
 ---
 
 The terminal opens a shell on the box itself, through its SSH server, without leaving the dashboard. Click **Terminal and Logs** in the top bar: the *CasaOS* window opens on its **Terminal** tab.
@@ -27,11 +27,32 @@ Some servers have no password for their user: cloud machines often allow keys on
 
 The key must be one the user's `~/.ssh/authorized_keys` on the box accepts. It works for OpenSSH keys and PEM keys (`-----BEGIN RSA PRIVATE KEY-----`). The key and its passphrase are used for this connection only: they are not kept on the box and are not written to any log.
 
-<Tip>
-A PuTTY key (a `.ppk` file) does not work as it is. Convert it once: open it in PuTTYgen, then *Conversions*, *Export OpenSSH key*, and paste the file that this saves.
-</Tip>
+A PuTTY key (a `.ppk` file) of version 3 works as it is, with or without a passphrase: see [Choose a key file](#choose-a-key-file) below, or paste it like any other key.
 
 Hardware keys (types starting with `sk-`, such as a security key) cannot be used here.
+
+## Choose a key file
+
+Instead of pasting, read the key from its file. Above the terminal, click **Choose a key file** and pick the private key.
+
+1. At `recasaos login:`, type the user name, or leave the name the prompt offers. You can also pick the file first: the terminal then logs in as the user the prompt offers.
+2. Click **Choose a key file** and pick the file. The terminal logs in with it at once.
+3. If the key has a passphrase, `Passphrase:` follows: type it and press Enter.
+
+OpenSSH keys, PEM keys and PuTTY `.ppk` files of version 3 are read as they are. A `.ppk` file of version 2 is refused. To convert it, open it in PuTTYgen 0.75 or later, load it, check that *PPK file version* is 3 under *Key*, *Parameters for saving key files*, then save the private key again. Or use *Conversions*, *Export OpenSSH key* and choose that file.
+
+### The key kept for this tab
+
+After a login that works, the bar shows **Key kept until this tab is closed** and the file name. Log in again as the same user on the same port, and the terminal reuses the key and its passphrase: nothing to choose or type.
+
+The key and its passphrase live in the memory of the dashboard tab, and nowhere else. The terminal forgets them when:
+
+- you close or reload the tab;
+- you log out of the dashboard;
+- a login is refused;
+- you click **Use another key**.
+
+After that, the next login asks for a key again.
 
 ## When the login fails
 
@@ -40,7 +61,8 @@ The terminal says `Login incorrect`, followed by the reason, then asks for the u
 | The reason says | What to do |
 | --- | --- |
 | The passphrase does not open this key. | Type the passphrase again; it is case sensitive. |
-| This is not a private key in OpenSSH or PEM format, or its type is not supported. | Paste the private key, not the public one (`.pub`), and all of it. Convert a `.ppk` key first. |
+| This is not a private key in OpenSSH, PEM or PuTTY (.ppk) format, or its type is not supported. | Use the private key, not the public one (`.pub`), and all of it. |
+| This PuTTY key file is in the older format (version 2), which the terminal does not take. | Save it again as version 3 in PuTTYgen, as above, and use the new file. |
 | The box refused this user with this key (or password). | Check the user name, and that the key is in that user's `authorized_keys`. The SSH server does not say which of the two is wrong. |
 | No SSH server answers on port … of this box. | Check the port, and that the SSH server runs on the box. |
 | The SSH server on port … is not this box's own. | Another program answers on that port: use the port of the box's SSH server. |

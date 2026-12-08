@@ -2,9 +2,9 @@
 title: "Update apps"
 description: "An app with an update shows an Update badge. Update one app, every app at once, or let them update at night; a copy is kept so you can go back."
 proof: "stub, ci, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofVersion: v0.5.296
+proofDate: 2026-12-08
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Rebuild images section: the menu entry walked on a CasaOS-UI v0.4.306 mock with an app marked built by a routed fixture, the rebuild itself read in the code only: CasaOS-UI AppCard.vue and en_US.json, CasaOS-AppManagement service/compose_rebuild_images.go, CHANGELOG [0.5.293]"
 ---
 
 When a newer version of an app's image is out, its tile shows an **Update** badge. Update it with **Check then update** in the app's menu.
@@ -37,6 +37,17 @@ Before an update the box keeps a copy of the app's data, if there is room. In th
 ## Vulnerabilities
 
 With the [vulnerability scan](https://github.com/ReCasaOS/ReCasaOS-VulnScan) module, a badge says when an update fixes critical or exploited vulnerabilities, and **Check the new version before an update** blocks an update whose new version has more critical vulnerabilities than the installed one. The owner can still choose **Update anyway**.
+
+## An app built on the box
+
+An app whose compose file has `build:` sections runs images no registry holds, so **Check then update** never finds anything for it. Its menu also has **Rebuild images**. It builds the images again from the app's source folder, then restarts the app on them. If the build fails, the app keeps the images it ran. If its containers will not start on the new images, they get the old ones back.
+
+The entry shows only for such apps. Four limits:
+
+- It does not fetch new source. Put the new code in the folder first.
+- It serves a stack you started by hand from its source folder. An app installed from the dashboard with a compose file alone has no Dockerfile, and **Rebuild images** refuses it and says why.
+- No copy of the data is kept before, and the vulnerability check does not run.
+- *Update every app* and the nights leave it alone.
 
 ## Stop checking an app
 
