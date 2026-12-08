@@ -2,9 +2,9 @@
 title: "The Statistics app"
 description: "Processor, memory, network, disk and health of every container, virtual machine and the machine itself, live and over the last 7 days."
 proof: "stub, docker, code"
-proofVersion: v0.5.291
-proofDate: 2026-12-07
-proofRef: "CasaOS-UI v0.4.277 StatsPage.vue, statsData.js; README v0.5.265; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 statsData.js; Intel graphics (load, Arc temperature): CasaOS v0.4.154 pkg/gpustats intel.go, statsData.js unchanged in CasaOS-UI v0.4.295 (CHANGELOG v0.5.282, Proof)"
+proofVersion: v0.5.296
+proofDate: 2026-12-08
+proofRef: "CasaOS-UI v0.4.277 StatsPage.vue, statsData.js; README v0.5.265; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 statsData.js; Intel graphics (load, Arc temperature): CasaOS v0.4.154 pkg/gpustats intel.go, statsData.js unchanged in CasaOS-UI v0.4.295 (CHANGELOG v0.5.282, Proof); processor switch: CasaOS-UI v0.4.306 (CasaOS-UI#358) statsData.js, statsFormat.js, StatsPage.vue, AlertSettingsDialog.vue, walked on its stub; alert units: CasaOS-AppManagement pkg/dockerstats/measure.go, CasaOS pkg/hoststats/collector.go, CasaOS-VirtManagement pkg/vmstats/sample.go"
 ---
 
 The **Statistics** app shows, for every container (including the ones you started by hand), every virtual machine and the machine itself: **Processor**, **Memory**, **Network**, **Disk**, free space, processes, restarts and **Health**. Open its card in the app grid.
@@ -18,6 +18,16 @@ On a box with an NVIDIA, AMD or Intel graphics card, *Machine* also shows **Grap
 - Choose the items on the left: *Containers*, *Other containers*, *Virtual Machines*, *Machine*.
 - Choose the period: **Live** (every 5 seconds), **15 min**, **1 h**, **24 h** or **7 days**. A common cursor follows all charts; **Zoom in** narrows them.
 - **Show as a table** gives the last, minimum, average and maximum of each series.
+
+## Processor: one core or the whole machine
+
+A processor percent is first shown as Docker gives it: **% of one core**. A container that keeps one core busy reads 100 %, so on a four-core box the figures go up to 400 %.
+
+The switch next to the periods turns it into **% of the machine**: the same load divided by the machine's cores, from 0 to 100 %. On a four-core box, 300 % of one core reads 75 % of the machine. The list, the figures, the charts with their maximum lines, the processor limit line and the table all follow, and the chart says which percent it shows, for example "% of the machine (4 cores)". Your choice is kept for your account.
+
+*Throttled* is a share of time, not of cores: it stays as it is. If the box cannot tell how many cores it has, the figures stay per core and the chart says so.
+
+Resource alert thresholds are not changed by the switch: they were never a percent of one core. A container's processor threshold is compared with its processor limit, or with the whole machine when it has no limit; the machine's with the whole machine; a virtual machine's with its own virtual processors. **Alert settings** says which, under the processor rule.
 
 The history is kept on the box for 7 days and survives restarts. **Alert settings** sets the [resource alerts](/vms/resource-alerts) of a container, a virtual machine or the machine.
 
