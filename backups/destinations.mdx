@@ -1,10 +1,10 @@
 ---
 title: "Add a backup destination"
-description: "S3, SFTP, FTP, WebDAV, SMB, OneDrive, Google Drive or Dropbox: add it under Settings, Backup destinations, then Check that the box reaches it."
+description: "S3, SFTP, FTP, WebDAV, SMB, OneDrive, Google Drive, Dropbox or MEGA: add it under Settings, Backup destinations, then Check that the box reaches it."
 proof: "stub, ci, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup destination, and the daemon answers for it; An encrypted destination, and deleting a backup; A destination kept with restic, over SFTP and over S3); fields and sign-in from CasaOS-UI v0.4.277 BackupDestinations.vue and backupBackends.js; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups)"
+proofVersion: v0.5.296
+proofDate: 2026-12-08
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup destination, and the daemon answers for it; An encrypted destination, and deleting a backup; A destination kept with restic, over SFTP and over S3); fields and sign-in from CasaOS-UI v0.4.277 BackupDestinations.vue and backupBackends.js; walked on the CasaOS-UI v0.4.277 stub, backup routes answered from fixtures (_work/docs-shots/fixtures/backups); MEGA from CasaOS-UI#357 (v0.5.294, CasaOS-UI v0.4.304) backupBackends.js and en_US.json, and CHANGELOG [0.5.294]: rclone v1.76.0 in Docker creates the MEGA remote at once with its password stored obscured and refuses a wrong login with its own error; the MEGA form (fields and help) walked on a CasaOS-UI v0.4.306 mock; no real MEGA account tried"
 ---
 
 Open **Settings**, **System**, **Backup destinations**, **Configure**, then the **Destinations** tab. Fill in the *New destination* form, then **Save destination**: nothing is sent before you save, and the box then checks that it reaches the destination. **Check** checks it again later (*Reachable, … free*).
@@ -22,6 +22,7 @@ Open **Settings**, **System**, **Backup destinations**, **Configure**, then the 
 | **FTP (unencrypted)** | `host`, `user`, `port`, `pass` |
 | **WebDAV** | `url`, `vendor`, `user`, `pass` |
 | **SMB (NAS, Windows share)** | the **Share (and folder)**, as `share` or `share/folder` (the user given must be able to write there), then `host`, `user`, `pass`, `domain` |
+| **MEGA** | the account's email as `user`, its password as `pass` (kept hidden) and `hard_delete` |
 | **OneDrive**, **Google Drive**, **Dropbox** | a sign-in (below) |
 
 Each row of *rclone options* uses rclone's own option names; leave blank what you do not need, or **Add an option rclone knows**.
@@ -29,6 +30,16 @@ Each row of *rclone options* uses rclone's own option names; leave blank what yo
 <Note>
 For S3, give a bucket you created. Without one, each app is put in a bucket named after it, which most providers refuse.
 </Note>
+
+## MEGA
+
+Set `hard_delete` to `true`. Otherwise the space that old backups free stays in MEGA's rubbish bin and counts against the account's storage.
+
+<Warning>
+An account with two-factor sign-in cannot be used: the code it asks for expires before the next backup.
+</Warning>
+
+No backup to a real MEGA account has been tried yet. The box was checked to create the destination at once, with the password stored obscured, and to refuse a wrong login with rclone's own error.
 
 ## Cloud drives: sign in
 
