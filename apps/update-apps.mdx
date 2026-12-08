@@ -4,7 +4,7 @@ description: "An app with an update shows an Update badge. Update one app, every
 proof: "stub, ci, code"
 proofVersion: v0.5.296
 proofDate: 2026-12-08
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Rebuild images section: the menu entry walked on a CasaOS-UI v0.4.306 mock with an app marked built by a routed fixture, the rebuild itself read in the code only: CasaOS-UI AppCard.vue and en_US.json, CasaOS-AppManagement service/compose_rebuild_images.go, CHANGELOG [0.5.293]; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Rebuild images section: the menu entry walked on a CasaOS-UI v0.4.306 mock with an app marked built by a routed fixture, the rebuild itself read in the code only: CasaOS-UI AppCard.vue and en_US.json, CasaOS-AppManagement service/compose_rebuild_images.go, CHANGELOG [0.5.293]; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); the progress card while it builds: ReCasaOS/CasaOS-AppManagement#132 + ReCasaOS/CasaOS-UI#359 (UI v0.4.307, in v0.5.297), CoreService.vue"
 ---
 
 When a newer version of an app's image is out, its tile shows an **Update** badge. Update it with **Check then update** in the app's menu.
@@ -40,7 +40,7 @@ With the [vulnerability scan](https://github.com/ReCasaOS/ReCasaOS-VulnScan) mod
 
 ## An app built on the box
 
-An app whose compose file has `build:` sections runs images no registry holds, so **Check then update** never finds anything for it. Its menu also has **Rebuild images**. It builds the images again from the app's source folder, then restarts the app on them. If the build fails, the app keeps the images it ran. If its containers will not start on the new images, they get the old ones back.
+An app whose compose file has `build:` sections runs images no registry holds, so **Check then update** never finds anything for it. Its menu also has **Rebuild images**. It builds the images again from the app's source folder, then restarts the app on them. While it builds, the progress card reads *Building the images*, with the service and the step the build is on. If the build fails, the app keeps the images it ran. If its containers will not start on the new images, they get the old ones back.
 
 The entry shows only for such apps. Four limits:
 
