@@ -4,12 +4,12 @@ description: "Backups copy an app's data, or the box's own settings, to a destin
 proof: "ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup destination, and the daemon answers for it; A backup of it, through rclone, found on disk; A retention on demand); labels from CasaOS-UI v0.4.277"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: A backup destination, and the daemon answers for it; A backup of it, through rclone, found on disk; A retention on demand); labels from CasaOS-UI v0.4.277; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 A backup copies an app's data (the folders it mounts, and its compose file) or the box's own settings to a **destination**: a cloud bucket, a server, a NAS or a cloud drive. You run backups by hand or on a schedule, keep as many as you choose, and restore them from the same window.
 
-Everything starts in **Settings**, **System**, **Backup destinations**, **Configure**. The *Backups* window has four tabs: **Destinations**, **Schedules**, **Left out** and **History**, plus a **Running** tab that appears while a backup is running. On the new dashboard, the *Backups* card opens it too.
+Everything starts in **Settings**, **Storage and backups**, **Backup destinations**, **Configure**. The *Backups* window has four tabs: **Destinations**, **Schedules**, **Left out** and **History**, plus a **Running** tab that appears while a backup is running. On the new dashboard, the *Backups* card opens it too.
 
 <Frame caption="The Running tab while a backup of an app is copied.">
   <img src="/images/backups/how-backups-work-running.png" alt="The Backups window on the Running tab, next to Destinations, Schedules, Left out and History: Nextcloud to S3, on demand, with a progress bar, the folder being copied and a Stop button" />

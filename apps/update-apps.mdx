@@ -4,7 +4,7 @@ description: "An app with an update shows an Update badge. Update one app, every
 proof: "stub, ci, code"
 proofVersion: v0.5.296
 proofDate: 2026-12-08
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Rebuild images section: the menu entry walked on a CasaOS-UI v0.4.306 mock with an app marked built by a routed fixture, the rebuild itself read in the code only: CasaOS-UI AppCard.vue and en_US.json, CasaOS-AppManagement service/compose_rebuild_images.go, CHANGELOG [0.5.293]"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: Every app at once; The update kept a copy before it); labels from CasaOS-UI v0.4.277 UpdateAllModal.vue, AppCard.vue, AppAutoUpdateModal.vue, UpdateBlockedModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Rebuild images section: the menu entry walked on a CasaOS-UI v0.4.306 mock with an app marked built by a routed fixture, the rebuild itself read in the code only: CasaOS-UI AppCard.vue and en_US.json, CasaOS-AppManagement service/compose_rebuild_images.go, CHANGELOG [0.5.293]; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 When a newer version of an app's image is out, its tile shows an **Update** badge. Update it with **Check then update** in the app's menu.
@@ -28,7 +28,7 @@ Before an update the box keeps a copy of the app's data, if there is room. In th
 
 ## At night
 
-**Settings**, **System**, **Automatic app updates**, **Open**: turn on **Update {app} automatically** for the apps you want. Every night at two, on the box's clock, they are updated one after another. An app that does not start again is put back on the version it ran, and you get an alert. **Wait before updating** (no wait, 1, 3 or 7 days) gives a broken image time to be replaced.
+**Settings**, **Docker and apps**, **Automatic app updates**, **Configure**: turn on **Update {app} automatically** for the apps you want. Every night at two, on the box's clock, they are updated one after another. An app that does not start again is put back on the version it ran, and you get an alert. **Wait before updating** (no wait, 1, 3 or 7 days) gives a broken image time to be replaced.
 
 <Frame caption="The Automatic app updates window: a switch per app, and what the last nights did.">
   <img src="/images/apps/update-apps-automatic-updates.png" alt="The Automatic app updates window: the Wait before updating menu, the Check the new version before an update switch, one switch per app, and the Last nights list." />

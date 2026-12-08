@@ -4,14 +4,14 @@ description: "ReCasaOS answers in HTTPS on port 443. To give that port to a reve
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS/issues/127; CasaOS-Gateway#9 in v0.5.120; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofRef: "https://github.com/ReCasaOS/CasaOS/issues/127; CasaOS-Gateway#9 in v0.5.120; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 ReCasaOS answers in HTTPS on port 443 with its own certificate, so an app that needs port 443, such as Nginx Proxy Manager, cannot start on it. Turn ReCasaOS's HTTPS port off, or move it.
 
 ## In the dashboard (v0.5.120 and later)
 
-Open **Settings**, then **Web UI port**, **Change**: in *Edit Web UI port*, tick **Off** next to **HTTPS port**, then **Save**. The plain HTTP port stays; if you opened the page over HTTPS, you are taken to the HTTP address after saving.
+Open **Settings**, **System**, **Web UI port**, **Configure**: in *Edit Web UI port*, tick **Off** next to **HTTPS port**, then **Save**. The plain HTTP port stays; if you opened the page over HTTPS, you are taken to the HTTP address after saving.
 
 ## By hand
 

@@ -4,14 +4,14 @@ description: "Make one box the master, give each other box a code, and see and u
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Fleet relay); labels from CasaOS-UI v0.4.277 FleetModal.vue, AddBoxDialog.vue, FleetPage.vue, OverviewTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Fleet relay); labels from CasaOS-UI v0.4.277 FleetModal.vue, AddBoxDialog.vue, FleetPage.vue, OverviewTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 Several boxes can be seen and driven from one of them, the **master**. The master gives each box a code; the box joins with it. The boxes talk through a private network set up by a relay: the official one is `https://relay.recasaos.org`. The relay sees which boxes connect and when, never what they exchange.
 
 ## Make this box the master
 
-**Settings**, **System**, **Fleet**, **Configure**: choose **This box is the master**, keep the official relay (or type your own), then **Enable**. The master adds itself to its fleet.
+**Settings**, **Accounts and access**, **Fleet**, **Configure**: choose **This box is the master**, keep the official relay (or type your own), then **Enable**. The master adds itself to its fleet.
 
 <Frame caption="The Fleet window with This box is the master chosen, before Enable.">
   <img src="/images/fleet/fleet-master-form.png" alt="Fleet window: None, This box is the master (selected), This box joins a fleet; Relay server field with https://relay.recasaos.org, Advanced settings switch, Enable button" />
@@ -28,7 +28,7 @@ Several boxes can be seen and driven from one of them, the **master**. The maste
     </Frame>
   </Step>
   <Step title="On the other box">
-    **Settings**, **System**, **Fleet**, **Configure**: choose **This box joins a fleet**, **Paste the enrolment code**, then **Join**. It shows *Connected since…* once the master accepts it.
+    **Settings**, **Accounts and access**, **Fleet**, **Configure**: choose **This box joins a fleet**, **Paste the enrolment code**, then **Join**. It shows *Connected since…* once the master accepts it.
   </Step>
 </Steps>
 
