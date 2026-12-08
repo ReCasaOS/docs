@@ -4,7 +4,7 @@ description: "Click the App Store icon, pick an app and click Install; or instal
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: The store, on the ReCasaOS catalogue; An app, from a compose file); labels from CasaOS-UI v0.4.277 AppPanel.vue, ImportPanel.vue, AppSection.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: The store, on the ReCasaOS catalogue; An app, from a compose file); labels from CasaOS-UI v0.4.277 AppPanel.vue, ImportPanel.vue, AppSection.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 Click the **App Store** icon on your home page (the icon, not its name), find an app, and click **Install**. To install an app the store does not have, use **Install a customized app** in the **+** menu of the app grid.
@@ -39,4 +39,4 @@ A compose file can also be edited after install: see [Compose and .env](/apps/co
 
 ## Variables for every app
 
-**Settings**, **System**, **Global variables**, **Configure** (owner only): **Add a variable** with a **Name** and a **Value**, such as an API key. Every app of the box receives it; an app that sets a variable of the same name keeps its own.
+**Settings**, **Docker and apps**, **Global variables**, **Configure** (owner only): **Add a variable** with a **Name** and a **Value**, such as an API key. Every app of the box receives it; an app that sets a variable of the same name keeps its own.

@@ -4,7 +4,7 @@ description: "Sign in, find your way around the home page and the settings panel
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue"
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture"
 ---
 
 Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
@@ -36,11 +36,19 @@ An app's tile tells its state: the version it runs, the newer version in a green
 
 ## The settings panel
 
-Click **Settings** in the top bar. The panel has three columns: **Display**, **System** and **Updates**.
+Click **Settings** in the top bar. The categories are on the left: **Display**, **System**, **Storage and backups**, **Docker and apps**, **Accounts and access**, **Monitoring** and **Updates**. Click one to see its settings on the right. An account that is not the owner sees *Display* only.
 
-<Frame caption="The Display column of the settings panel.">
-  <img width="420" src="/images/get-started/settings-display.png" alt="Display settings: search bar, search engine, language, appearance, wallpaper, recommended apps, new dashboard (beta), new login page (beta), terminal full screen, app launching" />
+<Frame caption="The Display category of the settings panel.">
+  <img src="/images/get-started/settings-display.png" alt="The settings panel: the seven categories on the left, Display open on the right with language, appearance, wallpaper, the dashboard switches, app launching, the terminal, footer news, API widgets and weather" />
 </Frame>
+
+To find a setting without knowing its category, type in **Search settings** at the top, or press <kbd>/</kbd> while the panel is open. The panel then lists the matching settings of every category, under the name of their category. Clear the field to get the categories back.
+
+<Frame caption="Searching for update: the matches of two categories.">
+  <img src="/images/get-started/settings-search.png" alt="Search settings with the word update: Automatic app updates under Docker and apps, Update automatically under Updates" />
+</Frame>
+
+On a phone the categories come first; tap one to open it, and **Settings** at the top to go back.
 
 - **Language** and **Appearance** (Light, Dark or Follow the system) are under *Display*.
 - **New dashboard (beta)** switches to the new home page: a health strip across the top and the system apps in a row of their own. Turn it off to go back to the classic one.

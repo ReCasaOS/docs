@@ -4,14 +4,14 @@ description: "Sign the box in to a registry once, so it can install and update a
 proof: "stub, code"
 proofVersion: v0.5.275
 proofDate: 2026-12-05
-proofRef: "Settings, System, Private registries walked on the CasaOS-UI v0.4.286 stub: the list, the form sent empty, a login refused, a login kept, the deletion; code: CasaOS-AppManagement v0.4.153 pkg/docker/logins.go (the login tried before it is kept, Docker Hub, credential helpers) and service/backup_system.go (root's Docker configuration in the box backup), CasaOS-UI v0.4.286 RegistriesModal.vue"
+proofRef: "Settings, System, Private registries walked on the CasaOS-UI v0.4.286 stub: the list, the form sent empty, a login refused, a login kept, the deletion; code: CasaOS-AppManagement v0.4.153 pkg/docker/logins.go (the login tried before it is kept, Docker Hub, credential helpers) and service/backup_system.go (root's Docker configuration in the box backup), CasaOS-UI v0.4.286 RegistriesModal.vue; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 An app whose image sits in a private registry (ghcr.io, a GitLab registry, your own) installs only on a box signed in to that registry. Give the box the login once: every later pull from that registry uses it, for installs and for updates.
 
 <Steps>
   <Step title="Open the window">
-    **Settings**, **System**, **Private registries**, **Configure** (owner only). It lists the registries the box is signed in to, each with its user name.
+    **Settings**, **Docker and apps**, **Private registries**, **Configure** (owner only). It lists the registries the box is signed in to, each with its user name.
 
     <Frame caption="The Private registries window.">
       <img src="/images/apps/private-registries-list.png" alt="The Private registries window: ghcr.io with the user octocat and Docker Hub with the user acme, each with a Delete button, then Add a registry and Close." />

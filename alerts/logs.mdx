@@ -4,7 +4,7 @@ description: "The Logs app shows the logs of every app and service, live or over
 proof: "stub, ci, code"
 proofVersion: v0.5.291
 proofDate: 2026-12-07
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts, whose logs check asserts 7 days and 2048 MB); labels from CasaOS-UI v0.4.277 LogsPage.vue, LogsSettingsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Logs app and the CasaOS log of the top bar walked on the CasaOS-UI v0.4.301 stub (e984c00d), the CasaOS log answered from a fixture of 1 209 core lines (the stub has no core log), as in ReCasaOS/CasaOS-UI#351"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts, whose logs check asserts 7 days and 2048 MB); labels from CasaOS-UI v0.4.277 LogsPage.vue, LogsSettingsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); Logs app and the CasaOS log of the top bar walked on the CasaOS-UI v0.4.301 stub (e984c00d), the CasaOS log answered from a fixture of 1 209 core lines (the stub has no core log), as in ReCasaOS/CasaOS-UI#351; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps and services print.
@@ -20,7 +20,7 @@ The **Logs** card in the app grid (or **Logs** in an app's menu) shows what apps
 
 ## Keep them
 
-**Settings**, **System**, **Logs**, **Configure**: **Retention (days)** (7 by default) and **Size cap (MB)** (2048 by default). **Other containers** also follows containers started outside ReCasaOS. The logs are kept under `/DATA/AppData/casaos/logs`.
+**Settings**, **Monitoring**, **Logs**, **Configure**: **Retention (days)** (7 by default) and **Size cap (MB)** (2048 by default). **Other containers** also follows containers started outside ReCasaOS. The logs are kept under `/DATA/AppData/casaos/logs`.
 
 <Frame caption="The Logs settings window.">
   <img src="/images/alerts/logs-settings.png" alt="Logs settings window: Retention (days) 7, Size cap (MB) 2048 with a usage bar, Other containers tick box, Used (MB), Oldest line and Path, Close and Save" />

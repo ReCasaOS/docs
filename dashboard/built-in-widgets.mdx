@@ -4,7 +4,7 @@ description: "The time, system status, storage and network widgets; on the new d
 proof: "stub, docker, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue; one app failed among good ones: CasaOS-UI v0.4.294 healthTiles.js, metricCards.js, walked on its mock; Intel graphics and the video part of the load: CasaOS v0.4.154 pkg/gpustats (intel.go, perf_linux.go, nvidia.go), CasaOS-UI v0.4.295 MetricCards.vue; seen on an Intel Iris Xe test box and an RTX 3080 before v0.5.282 (CHANGELOG v0.5.282, Proof); Given to line: CasaOS-AppManagement v0.4.154 route/v2/gpu.go, CasaOS-UI v0.4.293 MetricCards.vue, seen with an RTX 3080 in Docker before v0.5.280 (CHANGELOG v0.5.280, Proof)"
+proofRef: "CasaOS-UI v0.4.277 src/widgets, HealthStrip.vue, WeatherModal.vue, FeedsModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 MetricCards.vue, HealthStrip.vue; one app failed among good ones: CasaOS-UI v0.4.294 healthTiles.js, metricCards.js, walked on its mock; Intel graphics and the video part of the load: CasaOS v0.4.154 pkg/gpustats (intel.go, perf_linux.go, nvidia.go), CasaOS-UI v0.4.295 MetricCards.vue; seen on an Intel Iris Xe test box and an RTX 3080 before v0.5.282 (CHANGELOG v0.5.282, Proof); Given to line: CasaOS-AppManagement v0.4.154 route/v2/gpu.go, CasaOS-UI v0.4.293 MetricCards.vue, seen with an RTX 3080 in Docker before v0.5.280 (CHANGELOG v0.5.280, Proof); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 ## On the classic dashboard
@@ -26,7 +26,7 @@ The left column holds the time, **System status** (processor and memory), **Stor
 
 ## The weather
 
-**Settings**, **System**, **Weather**, **Configure**: search a **Place**, choose the **Units**, turn on **Show the weather on the dashboard**, then **Save**. It shows at the top right of the new dashboard. The box asks Open-Meteo every 30 minutes with the coordinates of that place only; the place you search for is sent to Open-Meteo too.
+**Settings**, **Display**, **Weather**, **Configure**: search a **Place**, choose the **Units**, turn on **Show the weather on the dashboard**, then **Save**. It shows at the top right of the new dashboard. The box asks Open-Meteo every 30 minutes with the coordinates of that place only; the place you search for is sent to Open-Meteo too.
 
 <Frame caption="The Weather window.">
   <img src="/images/dashboard/built-in-widgets-weather.png" alt="The Weather window: the switch Show the weather on the dashboard, the Place field, the Units choice (°C, km/h or °F, mph), and Cancel and Save." />
@@ -34,4 +34,4 @@ The left column holds the time, **System status** (processor and memory), **Stor
 
 ## Footer news
 
-**Settings**, **System**, **Footer news**, **Configure**: turn on **Show headlines in the footer** and list up to 10 RSS or Atom feeds, one address per line. The box reads them every 30 minutes, from the Internet only. Without a choice of yours, the footer shows the ReCasaOS releases.
+**Settings**, **Display**, **Footer news**, **Configure**: turn on **Show headlines in the footer** and list up to 10 RSS or Atom feeds, one address per line. The box reads them every 30 minutes, from the Internet only. Without a choice of yours, the footer shows the ReCasaOS releases.

@@ -4,7 +4,7 @@ description: "Short answers: price, CasaOS, ARM, Docker, the anonymous statistic
 proof: "ci, code"
 proofVersion: v0.5.290
 proofDate: 2026-12-07
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47813064228 (steps: Statistics are off after an install with --no-telemetry; Statistics reach a local capture server, never PostHog, heartbeat with the new properties and update_failed included); the cause of a failure: scripts/test-install-telemetry.sh and ReCasaOS/CasaOS#261's tests; README of CasaOS-Install at v0.5.290"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47813064228 (steps: Statistics are off after an install with --no-telemetry; Statistics reach a local capture server, never PostHog, heartbeat with the new properties and update_failed included); the cause of a failure: scripts/test-install-telemetry.sh and ReCasaOS/CasaOS#261's tests; README of CasaOS-Install at v0.5.290; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
 ---
 
 <AccordionGroup>
@@ -33,7 +33,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47813064228 (
 
     **Which box.** A random identifier made on first use and kept in `/var/lib/casaos/telemetry.json` (readable by root only). It derives from nothing on the machine.
 
-    **What is sent.** In the dashboard, **Settings**, then **Anonymous usage statistics**, **See what is sent** shows the exact values your box would send.
+    **What is sent.** In the dashboard, **Settings**, **System**, then **Anonymous usage statistics**, **See what is sent** shows the exact values your box would send.
 
     | Property | Example |
     |---|---|
@@ -70,7 +70,7 @@ proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47813064228 (
 
     **Turn them off**, in any one of these ways. An update never turns them back on.
 
-    - In the dashboard: the **Anonymous usage statistics** switch in **Settings**. It takes effect at once.
+    - In the dashboard: the **Anonymous usage statistics** switch in **Settings**, **System**. It takes effect at once.
     - At install or update: add `--no-telemetry`.
 
       ```bash
