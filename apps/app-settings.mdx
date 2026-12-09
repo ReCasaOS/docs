@@ -2,30 +2,32 @@
 title: "App settings"
 description: "Open an app's Settings: image and tag, address, ports, volumes, environment, resources and restart policy; and, for the owner, who sees it."
 proof: "stub, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofVersion: v0.5.303
+proofDate: 2026-12-09
+proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); section list, save bar and Environment filter walked on the CasaOS-UI v0.4.311 stub (CasaOS#275, CasaOS-UI#373)"
 ---
 
-Open the app's menu, **Settings**. The **Settings** tab has one card per service:
+Open the app's menu, **Settings**. The **Settings** tab lists the sections of each service on the left, each with a one-line summary of what it holds; click one to show it on the right:
 
-<Frame caption="The Settings tab of an app: one card per service, with Save at the bottom.">
-  <img src="/images/apps/app-settings-settings-tab.png" alt="The Settings window of an app on the Settings tab: the cards Image (Docker Image and Tag), General (Title, Icon URL, Web UI) and Network, with a Save button." />
+<Frame caption="The Settings tab of an app: the sections on the left, the one picked on the right, and the save bar at the bottom.">
+  <img src="/images/apps/app-settings-settings-tab.png" alt="The Settings window of an app on the Settings tab: a list of sections (Image, General, Network, Volumes, Environment, Devices and command, Resources, Container) with a summary under each, the Image section shown with Docker Image and Tag, and a bar saying No changes with the buttons Discard and Save and apply." />
 </Frame>
 
 
-| Card | What it sets |
+| Section | What it sets |
 |---|---|
 | **Image** | the **Docker Image** and its **Tag** |
 | **General** | the **Title**, the **Icon URL**, and the **Web UI** address: `http://` or `https://`, a hostname (for an app behind a reverse proxy), the **Port** and a path |
 | **Network** | the **Network** (bridge, host or none) and each **Port** (*Host*, *Container*, *Protocol*) |
 | **Volumes** | the folders and volumes the app mounts |
-| **Environment** | the **Environment Variables** (and labels, when the box supports them) |
+| **Environment** | the **Environment Variables** (and labels, when the box supports them); the filter above them keeps the variables whose name or value matches |
 | **Devices and command** | devices and the container command |
 | **Resources** | **Privileges**, **Use the GPU** (see [GPU for apps](/apps/gpu-for-apps)), **Memory Limit**, **CPU Limit**, **CPU Shares** |
 | **Container** | **Restart Policy** (`no`, `on-failure`, `always`, `unless-stopped`), capabilities, container name |
 
-Click **Save**: the app is recreated with the new settings.
+A section with a field to correct turns red in the list, and a failed save shows it. On a phone the sections are a row you scroll sideways.
+
+The bar at the bottom says **No changes** or that something changed. **Discard** puts the settings back as they were; **Save and apply** pulls the image and recreates the containers whose settings changed, then starts the app. Leaving the **Settings** tab with changes not saved asks first.
 
 <Note>
 Choosing a newer major version in **Tag** can change how the app works: read its release notes first.
