@@ -4,7 +4,7 @@ description: "Add a channel (ntfy, Telegram, e-mail, or Discord, Gotify, Matrix 
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts); labels from CasaOS-UI v0.4.277 AlertsModal.vue, alertChannels.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts); labels from CasaOS-UI v0.4.277 AlertsModal.vue, alertChannels.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); Link in the messages (CasaOS#279): CasaOS-UI v0.4.315 AlertsModal.vue, CHANGELOG [0.5.305], not walked"
 ---
 
 The box can tell you when something needs you: a backup that failed, a disk failing or full, an app that stopped, an update that paused. **Nothing is sent until you add a channel.**
@@ -39,5 +39,11 @@ A channel's address and secrets stay on the box and are never shown again: to ch
 ## What to send
 
 Tick the categories under **What to send**: backups and restores, disks and RAID, updates and new releases, apps that fail or stop, resources (processor and memory), the fleet, the night's automatic app updates, the weekly cleanup, vulnerabilities fixed by an update. **A disk counts as full above** sets the disk threshold.
+
+## Link in the messages
+
+Messages end with a link to your dashboard. By default the box picks its address; on a box with several network cards it takes the first card in alphabetical order, which is not always the one you use. To choose it, fill in **Link in the messages**, in the card below **What to send**, then **Save**: an IP address, a host name with an optional port, or an `http` or `https` address (a reverse-proxy path is kept). The links to the logs use it too. Leave it empty for the address the box picks.
+
+## When a message cannot be sent
 
 If the last alert to a channel could not be sent, the window says so at the top.
