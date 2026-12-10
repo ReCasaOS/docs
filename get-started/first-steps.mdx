@@ -4,7 +4,7 @@ description: "Sign in, find your way around the home page and the settings panel
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px); the app menu and App launching (CasaOS#273, #276): CasaOS-UI v0.4.315 AppCard.vue, AppLaunchModal.vue, TopBar.vue, CHANGELOG [0.5.304], not walked"
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px); the app menu and App launching (CasaOS#273, #276): walked on the CasaOS-UI v0.4.315 mock; the qBittorrent default and the browser-only fallback read in appLaunchPreference.js and AppLaunchModal.vue"
 ---
 
 Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
@@ -40,13 +40,13 @@ The three dots on an app's tile open its menu. It starts with **Open**, **Restar
 
 ## Where apps open
 
-By default apps open inside the dashboard. To change that, open **Settings**, **Display**, **App launching**, **Configure**:
+By default apps open inside the dashboard, except qBittorrent, which does not display there and opens in a new tab. To change that, open **Settings**, **Display**, **App launching**, **Configure**:
 
 - Turn **Open apps inside CasaOS** off to open every app in a new browser tab.
-- With it on, **Open installed apps in a new tab** opens every installed app in a new tab, apps installed later included; built-in apps such as Files and the App Store still open inside.
+- With it on, **Open installed apps in a new tab** opens every installed app in a new tab, apps installed later included; built-in apps such as Files and the App Store still open inside, unless you tick them below.
 - Or tick apps one by one under **Always open these apps in a new tab**.
 
-Click **Save**. The choice is kept on the box for your account, not only in one browser.
+Click **Save**. The choice is kept on the box for your account, not only in one browser. If the box cannot keep it, a message says it was saved on this browser only.
 
 ## The settings panel
 

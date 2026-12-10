@@ -4,7 +4,7 @@ description: "Open an app's Settings: image and tag, address, ports, volumes, en
 proof: "stub, code"
 proofVersion: v0.5.303
 proofDate: 2026-12-09
-proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); section list, save bar and Environment filter walked on the CasaOS-UI v0.4.311 stub (CasaOS#275, CasaOS-UI#373); window head and a port written with a .env reference: CasaOS-UI v0.4.315 AppPanel.vue and forms/Ports.vue, CHANGELOG [0.5.304] and [0.5.306], not walked"
+proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); section list, save bar and Environment filter walked on the CasaOS-UI v0.4.311 stub (CasaOS#275, CasaOS-UI#373); window head, tabs and the read-only Container field walked on the CasaOS-UI v0.4.315 mock (the reference answered by a fixture); what a save keeps read in CasaOS-AppManagement v0.4.161 service/compose_env.go"
 ---
 
 Open the app's menu, **Settings**. The head of the window shows the app's name with a green, yellow or red dot for its state; the files are in the [Compose and Environment (.env)](/apps/compose) tabs. The **Settings** tab lists the sections of each service on the left, each with a one-line summary of what it holds; click one to show it on the right:
@@ -25,7 +25,7 @@ Open the app's menu, **Settings**. The head of the window shows the app's name w
 | **Resources** | **Privileges**, **Use the GPU** (see [GPU for apps](/apps/gpu-for-apps)), **Memory Limit**, **CPU Limit**, **CPU Shares** |
 | **Container** | **Restart Policy** (`no`, `on-failure`, `always`, `unless-stopped`), capabilities, container name |
 
-A container port written in the compose file with a `.env` reference, such as `${API_PORT:-8000}`, is kept as written: its **Container** field shows the number it stands for, and the port is changed in the `.env`.
+A container port written in the compose file with a `.env` reference, such as `${API_PORT:-8000}`, is kept as written when the `.env` defines `API_PORT`: its **Container** field shows the number it stands for, and the port is changed in the `.env`. If the `.env` does not define it, the settings show the default, and saving writes that number into the compose file.
 
 A section with a field to correct turns red in the list, and a failed save shows it. On a phone the sections are a row you scroll sideways.
 

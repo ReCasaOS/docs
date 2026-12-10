@@ -4,7 +4,7 @@ description: "Add a channel (ntfy, Telegram, e-mail, or Discord, Gotify, Matrix 
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts); labels from CasaOS-UI v0.4.277 AlertsModal.vue, alertChannels.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); Link in the messages (CasaOS#279): CasaOS-UI v0.4.315 AlertsModal.vue, CHANGELOG [0.5.305], not walked"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Alerts); labels from CasaOS-UI v0.4.277 AlertsModal.vue, alertChannels.js; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); Link in the messages (CasaOS#279): the field and its Save walked on the CasaOS-UI v0.4.315 mock; accepted addresses and fleet links read in CasaOS v0.4.161 pkg/alerts, CHANGELOG [0.5.305]"
 ---
 
 The box can tell you when something needs you: a backup that failed, a disk failing or full, an app that stopped, an update that paused. **Nothing is sent until you add a channel.**
@@ -42,7 +42,7 @@ Tick the categories under **What to send**: backups and restores, disks and RAID
 
 ## Link in the messages
 
-Messages end with a link to your dashboard. By default the box picks its address; on a box with several network cards it takes the first card in alphabetical order, which is not always the one you use. To choose it, fill in **Link in the messages**, in the card below **What to send**, then **Save**: an IP address, a host name with an optional port, or an `http` or `https` address (a reverse-proxy path is kept). The links to the logs use it too. Leave it empty for the address the box picks.
+Messages end with a link to your dashboard. By default the box picks its address; on a box with several network cards it takes the first card in alphabetical order, which is not always the one you use. To choose it, fill in **Link in the messages**, in the card below **What to send**, then **Save**: an IP address, a host name with an optional port, or an `http` or `https` address (a reverse-proxy path is kept). An IPv6 address goes in brackets, such as `[2001:db8::1]`. The links to an app's logs use it too, except on a [fleet](/fleet/fleet) member, where they can open the master's Logs page. Leave it empty for the address the box picks.
 
 ## When a message cannot be sent
 
