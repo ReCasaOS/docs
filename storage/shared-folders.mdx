@@ -4,7 +4,7 @@ description: "Share a folder on your network, choose whether anyone or only some
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ShareAccessModal.vue, ShareListView.vue, SambaUsersModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
+proofRef: "CasaOS-UI v0.4.277 ShareAccessModal.vue, ShareListView.vue, SambaUsersModal.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); open and protected shares side by side (CasaOS#283): CHANGELOG [0.5.306] and CasaOS#288, not walked"
 ---
 
 A shared folder is reachable from the other computers of your network (Windows, Mac, Linux) over SMB. Open **Files**, then **Shared** at the bottom of the sidebar: the *Shared folders* page lists them.
@@ -25,6 +25,8 @@ Right-click the folder in Files, then **Share**. In *Share this folder*:
 - **Require an account** off: *Anyone on the network can read and write this folder.* The list then shows the share as *Everyone*, in warning colours.
 - **Require an account** on: tick the share accounts that can open it, each with **Read and write** or **Read only**.
 - **Use as a Time Machine destination**: Macs on the network offer this folder as a Time Machine backup disk.
+
+When some folders are open to *Everyone* and others require an account, connect to a protected folder with the name of its share account; the open folders stay reachable.
 
 Click **Share**. Files already in the folder keep their permissions. On an empty *Shared folders* page, **Start** shares several folders at once, with one account. The lock button of a shared folder (**Who can open this folder**) changes this later.
 

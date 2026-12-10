@@ -3,6 +3,7 @@
 # the dashboard renamed: walk the page and fix it instead.
 
 A disk shows 0 % used
+A drive of this box (internal or USB)
 A merged
 Accounts, network and security.
 Alerts.

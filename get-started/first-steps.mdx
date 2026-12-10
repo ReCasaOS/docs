@@ -4,7 +4,7 @@ description: "Sign in, find your way around the home page and the settings panel
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px)"
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px); the app menu and App launching (CasaOS#273, #276): walked on the CasaOS-UI v0.4.315 mock; the qBittorrent default and the browser-only fallback read in appLaunchPreference.js and AppLaunchModal.vue"
 ---
 
 Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
@@ -33,6 +33,20 @@ If two-factor authentication is on for your account, the box then asks for the c
 - **The app grid.** Every app installed on the box. **App Store**, **Files** and **Statistics** carry a small gear mark: they are part of the system, not apps you installed. Drag an icon to move it. To add apps, click the **App Store** icon: see [Install an app](/apps/install-an-app).
 
 An app's tile tells its state: the version it runs, the newer version in a green badge when an update is waiting, *Starting up* or *Unhealthy* when its container is not ready.
+
+## An app's menu
+
+The three dots on an app's tile open its menu. It starts with **Open**, **Restart** and **Stop** or **Start**, then groups the rest: **Manage** (**Settings**, **Containers**, **Logs** and more), **Updates** (**Update**, which opens the update entries) and **Data and access** (**Back up**, **Share on the Internet**), with **Uninstall** at the bottom. What shows depends on the app and on your account. The arrow keys move through it, and Escape closes it.
+
+## Where apps open
+
+By default apps open inside the dashboard, except qBittorrent, which does not display there and opens in a new tab. To change that, open **Settings**, **Display**, **App launching**, **Configure**:
+
+- Turn **Open apps inside CasaOS** off to open every app in a new browser tab.
+- With it on, **Open installed apps in a new tab** opens every installed app in a new tab, apps installed later included; built-in apps such as Files and the App Store still open inside, unless you tick them below.
+- Or tick apps one by one under **Always open these apps in a new tab**.
+
+Click **Save**. The choice is kept on the box for your account, not only in one browser. If the box cannot keep it, a message says it was saved on this browser only.
 
 ## The settings panel
 

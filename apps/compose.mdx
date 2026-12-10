@@ -1,23 +1,23 @@
 ---
 title: "Edit an app's compose file and .env"
-description: "Open the app's Settings, then the Compose or Environment tab: edit, then Apply."
+description: "Open the app's Settings, then the Compose or Environment (.env) tab: edit, then Apply."
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Validate, Copy, the Environment (.env) tab, Hide values and Import .env file (CasaOS#275): tabs, buttons and hidden values walked on the CasaOS-UI v0.4.315 mock; what Validate answers read in ComposeEditor.vue and CHANGELOG [0.5.304]"
 ---
 
 Every app has a compose file and can have a `.env`. Open the app's menu, **Settings**, then:
 
-- **Compose**: edit the Docker Compose file directly. Changes are validated before they are applied. Values from the app's `.env` stay as `${VAR}`.
+- **Compose**: edit the Docker Compose file directly. Changes are validated before they are applied. Values from the app's `.env` stay as `${VAR}`. **Validate** checks the file without applying anything, and an error points to its line; **Copy** copies the file.
 
 <Frame caption="The Compose tab of an app: the compose file in an editor, with Apply at the bottom.">
   <img src="/images/apps/compose-compose-tab.png" alt="The Settings window of an app on the Compose tab, with the tabs Settings, Compose, Environment, Visibility and Containers, the compose file in an editor, and an Apply button." />
 </Frame>
 
-- **Environment**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it.
+- **Environment (.env)**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it. **Hide values** shows every value as dots; **Import .env file** fills the editor from a file of your computer, and **Apply** saves it.
 
-<Frame caption="The Environment tab: the .env file, one KEY=VALUE per line.">
+<Frame caption="The Environment (.env) tab: the .env file, one KEY=VALUE per line.">
   <img src="/images/apps/compose-environment-tab.png" alt="The Environment tab: a short help text about KEY=VALUE lines, the .env file in an editor, and an Apply button." />
 </Frame>
 

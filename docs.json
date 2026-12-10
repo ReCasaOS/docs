@@ -23,7 +23,7 @@
   },
   "favicon": "/favicon.svg",
   "banner": {
-    "content": "These pages describe ReCasaOS **v0.5.300**. Your box shows its version under Settings, Updates.",
+    "content": "These pages describe ReCasaOS **v0.5.306**. Your box shows its version under Settings, Updates.",
     "dismissible": true
   },
   "navbar": {
