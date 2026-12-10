@@ -25,7 +25,7 @@ Open the app's menu, **Settings**. The head of the window shows the app's name w
 | **Resources** | **Privileges**, **Use the GPU** (see [GPU for apps](/apps/gpu-for-apps)), **Memory Limit**, **CPU Limit**, **CPU Shares** |
 | **Container** | **Restart Policy** (`no`, `on-failure`, `always`, `unless-stopped`), capabilities, container name |
 
-A container port written in the compose file with a `.env` reference, such as `${API_PORT:-8000}`, is kept as written when the `.env` defines `API_PORT`: its **Container** field shows the number it stands for, and the port is changed in the `.env`. If the `.env` does not define it, the settings show the default, and saving writes that number into the compose file.
+A container port written with a `.env` reference in the short syntax of the compose file, such as `"${API_PORT:-8000}:${API_PORT:-8000}"`, is kept as written when the `.env` defines `API_PORT`: its **Container** field shows the number it stands for, and the port is changed in the `.env`. If the `.env` does not define it, the settings show the default, and saving writes that number into the compose file.
 
 A section with a field to correct turns red in the list, and a failed save shows it. On a phone the sections are a row you scroll sideways.
 
