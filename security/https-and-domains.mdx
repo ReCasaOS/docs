@@ -30,17 +30,17 @@ The window then shows the certificate's names, its issuer and its end date, in o
 
 ## A domain for an app
 
-Before you start, the domain's DNS record must point at the box's public address, and ports 80 (for Let's Encrypt) and 443 (for browsers) must reach the box. The window warns when they do not.
+Before you start, the domain's DNS record must point at the box's public address, and your router must send ports 80 (for Let's Encrypt) and 443 (for browsers) to the box. The window warns when the box itself does not listen on 80 and 443. It cannot see your router: check both ports from outside your network, for example from a phone on mobile data.
 
 1. **Settings**, **System**, **Domains**, **Configure**.
 2. Type the domain, pick the app, and if needed another port the app publishes, then save.
 3. The box checks the DNS record and port 80, then asks Let's Encrypt for a certificate. The domain shows *asking Let's Encrypt*, then the date its certificate is valid until.
 
-When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere, port 80 not answering), and Let's Encrypt is not asked. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
+When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere, port 80 not answering), and Let's Encrypt is not asked. Port 80 is tested only when the box can reach its own public address, which not every router allows; otherwise Let's Encrypt is asked, and its refusal shows on the domain. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
 
 For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Use Let's Encrypt**, **Change** its app or port, or **Remove** it.
 
-A domain follows its app when the app's port changes, and says so when the app is gone.
+A domain on the app's web port follows it when that port changes. A domain on another port you picked says so when the app no longer publishes that port: **Change** it. Either way, the domain says so when the app is gone.
 
 ## The dashboard stays on your network
 
