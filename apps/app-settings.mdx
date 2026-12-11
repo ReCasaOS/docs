@@ -4,7 +4,7 @@ description: "Open an app's Settings: image and tag, address, ports, volumes, en
 proof: "stub, code"
 proofVersion: v0.5.303
 proofDate: 2026-12-09
-proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); section list, save bar and Environment filter walked on the CasaOS-UI v0.4.311 stub (CasaOS#275, CasaOS-UI#373); window head, tabs and the read-only Container field walked on the CasaOS-UI v0.4.315 mock (the reference answered by a fixture); what a save keeps read in CasaOS-AppManagement v0.4.161 service/compose_env.go"
+proofRef: "CasaOS-UI v0.4.277 ComposeConfig.vue, Ports.vue, AppVisibility.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); section list, save bar and Environment filter walked on the CasaOS-UI v0.4.311 stub (CasaOS#275, CasaOS-UI#373); window head, tabs and the read-only Container field walked on the CasaOS-UI v0.4.315 mock (the reference answered by a fixture); what a save keeps read in CasaOS-AppManagement v0.4.161 service/compose_env.go; Show all (CasaOS#298) read in CasaOS-UI v0.4.320 ComposeConfig.vue, walked on the stub by its PR (CasaOS-UI#396)"
 ---
 
 Open the app's menu, **Settings**. The head of the window shows the app's name with a green, yellow or red dot for its state; the files are in the [Compose and Environment (.env)](/apps/compose) tabs. The **Settings** tab lists the sections of each service on the left, each with a one-line summary of what it holds; click one to show it on the right:
@@ -26,6 +26,8 @@ Open the app's menu, **Settings**. The head of the window shows the app's name w
 | **Container** | **Restart Policy** (`no`, `on-failure`, `always`, `unless-stopped`), capabilities, container name |
 
 A container port written with a `.env` reference in the short syntax of the compose file, such as `"${API_PORT:-8000}:${API_PORT:-8000}"`, is kept as written when the `.env` defines `API_PORT`: its **Container** field shows the number it stands for, and the port is changed in the `.env`. If the `.env` does not define it, the settings show the default, and saving writes that number into the compose file.
+
+**Show all**, at the top of the list, shows every section one under the other, to read the whole service in one scroll; picking a section goes back to one at a time. This browser remembers the choice.
 
 A section with a field to correct turns red in the list, and a failed save shows it. On a phone the sections are a row you scroll sideways.
 
