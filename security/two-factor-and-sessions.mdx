@@ -4,7 +4,7 @@ description: "Turn on two-factor authentication from your Account menu, keep the
 proof: "stub, code, docker"
 proofVersion: v0.5.287
 proofDate: 2026-12-06
-proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused. The passwordless part was walked on the real stack in headless Edge with virtual authenticators on 2026-12-06 (UserService feat/passwordless 4740b5f, Gateway ff996fc, UI bc151ee5, PRs CasaOS-UserService#27, CasaOS-Gateway#28, CasaOS-UI#337), re-checked on UserService 7d06edf and UI 0e3cc4b3; released in v0.5.287 (CasaOS-UserService v0.4.45, CasaOS-Gateway v0.4.47, CasaOS-UI v0.4.298)."
+proofRef: "CasaOS-UI v0.4.277 AccountPanel.vue, TwoFactorPanel.vue, Login.vue; CHANGELOG v0.5.220; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc). Passkeys: CasaOS-UserService v0.4.44, CasaOS-Gateway v0.4.45, CasaOS-UI v0.4.290 run as the real stack in Docker, opened at http://localhost in Edge (Chromium) with its virtual authenticator: add, sign out, sign in with the passkey (two-factor on), rename, delete, IP address refused. The passwordless part was walked on the real stack in headless Edge with virtual authenticators on 2026-12-06 (UserService feat/passwordless 4740b5f, Gateway ff996fc, UI bc151ee5, PRs CasaOS-UserService#27, CasaOS-Gateway#28, CasaOS-UI#337), re-checked on UserService 7d06edf and UI 0e3cc4b3; released in v0.5.287 (CasaOS-UserService v0.4.45, CasaOS-Gateway v0.4.47, CasaOS-UI v0.4.298).; new codes on a passwordless account and the codes after the last one: CasaOS-UserService v0.4.47 and CasaOS-UI v0.4.321 (CasaOS-UserService#28, CasaOS-UI#349) run as the real stack in Docker in Edge before the release"
 ---
 
 Open **Account** in the top bar. It shows your **Name**, **Password**, **Two-factor authentication** (*On* or *Off*) and **Passkeys** (how many, or *None*). When two-factor authentication is on, or the account has no password, a **Recovery codes** row shows how many codes are left.
@@ -79,7 +79,7 @@ Your password is erased, two-factor authentication is turned off and your other 
 
 ### Sign in afterwards
 
-Click **Sign in with a passkey** and confirm on your device. Without your passkey, click **Sign in with a recovery code**, type your **Username** and one code in **Recovery code**, then **Login**. Each code signs you in once. Typing a password for this account shows *This account has no password: sign in with a passkey or a recovery code.*
+Click **Sign in with a passkey** and confirm on your device. Without your passkey, click **Sign in with a recovery code**, type your **Username** and one code in **Recovery code**, then **Login**. Each code signs you in once. After a sign-in with your last code, the page shows 8 new codes, once: **Copy** or **Download** them, then **I have saved these codes** opens the dashboard. Typing a password for this account shows *This account has no password: sign in with a passkey or a recovery code.*
 
 ### Confirm a step
 
@@ -89,7 +89,7 @@ The last passkey of an account without a password cannot be deleted: the screen 
 
 ### New recovery codes
 
-Next to **Recovery codes**, click **Regenerate**, confirm, then save the 8 new codes as above. The old codes stop working.
+Next to **Recovery codes**, click **Regenerate**, confirm, then save the 8 new codes as above. The old codes stop working. On an account without a password, new codes also sign out your other sessions; one already open keeps working for up to 3 hours.
 
 <Warning>
 Passkeys do not work at an IP address such as `http://192.168.x.x`, nor through [remote access](/fleet/remote-access), which opens the box by an IP address. There, the sign-in page shows no passkey button, and only a recovery code signs this account in or confirms a step. Each use spends a code. If you use remote access often, keep your password.

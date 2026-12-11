@@ -1,0 +1,50 @@
+---
+title: "HTTPS and domains"
+description: "Import a certificate of your own for the dashboard's HTTPS port and send browsers to HTTPS, or point a domain you own at one of your apps with a certificate from Let's Encrypt."
+proof: "stub, code, docker"
+proofVersion: v0.5.313
+proofDate: 2026-12-11
+proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client"
+---
+
+The dashboard answers in HTTPS on port 443 out of the box, with a certificate the box made for itself, so browsers warn about it. Two settings change that, both for the owner of the box only, under **Settings**, **System**:
+
+- **HTTPS certificate**: the dashboard's own HTTPS port serves a certificate you bring.
+- **Domains**: a domain you own opens one of your apps over HTTPS, with a certificate from Let's Encrypt that the box renews.
+
+<Note>
+Open the dashboard on its HTTPS port (`https://<box address>`) before you import a private key. Over plain HTTP the import fields are off, since the key would cross your network unencrypted.
+</Note>
+
+## Your own certificate for the dashboard
+
+1. **Settings**, **System**, **HTTPS certificate**, **Configure**.
+2. Paste the certificate chain (the server certificate first, then its intermediates) and the private key, or pick each from a file (`.pem`, `.crt`, `.cer`, `.key`).
+3. **Import**. The box checks that the key belongs to the certificate and says why when it refuses one.
+
+The window then shows the certificate's names, its issuer and its end date, in orange in its last 30 days and in red once it has expired. The box serves it for the names it covers and keeps its own certificate for any other name.
+
+**Send browsers to HTTPS** is offered once a valid certificate is imported. With it on, a browser that opens the dashboard by one of the certificate's names over HTTP is sent to HTTPS; the text under the switch says what stays on HTTP. It can always be turned off, even after the certificate expires.
+
+**Remove** puts the box's own certificate back, turns the redirect off and deletes the key from the box.
+
+## A domain for an app
+
+Before you start, the domain's DNS record must point at the box's public address, and ports 80 (for Let's Encrypt) and 443 (for browsers) must reach the box. The window warns when they do not.
+
+1. **Settings**, **System**, **Domains**, **Configure**.
+2. Type the domain, pick the app, and if needed another port the app publishes, then save.
+3. The box checks the DNS record and port 80, then asks Let's Encrypt for a certificate. The domain shows *asking Let's Encrypt*, then the date its certificate is valid until.
+
+When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere, port 80 not answering), and Let's Encrypt is not asked. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
+
+For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Use Let's Encrypt**, **Change** its app or port, or **Remove** it.
+
+A domain follows its app when the app's port changes, and says so when the app is gone.
+
+## The dashboard stays on your network
+
+When you add your first domain from your local network, the dashboard closes to the internet: it answers only your local network and your VPN, and a domain opens its app, never the dashboard. The switch in the **Domains** window shows this, and opens the dashboard to the internet again.
+
+- Only a visit from your local network can close it. A first domain added from the internet, as on a rented server, leaves the dashboard open, and the window says why.
+- If you are locked out, open a console on the box, set `"dashboard_public": true` in `/var/lib/casaos/domains/domains.json`, then run `sudo systemctl restart casaos`.

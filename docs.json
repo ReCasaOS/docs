@@ -155,6 +155,7 @@
         "pages": [
           "security/accounts-and-roles",
           "security/two-factor-and-sessions",
+          "security/https-and-domains",
           "security/vulnerability-scan",
           "security/verify-the-installer",
           "security/report-a-vulnerability"
