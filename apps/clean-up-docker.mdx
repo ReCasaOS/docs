@@ -20,7 +20,7 @@ proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI 
 | **Build cache** | what speeds up builds of apps from git; the next build is slower. **Free up**. |
 | **Images of no installed app** | images no container uses, nor mounts as files; an app that needs one downloads it again. **Review**, tick, then delete. |
 | **Volumes of no installed app** | volumes no container mounts, by name or through the folder that holds their data. They can hold data you kept when you removed an app. **Review**, tick, then delete. |
-| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. A folder a container binds, or one inside it, is not listed. **Review** lists them. |
+| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. A folder is not listed when a container binds it, or binds a folder inside it. **Review** lists them. |
 
 Every container counts, the ones you started by hand included, and the box looks at them again just before it deletes or moves anything. A container that binds a folder around them, such as `/`, `/DATA` or Docker's folder of volumes, as a backup app does, keeps no volume or folder off these lists: make sure such an app does not need what you tick.
 
