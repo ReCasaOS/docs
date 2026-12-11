@@ -36,7 +36,7 @@ Before you start, the domain's DNS record must point at the box's public address
 2. Type the domain, pick the app, and if needed another port the app publishes, then save.
 3. The box checks the DNS record and port 80, then asks Let's Encrypt for a certificate. The domain shows *asking Let's Encrypt*, then the date its certificate is valid until.
 
-When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere, port 80 not answering), and Let's Encrypt is not asked. Port 80 is tested only when the box can reach its own public address, which not every router allows; otherwise Let's Encrypt is asked, and its refusal shows on the domain. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
+When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere), and Let's Encrypt is not asked. The box also fetches a test file from its own port 80. A failure stops the request only when the domain points at a public address the box holds on its own network card, as a rented server does. Behind a home router, which holds the public address, Let's Encrypt is asked anyway, and its refusal shows on the domain. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
 
 For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Use Let's Encrypt**, **Change** its app or port, or **Remove** it.
 
