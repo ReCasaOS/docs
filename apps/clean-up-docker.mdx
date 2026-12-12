@@ -2,9 +2,9 @@
 title: "Free space: Docker cleanup"
 description: "Free the space apps leave behind: old versions, build cache, unused images and volumes, folders of removed apps."
 proof: "stub, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI v0.4.277 stub; schedule details from CHANGELOG v0.5.166; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
+proofVersion: v0.5.314
+proofDate: 2026-12-11
+proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI v0.4.277 stub; schedule details from CHANGELOG v0.5.166; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); what a container holds read in the code of CasaOS-AppManagement v0.4.169, service/docker_cleanup.go and service/image_prune.go (ReCasaOS/CasaOS-AppManagement#146), its tests and a run on Docker 29.10.1"
 ---
 
 **Settings**, **Docker and apps**, **Docker cleanup**, **Clean up…** (owner only) lists what apps left on the disk. Installed apps are never touched, stopped ones included.
@@ -18,9 +18,11 @@ proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI 
 |---|---|
 | **Old app versions** | the images an update replaced. **Free up**. |
 | **Build cache** | what speeds up builds of apps from git; the next build is slower. **Free up**. |
-| **Images of no installed app** | images no container uses; an app that needs one downloads it again. **Review**, tick, then delete. |
-| **Volumes of no installed app** | volumes no container uses, which can hold data you kept when you removed an app. **Review**, tick, then delete. |
-| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. **Review** lists them. |
+| **Images of no installed app** | images no container uses, nor mounts as files; an app that needs one downloads it again. **Review**, tick, then delete. |
+| **Volumes of no installed app** | volumes no container mounts, by name or through the folder that holds their data. They can hold data you kept when you removed an app. **Review**, tick, then delete. |
+| **Apps that left a folder behind** | folders with no container: moved aside to `apps-removed`, not deleted. A folder is not listed when a container binds it, or binds a folder inside it. **Review** lists them. |
+
+Every container counts, the ones you started by hand included, and the box looks at them again just before it deletes or moves anything. A container that binds a folder around them, such as `/`, `/DATA` or Docker's folder of volumes, as a backup app does, keeps no volume or folder off these lists: make sure such an app does not need what you tick.
 
 <Warning>
 A deleted volume cannot be recovered, and is in no backup made after its app was removed.
