@@ -1,10 +1,10 @@
 ---
 title: "HTTPS and domains"
-description: "Import a certificate of your own for the dashboard's HTTPS port and send browsers to HTTPS, or point a domain you own at one of your apps with a certificate from Let's Encrypt."
+description: "Import a certificate of your own for the dashboard's HTTPS port and send browsers to HTTPS, or point a domain you own at one of your apps with a certificate from Let's Encrypt, checked on port 80 or through Cloudflare's DNS."
 proof: "stub, code, docker"
 proofVersion: v0.5.313
 proofDate: 2026-12-11
-proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client"
+proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core"
 ---
 
 The dashboard answers in HTTPS on port 443 out of the box, with a certificate the box made for itself, so browsers warn about it. Two settings change that, both for the owner of the box only, under **Settings**, **System**:
@@ -30,7 +30,7 @@ The window then shows the certificate's names, its issuer and its end date, in o
 
 ## A domain for an app
 
-Before you start, the domain's DNS record must point at the box's public address, and your router must send ports 80 (for Let's Encrypt) and 443 (for browsers) to the box. The window warns when the box itself does not listen on 80 and 443. It cannot see your router: check both ports from outside your network, for example from a phone on mobile data.
+Before you start, the domain's DNS record must point at the box's public address, and your router must send ports 80 (for Let's Encrypt) and 443 (for browsers) to the box. If Cloudflare serves your domain's DNS, you can keep both ports closed: see [Without opening ports](#without-opening-ports-dns-through-cloudflare). The window warns when the box itself does not listen on 80 and 443. It cannot see your router: check both ports from outside your network, for example from a phone on mobile data.
 
 1. **Settings**, **System**, **Domains**, **Configure**.
 2. Type the domain, pick the app, and if needed another port the app publishes, then save.
@@ -38,9 +38,45 @@ Before you start, the domain's DNS record must point at the box's public address
 
 When a check fails, the domain says why in plain words (no DNS record, a record that points elsewhere), and Let's Encrypt is not asked. The box also fetches a test file from its own port 80. A failure stops the request only when the domain points at a public address the box holds on its own network card, as a rented server does. Behind a home router, which holds the public address, Let's Encrypt is asked anyway, and its refusal shows on the domain. After a refusal from Let's Encrypt, the box waits before it tries again, from 1 hour up to a day; **Try again** asks sooner, at most once every 15 minutes. Certificates are renewed 30 days before they end.
 
-For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Use Let's Encrypt**, **Change** its app or port, or **Remove** it.
+For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Back to Let's Encrypt**, **Change** its app or port, or **Remove** it.
 
 A domain on the app's web port follows it when that port changes. A domain on another port you picked says so when the app no longer publishes that port: **Change** it. Either way, the domain says so when the app is gone.
+
+## Without opening ports: DNS through Cloudflare
+
+When Cloudflare serves your domain's DNS, Let's Encrypt can check the domain by a DNS record instead of port 80. The domain may then point at an address of your local network, and ports 80 and 443 stay closed on your router: browsers on your network open the app over HTTPS without a warning.
+
+### Make a Cloudflare token
+
+1. In Cloudflare, open My Profile, then API Tokens, and create a custom token.
+2. Give it two permissions, Zone Read and DNS Edit, on your domain's zone only.
+3. Copy the token: Cloudflare shows it once.
+
+### Save it on the box
+
+1. **Settings**, **System**, **Domains**, **Configure**.
+2. Under **Cloudflare**, paste it in **Cloudflare API token**, then **Save**.
+
+The box asks Cloudflare which zones the token sees, and lists them. It refuses a token Cloudflare refuses, or one that sees no zone, and says why. Saving checks the zones only: the DNS Edit right is checked the first time the box writes a TXT record, and the domain says so if it is missing. The dashboard never shows the token again: **Replace the token** pastes a new one, which must see the zone of every domain already checked through Cloudflare: otherwise the box keeps the token it has and names the domain. **Remove the token** deletes it from the box, once no domain is checked through it. Like a private key, it is typed over HTTPS only.
+
+A box backup leaves the token out, and so does a clone. After a restore, the **Domains** window says the token is missing: save it again, or the domains checked through it are not renewed.
+
+### Add a domain checked by DNS
+
+Type the domain as for any other. When it belongs to a zone the token sees, **How Let's Encrypt checks this name** picks **DNS (Cloudflare)**; **Port 80** stays there to choose. The domain then shows *Checked by DNS, through Cloudflare*.
+
+The box writes a TXT record, `_acme-challenge.<domain>`, in your zone, waits until Cloudflare's name servers answer it (when the box cannot reach them, port 53 out being closed, it waits a fixed 30 seconds instead), lets Let's Encrypt read it, then deletes it. Renewals work the same way, 30 days before the certificate ends. When the token cannot edit the zone, the domain says which rights it lacks.
+
+Like any domain, a domain checked by DNS closes the dashboard to the internet: see [The dashboard stays on your network](#the-dashboard-stays-on-your-network).
+
+### A name for your local network only
+
+Let's Encrypt reads only the TXT record, so the domain's address can be a local one, such as `192.168.1.20`:
+
+- in your local DNS, with a rewrite in AdGuard Home or Pi-hole: the name answers on your network only, and Cloudflare needs no A record for it;
+- or in Cloudflare, as an A record with the proxy off (DNS only).
+
+Cloudflare Tunnel can run next to it: the tunnel serves the app to the internet with Cloudflare's certificate, and the box's certificate serves your network. Point the tunnel at the app, never at the dashboard.
 
 ## The dashboard stays on your network
 
