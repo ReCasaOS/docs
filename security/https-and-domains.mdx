@@ -57,7 +57,7 @@ When Cloudflare serves your domain's DNS, Let's Encrypt can check the domain by 
 1. **Settings**, **System**, **Domains**, **Configure**.
 2. Under **Cloudflare**, paste it in **Cloudflare API token**, then **Save**.
 
-The box asks Cloudflare which zones the token sees, and lists them. It refuses a token Cloudflare refuses, or one that sees no zone, and says why. The dashboard never shows the token again: **Replace the token** pastes a new one, which must see the zone of every domain already checked through Cloudflare: otherwise the box keeps the token it has and names the domain. **Remove the token** deletes it from the box, once no domain is checked through it. Like a private key, it is typed over HTTPS only.
+The box asks Cloudflare which zones the token sees, and lists them. It refuses a token Cloudflare refuses, or one that sees no zone, and says why. The dashboard never shows the token again: **Replace the token** pastes a new one, which must see the zone of every domain and shared certificate already checked through Cloudflare: otherwise the box keeps the token it has and names the domain or the certificate. **Remove the token** deletes it from the box, once no domain or shared certificate needs it. Like a private key, it is typed over HTTPS only.
 
 A box backup leaves the token out, and so does a clone. After a restore, the **Domains** window says the token is missing: save it again, or the domains checked through it are not renewed.
 
@@ -71,7 +71,7 @@ Like any domain, a domain checked by DNS closes the dashboard to the internet: s
 
 ### One certificate for every name under a parent
 
-With **DNS (Cloudflare)** picked, a domain such as `jellyfin.home.example.com` offers **One certificate for every name under** `home.example.com`. Let's Encrypt then issues a single certificate, `*.home.example.com`, which serves every domain one level under that name: `nextcloud.home.example.com`, but neither `a.b.home.example.com` nor `home.example.com` itself. The box asks for it once and renews it once, through the TXT record `_acme-challenge.home.example.com`. The names of your apps also stay out of the public certificate logs, where a certificate per name lists each of them.
+With **DNS (Cloudflare)** picked, a domain such as `jellyfin.home.example.com` offers **One certificate for every name under** `home.example.com`. Tick it before **Add**: Let's Encrypt then issues a single certificate, `*.home.example.com`, which serves every domain one level under that name: `nextcloud.home.example.com`, but neither `a.b.home.example.com` nor `home.example.com` itself. The box asks for it once and renews it once, through the TXT record `_acme-challenge.home.example.com`. The names of your apps also stay out of the public certificate logs, where a certificate per name lists each of them.
 
 A domain added later under the same name has the choice picked already. Each domain says which certificate serves it, and the shared certificate has its own card, with the domains it serves. When its last domain is removed, the box keeps the certificate, and renews it, until you **Remove** it from its card; the Cloudflare token stays as long as such a certificate needs it. **Import a certificate** on a domain under it serves your own certificate for that domain only; **Back to Let's Encrypt** puts the domain back under the shared one.
 
