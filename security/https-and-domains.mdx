@@ -1,10 +1,10 @@
 ---
 title: "HTTPS and domains"
-description: "Import a certificate of your own for the dashboard's HTTPS port and send browsers to HTTPS, or point a domain you own at one of your apps with a certificate from Let's Encrypt, checked on port 80 or through Cloudflare's DNS."
+description: "Import a certificate of your own for the dashboard's HTTPS port and send browsers to HTTPS, or point a domain you own at one of your apps with a certificate from Let's Encrypt, checked on port 80 or through Cloudflare's DNS. Keep a domain to your local network and VPN, or give the dashboard a name of its own."
 proof: "stub, code, docker"
 proofVersion: v0.5.313
 proofDate: 2026-12-11
-proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core"
+proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core; local network and VPN only, and the dashboard's own name: CasaOS-Gateway#37, CasaOS#313, CasaOS-UI#409, run end to end in Docker against Pebble and a fake Cloudflare API, with a LAN client and an internet client"
 ---
 
 The dashboard answers in HTTPS on port 443 out of the box, with a certificate the box made for itself, so browsers warn about it. Two settings change that, both for the owner of the box only, under **Settings**, **System**:
@@ -41,6 +41,12 @@ When a check fails, the domain says why in plain words (no DNS record, a record 
 For each domain you can also **Import a certificate** of your own instead (it must cover the domain), go back with **Back to Let's Encrypt**, **Change** its app or port, or **Remove** it.
 
 A domain on the app's web port follows it when that port changes. A domain on another port you picked says so when the app no longer publishes that port: **Change** it. Either way, the domain says so when the app is gone.
+
+### Local network and VPN only
+
+Each domain has a **Local network and VPN only** switch. With it on, the domain answers visits from your local network and your VPN only, by the same rule as the dashboard (see [The dashboard stays on your network](#the-dashboard-stays-on-your-network)). A visit from the internet gets a short page that says so, and nothing of the app. Let's Encrypt still reaches the domain, so its certificate renews.
+
+A domain checked by DNS starts with the switch on, since its name may point at an address of your local network. A domain checked on port 80 starts as the switch stands in the form, off unless you turn it on. Either can be changed on the domain at any time.
 
 ## Without opening ports: DNS through Cloudflare
 
@@ -80,7 +86,17 @@ Cloudflare Tunnel can run next to it: the tunnel serves the app to the internet 
 
 ## The dashboard stays on your network
 
-When you add your first domain from your local network, the dashboard closes to the internet: it answers only your local network and your VPN, and a domain opens its app, never the dashboard. The switch in the **Domains** window shows this, and opens the dashboard to the internet again.
+When you add your first domain from your local network, the dashboard closes to the internet: it answers only your local network and your VPN, and a domain opens its app, never the dashboard (unless it is [the dashboard's own name](#a-name-for-the-dashboard)). The switch in the **Domains** window shows this, and opens the dashboard to the internet again.
 
 - Only a visit from your local network can close it. A first domain added from the internet, as on a rented server, leaves the dashboard open, and the window says why.
 - If you are locked out, open a console on the box, set `"dashboard_public": true` in `/var/lib/casaos/domains/domains.json`, then run `sudo systemctl restart casaos`.
+
+## A name for the dashboard
+
+When you add a domain, **Use this name for the dashboard** gives the dashboard a name of its own, such as `box.example.com`, with a certificate from Let's Encrypt like any domain. It takes no app, and the dashboard has one such name at most. Its row says *The dashboard's own name*.
+
+The name follows the same rule as the box's address: closed to the internet while the dashboard stays on your network, open when you open it. With **Local network and VPN only** on, it stays closed to the internet even while the dashboard is open.
+
+- Checked by DNS, the name starts local-only, like any domain. Added from the internet, it starts open, and only a visit from your local network or your VPN can make it local-only: the box will not cut you off the name you may be using.
+- Your browser keeps your sign-in for each address: at the new name, sign in again.
+- A passkey works only at the address it was made at (see [Passkeys](/security/two-factor-and-sessions#add-a-passkey)). At the new name, sign in with your password, and your two-factor code if it is on, then add a passkey there. An account that signs in without a password spends a recovery code to sign in, and a second one to confirm the new passkey.
