@@ -90,6 +90,7 @@ When you add your first domain from your local network, the dashboard closes to 
 
 - Only a visit from your local network can close it. A first domain added from the internet, as on a rented server, leaves the dashboard open, and the window says why.
 - If you are locked out, open a console on the box, set `"dashboard_public": true` in `/var/lib/casaos/domains/domains.json`, then run `sudo systemctl restart casaos`.
+  The dashboard's own name keeps its **Local network and VPN only** switch even then: open the dashboard by the box's address, or set `"local_only": false` on that name's entry in the same file before the restart.
 
 ## A name for the dashboard
 
