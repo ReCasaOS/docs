@@ -4,7 +4,7 @@ description: "Import a certificate of your own for the dashboard's HTTPS port an
 proof: "stub, code, docker"
 proofVersion: v0.5.313
 proofDate: 2026-12-11
-proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core"
+proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core; one certificate for every name under a parent: CasaOS-Gateway#36, CasaOS#312, CasaOS-UI#408, run end to end in Docker against Pebble and a fake Cloudflare API, the released Gateway's refusal included"
 ---
 
 The dashboard answers in HTTPS on port 443 out of the box, with a certificate the box made for itself, so browsers warn about it. Two settings change that, both for the owner of the box only, under **Settings**, **System**:
@@ -68,6 +68,12 @@ Type the domain as for any other. When it belongs to a zone the token sees, **Ho
 The box writes a TXT record, `_acme-challenge.<domain>`, in your zone, waits until Cloudflare's name servers answer it, lets Let's Encrypt read it, then deletes it. Renewals work the same way, 30 days before the certificate ends. When the token cannot edit the zone, the domain says which rights it lacks.
 
 Like any domain, a domain checked by DNS closes the dashboard to the internet: see [The dashboard stays on your network](#the-dashboard-stays-on-your-network).
+
+### One certificate for every name under a parent
+
+With **DNS (Cloudflare)** picked, a domain such as `jellyfin.home.example.com` offers **One certificate for every name under home.example.com**. Let's Encrypt then issues a single certificate, `*.home.example.com`, which serves every domain one level under that name: `nextcloud.home.example.com`, but neither `a.b.home.example.com` nor `home.example.com` itself. The box asks for it once and renews it once, through the TXT record `_acme-challenge.home.example.com`. The names of your apps also stay out of the public certificate logs, where a certificate per name lists each of them.
+
+A domain added later under the same name has the choice picked already. Each domain says which certificate serves it, and the shared certificate has its own card, with the domains it serves. When its last domain is removed, the box keeps the certificate, and renews it, until you **Remove** it from its card; the Cloudflare token stays as long as such a certificate needs it. **Import a certificate** on a domain under it serves your own certificate for that domain only; **Back to Let's Encrypt** puts the domain back under the shared one.
 
 ### A name for your local network only
 
