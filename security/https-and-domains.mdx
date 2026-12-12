@@ -94,7 +94,9 @@ When you add your first domain from your local network, the dashboard closes to 
 
 ## A name for the dashboard
 
-When you add a domain, **Use this name for the dashboard** gives the dashboard a name of its own, such as `box.example.com`, with a certificate from Let's Encrypt like any domain. It takes no app, and the dashboard has one such name at most. Its row says *The dashboard's own name*. Pick a name no app has used before.
+When you add a domain, **Use this name for the dashboard** gives the dashboard a name of its own, such as `box.example.com`, with a certificate from Let's Encrypt like any domain. It takes no app, and the dashboard has one such name at most. Its row says *The dashboard's own name*.
+
+A name never moves between the dashboard and an app. A name that has served an app cannot become the dashboard's name, and a name that has served the dashboard cannot go to an app, even after you remove it. That includes the name you open the dashboard by when you add a domain. A name may serve its own kind again.
 
 The name follows the same rule as the box's address: closed to the internet while the dashboard stays on your network, open when you open it. With **Local network and VPN only** on, it stays closed to the internet even while the dashboard is open.
 
