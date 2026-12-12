@@ -57,7 +57,7 @@ When Cloudflare serves your domain's DNS, Let's Encrypt can check the domain by 
 1. **Settings**, **System**, **Domains**, **Configure**.
 2. Under **Cloudflare**, paste it in **Cloudflare API token**, then **Save**.
 
-The box asks Cloudflare which zones the token sees, and lists them. It refuses a token Cloudflare refuses, or one that sees no zone, and says why. Saving checks the zones only: the DNS Edit right is checked when the first certificate is asked for, and the domain says so if it is missing. The dashboard never shows the token again: **Replace the token** pastes a new one, which must see the zone of every domain already checked through Cloudflare: otherwise the box keeps the token it has and names the domain. **Remove the token** deletes it from the box, once no domain is checked through it. Like a private key, it is typed over HTTPS only.
+The box asks Cloudflare which zones the token sees, and lists them. It refuses a token Cloudflare refuses, or one that sees no zone, and says why. Saving checks the zones only: the DNS Edit right is checked the first time the box writes a TXT record, and the domain says so if it is missing. The dashboard never shows the token again: **Replace the token** pastes a new one, which must see the zone of every domain already checked through Cloudflare: otherwise the box keeps the token it has and names the domain. **Remove the token** deletes it from the box, once no domain is checked through it. Like a private key, it is typed over HTTPS only.
 
 A box backup leaves the token out, and so does a clone. After a restore, the **Domains** window says the token is missing: save it again, or the domains checked through it are not renewed.
 
