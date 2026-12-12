@@ -1,0 +1,131 @@
+---
+title: "Domains behind your own reverse proxy"
+description: "Keep Nginx on ports 80 and 443 and still use the Domains page: Nginx hands Let's Encrypt's check to ReCasaOS and opens the HTTPS connection for your domain itself."
+proof: "docker, code"
+proofVersion: v0.5.313
+proofDate: 2026-12-12
+proofRef: "CasaOS-Gateway v0.4.49 route/domains.go (serveDomain), route/gateway_route.go (behindHTTPS, localRequest); CasaOS v0.4.165 pkg/share/domains.go (precheck, probe); run end to end in Docker: the real Gateway and core, Nginx 1.30 in front on ports 80 and 443 in the same network namespace, Pebble as the ACME server, an outside client (ReCasaOS/CasaOS#294)"
+---
+
+The **Domains** window ([HTTPS and domains](/security/https-and-domains)) gets a certificate from Let's Encrypt through port 80. If your own Nginx already holds ports 80 and 443 and ReCasaOS listens on other ports, you do not have to give those ports back: Nginx hands Let's Encrypt's check to ReCasaOS, and opens the HTTPS connection for your domain itself.
+
+The examples are for Nginx on the same machine as ReCasaOS, with `app.example.com` as the domain and `8080` as ReCasaOS's web UI port. Replace both.
+
+## Before you start
+
+- The domain's DNS record points at your public address, and your router sends ports 80 and 443 to Nginx.
+- ReCasaOS is off port 80, and its HTTPS port is off port 443: **Settings**, **System**, **Web UI port**, **Configure**. In this setup Nginx opens the HTTPS connection, so you can turn ReCasaOS's own HTTPS port **Off** ([Port 443 is already in use](/troubleshooting/port-in-use)).
+
+## 1. Hand Let's Encrypt's check to ReCasaOS
+
+In the `server` block that answers port 80 for your domain, add the `location` below. Nothing else on port 80 changes hands.
+
+```nginx
+server {
+    listen 80;
+    server_name app.example.com;
+
+    # Let's Encrypt's check goes to ReCasaOS, with the name it asked for.
+    location /.well-known/acme-challenge/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+
+    # Everything else on port 80 stays with Nginx: here, a redirect to HTTPS.
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+```
+
+Reload Nginx, then add the domain in **Settings**, **System**, **Domains** as usual. The box checks the DNS record and port 80, which now goes through Nginx, then asks Let's Encrypt; the domain shows the date its certificate is valid until.
+
+The window warns that Let's Encrypt reaches the box on port 80 and browsers open a domain on port 443, or that the HTTPS port is off. Here Nginx holds those ports and opens the HTTPS connection, so the warning is expected; it does not stop you.
+
+Why each line matters:
+
+- ReCasaOS answers the check of a domain on its web UI port, whatever that port, when the request's `Host` is the domain. Nginx sends `127.0.0.1:8080` as `Host` unless told otherwise, and ReCasaOS then answers a 404: keep `proxy_set_header Host $host;`.
+- Forward only this path. For any other address of the domain, ReCasaOS's web UI port answers with a redirect to its own HTTPS port, which you do not want your visitors to follow.
+- Do not send `X-Forwarded-Proto: https` with this path. A request that says it came over HTTPS is taken for a visit to the app, not for the check.
+- `X-Forwarded-For` is for the dashboard lock, below.
+- If your `server` block has a `return 301` of its own at server level, move it into `location /` as above. Nginx runs a server-level `return` before it picks a location, so the check would be redirected to HTTPS and never reach ReCasaOS.
+
+<Accordion title="Nginx gets its own certificate by the same HTTP check (certbot)">
+Nginx's certificate tool and ReCasaOS both use `/.well-known/acme-challenge/` on port 80 for the same name. Let Nginx look for the file its tool wrote first and hand any other token to ReCasaOS:
+
+```nginx
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        try_files $uri @recasaos;
+    }
+
+    location @recasaos {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+```
+
+Use the `root` your certificate tool writes to.
+</Accordion>
+
+## 2. Let Nginx open the HTTPS connection
+
+Nginx answers on port 443 with a certificate of yours for the domain (from certbot, your DNS provider, or anywhere else), and hands the request to ReCasaOS's plain HTTP port:
+
+```nginx
+# In the http block, outside any server block: lets WebSockets through, which many apps use.
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 443 ssl;
+    server_name app.example.com;
+    ssl_certificate     /etc/nginx/certs/app.example.com.pem;
+    ssl_certificate_key /etc/nginx/certs/app.example.com.key;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+```
+
+Visitors get Nginx's certificate, not the one ReCasaOS obtained in step 1. Keep forwarding the check: the **Domains** window renews that certificate and shows an error when it cannot.
+
+- `Host` tells ReCasaOS which domain, so which app, the request is for.
+- `proxy_http_version`, `Upgrade` and `Connection` (with the `map`) let an app's WebSocket connections through; without them Nginx opens an ordinary request and the app's WebSocket does not start.
+- `X-Forwarded-Proto: https` tells ReCasaOS the visitor came over HTTPS. Without it, ReCasaOS takes the request for plain HTTP and redirects it to its own HTTPS port, or answers *This domain is served over HTTPS only, and HTTPS is turned off on this box* once that port is off.
+- `X-Forwarded-For` is read by the dashboard lock, below.
+
+The app receives the domain as `Host`. Its `X-Forwarded-For` and `X-Forwarded-Proto` describe the hop from Nginx to ReCasaOS (`127.0.0.1`, `http`), not your visitor's: if the app builds absolute links, give it its public address in its own settings.
+
+## The dashboard lock and your proxy
+
+Once you add a domain from your local network, the dashboard answers only your local network and your VPN. ReCasaOS tells where a request comes from by the address of the connection and by the `X-Forwarded-For`, `X-Real-IP` and `Forwarded` headers a proxy adds. A proxy on the same machine connects from `127.0.0.1`, so ReCasaOS sees Nginx's address, not your visitor's, unless Nginx passes it on. Send `X-Forwarded-For` on every route of yours that reaches ReCasaOS, the dashboard's own name included:
+
+```nginx
+proxy_set_header X-Forwarded-For $remote_addr;
+```
+
+A request that carries it is judged by the visitor's address: a visitor from your local network opens the dashboard, one from the internet is refused.
+
+## When it does not work
+
+| You see | Cause and fix |
+|---|---|
+| The domain says *port 80 of … does not answer: the dashboard must listen on port 80* | The check does not get through Nginx. Look for `proxy_set_header Host $host;` in the `location` of step 1, reload Nginx, then **Try again** on the domain. Behind a home router, which holds your public address, the box asks Let's Encrypt anyway and the domain shows its refusal instead. |
+| A visit to the domain redirects to ReCasaOS's own HTTPS port (`https://app.example.com:8443`), or says *served over HTTPS only* | The `location` of step 2 does not send `X-Forwarded-Proto https`. |
+| The dashboard answers *on its local network and through a VPN only, not from* an address | The lock works. The address is the one ReCasaOS saw: your visitor's if Nginx sends `X-Forwarded-For`. |
+
+## What stays yours
+
+ReCasaOS does not read Nginx's configuration or list its routes: the names you give Nginx stay Nginx's, and **Domains** lists the domains you add there. Taking over Nginx's existing routes is not planned. Issue: [ReCasaOS/CasaOS#294](https://github.com/ReCasaOS/CasaOS/issues/294).
