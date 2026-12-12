@@ -4,7 +4,7 @@ description: "Import a certificate of your own for the dashboard's HTTPS port an
 proof: "stub, code, docker"
 proofVersion: v0.5.313
 proofDate: 2026-12-11
-proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client"
+proofRef: "CasaOS-UI v0.4.321 HttpsCertificateModal.vue, DomainsModal.vue (CasaOS-UI#391, #392), walked on the stub by their PRs; CasaOS-Gateway v0.4.49 (CasaOS-Gateway#32, #33, #34); CasaOS v0.4.165 pkg/share/domains.go, route/v1/domains.go (CasaOS#296), run end to end in Docker against Pebble as the ACME server, with an outside client and a LAN client; DNS through Cloudflare: CasaOS#311, CasaOS-AppManagement#148, CasaOS-UI#407, run end to end in Docker against Pebble and a fake Cloudflare API, the window walked against that core"
 ---
 
 The dashboard answers in HTTPS on port 443 out of the box, with a certificate the box made for itself, so browsers warn about it. Two settings change that, both for the owner of the box only, under **Settings**, **System**:
