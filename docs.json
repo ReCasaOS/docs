@@ -156,6 +156,7 @@
           "security/accounts-and-roles",
           "security/two-factor-and-sessions",
           "security/https-and-domains",
+          "security/behind-your-own-proxy",
           "security/vulnerability-scan",
           "security/verify-the-installer",
           "security/report-a-vulnerability"
