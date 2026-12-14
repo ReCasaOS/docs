@@ -121,6 +121,7 @@
         "group": "The dashboard",
         "pages": [
           "dashboard/classic-and-new",
+          "dashboard/desktop-mode",
           "dashboard/arrange-your-home",
           "dashboard/built-in-widgets",
           "dashboard/api-widgets"
