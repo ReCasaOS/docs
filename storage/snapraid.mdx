@@ -42,7 +42,7 @@ On the **Merged Storage** tab, the card **Disk failure protection (SnapRAID)**: 
 Available from v0.5.318, a pre-release. Latest does not have it yet.
 </Note>
 
-A disk merged into a protected storage after the protection was set up has no parity. The Storage manager says **A disk is not protected** and names the disk; **Protect them too** adds it to the protection. The disks already protected keep their names, the schedule and the removal guard stay, and **Sync needed** shows until a sync went well. The parity file already on the parity disk counts as room, so adding a disk is not refused on a parity disk that is mostly full.
+A disk merged into a protected storage after the protection was set up has no parity. The Storage manager says **A disk is not protected** and names the disk; **Protect them too** adds it to the protection. The disks already protected keep their names, the schedule and the removal guard stay, and **Sync needed** shows until a sync went well. Until then nothing on the new disk is protected, the files already on it included: **Sync now** starts that sync. The parity file already on the parity disk counts as room, so adding a disk is not refused on a parity disk that is mostly full.
 
 ## Afterwards
 

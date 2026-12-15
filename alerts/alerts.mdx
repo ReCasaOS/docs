@@ -44,11 +44,11 @@ Tick the categories under **What to send**: backups and restores, disks and RAID
 
 With a channel set and the **disks and RAID** category ticked, the box reads every disk's SMART every 15 minutes, without waking a disk that sleeps (v0.5.307). It tells you when:
 
-- a disk is too hot. the Alerts window has two thresholds, **50 °C** for a hard disk and **70 °C** for an SSD or NVMe drive, both adjustable. The alert is resolved once the disk is 5 °C under its threshold;
+- a disk is too hot. The Alerts window has two thresholds, **50 °C** for a hard disk and **70 °C** for an SSD or NVMe drive, both adjustable. The alert is resolved once the disk is 5 °C under its threshold;
 - a disk's count of bad sectors goes up (reallocated, pending or uncorrectable sectors, or an NVMe drive's media errors);
 - a disk whose SMART could be read can no longer be read.
 
-An NVMe drive is also followed through its own health log (v0.5.308): an alert when its spare space falls under the threshold its maker set, one for each critical warning it raises, saying what to do, and one when it has used 90 %, then 100 %, of the life its maker rates it for. Warnings and spare space tell when they are back to normal; wear does not go back. Disks are followed by their serial number.
+An NVMe drive is also followed through its own health log (v0.5.308): an alert when its spare space falls under the threshold its maker set, one for each critical warning it raises, saying what to do, and one when it has used 90 %, then 100 %, of the life its maker rates it for. Warnings and spare space tell when they are back to normal; wear does not go back. Disks are followed by their serial number, so a disk with no serial number, or one that shares its serial with another (as some USB enclosures do), is not followed.
 
 ## Link in the messages
 
