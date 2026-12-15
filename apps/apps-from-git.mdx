@@ -4,7 +4,7 @@ description: "In the + menu, From a git repository: the box clones it, deploys i
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: An app deployed from its git repository; A push reaches a git app through its webhook; An app that follows tags); labels from CasaOS-UI v0.4.277 GitAppModal.vue, GitRepoTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (steps: An app deployed from its git repository; A push reaches a git app through its webhook; An app that follows tags); labels from CasaOS-UI v0.4.277 GitAppModal.vue, GitRepoTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Override tab: CasaOS-Install release notes v0.5.308 (CasaOS#287, CasaOS-AppManagement#138, CasaOS-UI#387), UI labels from CasaOS-UI en_us.json; not walked"
 ---
 
 An app can come from a git repository that holds its compose file. The box clones it, builds and deploys it, and follows it: new commits or new tags are rebuilt without stopping the running version, and a version that does not start is rolled back.
@@ -37,6 +37,13 @@ The app's **Repository** tab shows what is deployed and when the box last checke
 </Frame>
 
  **Check now**, **Fetch and rebuild**, **Deploy a tag…**, and **Revert to this version** in the last deployments. **Automatic rebuild** deploys what a check finds; it runs whatever is pushed or tagged.
+
+## Change it without touching the repository: Override
+
+Settings of a git app has an **Override** tab (from v0.5.308, owner only). It edits the compose override file that sits beside the repository's compose file, `docker-compose.override.yml` beside `docker-compose.yml`: extra volumes, environment, the `x-casaos` icon and title. The repository is not modified, Git updates keep the file, and every deployment reads it after the repository's compose file. Applying an empty file deletes it.
+
+- **Apply** checks the file with the repository's compose files and warns before saving one that gives a service privileged mode, host networking or devices. It then starts the app again on its current build, without rebuilding. If the app does not start, the previous override is put back.
+- The tab says when the repository has a file of that name, which then cannot be edited here, and when `COMPOSE_FILE` in the app's `.env` names the compose files without it: add it there, or it is ignored.
 
 ## Webhook
 

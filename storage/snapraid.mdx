@@ -4,7 +4,7 @@ description: "Merge several drives into one storage and keep a parity drive that
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: SnapRAID protects a disk, holds back a sync that forgets many files, and puts them back); labels from CasaOS-UI v0.4.277 SnapRaidCreate.vue, SnapRaidPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: SnapRAID protects a disk, holds back a sync that forgets many files, and puts them back); labels from CasaOS-UI v0.4.277 SnapRaidCreate.vue, SnapRaidPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); disk added to a protected storage (pre-release v0.5.318): CasaOS-Install release notes v0.5.318 (CasaOS#329, CasaOS-LocalStorage#57, CasaOS-UI#421); not walked"
 ---
 
 SnapRAID merges several drives into one storage and keeps a drive that can rebuild any one of them if it fails. Your files stay on their drives, as ordinary files. `snapraid` is installed for you the first time.
@@ -35,6 +35,14 @@ The protecting drive must be at least as big as the biggest merged drive.
 ## Protect a merge you already have
 
 On the **Merged Storage** tab, the card **Disk failure protection (SnapRAID)**: **Protect the merged storage**, then pick one or two storages of their own as parity (two survive the loss of two drives).
+
+## A disk you add later
+
+<Note>
+Available from v0.5.318, a pre-release. Latest does not have it yet.
+</Note>
+
+A disk merged into a protected storage after the protection was set up has no parity. The Storage manager says **A disk is not protected** and names the disk; **Protect them too** adds it to the protection. The disks already protected keep their names, the schedule and the removal guard stay, and **Sync needed** shows until a sync went well. The parity file already on the parity disk counts as room, so adding a disk is not refused on a parity disk that is mostly full.
 
 ## Afterwards
 
