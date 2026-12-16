@@ -4,7 +4,7 @@ description: "Free the space apps leave behind: old versions, build cache, unuse
 proof: "stub, code"
 proofVersion: v0.5.314
 proofDate: 2026-12-11
-proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI v0.4.277 stub; schedule details from CHANGELOG v0.5.166; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); what a container holds read in the code of CasaOS-AppManagement v0.4.169, service/docker_cleanup.go and service/image_prune.go (ReCasaOS/CasaOS-AppManagement#146), its tests and a run on Docker 29.10.1; Keep an image (pre-release v0.5.315) and Free up to: CasaOS-Install release notes v0.5.315 (CasaOS#316, CasaOS-AppManagement#152, CasaOS-UI#412; CasaOS#314, CasaOS-AppManagement#149, CasaOS-UI#410); not walked"
+proofRef: "Docker cleanup window and the Storage widget walked on the CasaOS-UI v0.4.277 stub; schedule details from CHANGELOG v0.5.166; path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); what a container holds read in the code of CasaOS-AppManagement v0.4.169, service/docker_cleanup.go and service/image_prune.go (ReCasaOS/CasaOS-AppManagement#146), its tests and a run on Docker 29.10.1; Keep an image (v0.5.315) and Free up to: CasaOS-Install release notes v0.5.315 (CasaOS#316, CasaOS-AppManagement#152, CasaOS-UI#412; CasaOS#314, CasaOS-AppManagement#149, CasaOS-UI#410); not walked"
 ---
 
 **Settings**, **Docker and apps**, **Docker cleanup**, **Clean up…** (owner only) lists what apps left on the disk. Installed apps are never touched, stopped ones included.
@@ -27,7 +27,7 @@ Every container counts, the ones you started by hand included, and the box looks
 ## Keep an image
 
 <Note>
-Available from v0.5.315, a pre-release. Latest does not have it yet.
+Available from v0.5.315.
 </Note>
 
 Each image under **Images of no installed app** has a **Keep** button. A kept image leaves the list for a **Kept images** card, and no cleanup deletes it, the weekly one included. **Stop keeping** puts it back in the list. The mark is on the exact image, not on its name: a build made again under the same tag is a new image. Uninstalling an app that uses a kept image still removes the images of that app, as before.
