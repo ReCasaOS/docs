@@ -4,7 +4,7 @@ description: "Open the app's Settings, then the Compose or Environment (.env) ta
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Validate, Copy, the Environment (.env) tab, Hide values and Import .env file (CasaOS#275): tabs, buttons and hidden values walked on the CasaOS-UI v0.4.315 mock; what Validate answers read in ComposeEditor.vue and CHANGELOG [0.5.304]"
+proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Validate, Copy, the Environment (.env) tab, Hide values and Import .env file (CasaOS#275): tabs, buttons and hidden values walked on the CasaOS-UI v0.4.315 mock; what Validate answers read in ComposeEditor.vue and CHANGELOG [0.5.304]; Add a variable: release notes v0.5.308 (CasaOS#275, CasaOS-UI#388); Override pointer: v0.5.308"
 ---
 
 Every app has a compose file and can have a `.env`. Open the app's menu, **Settings**, then:
@@ -15,7 +15,7 @@ Every app has a compose file and can have a `.env`. Open the app's menu, **Setti
   <img src="/images/apps/compose-compose-tab.png" alt="The Settings window of an app on the Compose tab, with the tabs Settings, Compose, Environment, Visibility and Containers, the compose file in an editor, and an Apply button." />
 </Frame>
 
-- **Environment (.env)**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it. **Hide values** shows every value as dots; **Import .env file** fills the editor from a file of your computer, and **Apply** saves it.
+- **Environment (.env)**: edit the `.env`, one `KEY=VALUE` per line, `#` for a comment, quoted as in a Docker Compose `.env`. Reference a key from the compose file as `${KEY}`. Applying an empty file deletes it. Above the editor, type a **Name** and a **Value** and click **Add** (from v0.5.308): the box writes the line for you, quoted when the value needs it. A name already in the file gets its line changed instead of a second one, and nothing is saved before **Apply**. **Hide values** shows every value as dots; **Import .env file** fills the editor from a file of your computer, and **Apply** saves it.
 
 <Frame caption="The Environment (.env) tab: the .env file, one KEY=VALUE per line.">
   <img src="/images/apps/compose-environment-tab.png" alt="The Environment tab: a short help text about KEY=VALUE lines, the .env file in an editor, and an Apply button." />
@@ -25,4 +25,4 @@ Every app has a compose file and can have a `.env`. Open the app's menu, **Setti
 Click **Apply**: changes are validated before being applied.
 
 - `TZ`, `PUID` and `PGID` are set by ReCasaOS and cannot be overridden here.
-- An app [deployed from git](/apps/apps-from-git) is defined by its repository: change it there. An edit here would modify tracked files and block every later deployment.
+- An app [deployed from git](/apps/apps-from-git) is defined by its repository: change it there, or keep your own changes in its [Override](/apps/apps-from-git#change-it-without-touching-the-repository-override) tab. An edit here would modify tracked files and block every later deployment.
