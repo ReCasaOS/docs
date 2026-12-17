@@ -36,12 +36,6 @@ Already running CasaOS? Run the ReCasaOS install command on that box: it becomes
 Do not run `get.casaos.io/update` after switching: it installs the original, frozen CasaOS bundle over ReCasaOS. ReCasaOS updates itself from its own dashboard: see [Update ReCasaOS](/get-started/update).
 </Warning>
 
-A switched box sends anonymous statistics by default, like a new install. To turn them off as you switch, run the command this way instead, or see the [FAQ](/faq):
-
-```bash
-curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash -s -- --no-telemetry
-```
-
 ## How it was checked
 
 On a Debian 12 virtual machine: CasaOS v0.4.15 installed with its own installer, an account and an app holding a known file, then the command above. After the switch, every ReCasaOS service ran, the app was still up with its file unchanged, the same account signed in, and the app was still listed.

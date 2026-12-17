@@ -70,5 +70,3 @@ curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/i
 - tailscale, **stopped and disabled**. Only the Fleet turns it on, when the box joins several servers together. A tailscale already on the machine is left untouched.
 
 Every package the installer downloads comes from a ReCasaOS release and is checked against a SHA-256 digest before it is unpacked. The installer itself is signed: [how to verify it](https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/installer-signing.md).
-
-A box sends anonymous statistics by default (which release it runs, how fast it updated, what kind of hardware). `--no-telemetry` turns them off; [what is sent](https://github.com/ReCasaOS/CasaOS-Install#anonymous-statistics) is listed property by property.
