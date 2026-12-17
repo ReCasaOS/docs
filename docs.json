@@ -29,6 +29,10 @@
   "navbar": {
     "links": [
       {
+        "label": "Live demo",
+        "href": "https://demo.recasaos.org"
+      },
+      {
         "type": "github",
         "href": "https://github.com/ReCasaOS/CasaOS"
       }
