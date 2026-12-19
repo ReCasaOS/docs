@@ -39,3 +39,7 @@ From ReCasaOS v0.5.285, a dashboard can show the box's state with a **Read only*
 2. Give the dashboard the address the window shows under **URL**, with `summary` in place of `server`, and the header `Authorization: Bearer <token>`.
 
 The box answers with one JSON document. The [module's README](https://github.com/ReCasaOS/ReCasaOS-MCP#homarr-and-other-dashboards) lists every field.
+
+### Homarr
+
+Homarr 2.17.0 and later has a ReCasaOS integration. Create a **Read only** token, then add the ReCasaOS integration in Homarr with the address of your box and the token. It feeds the Health Monitoring, System Resources, System Disks and System info (table) widgets. It needs the AI access module v0.6.0 or later.
