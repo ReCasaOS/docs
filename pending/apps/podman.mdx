@@ -1,0 +1,64 @@
+---
+title: "Podman beside Docker (experimental)"
+description: "Add Podman next to Docker on Debian 13 or Ubuntu 26.04, from Settings or with one option of the installer, and what is missing for now."
+proof: "code"
+proofVersion: v0.0.0
+proofDate: 2026-12-20
+proofRef: "set the version of the release that ships it, then move to apps/; casaos podman add and remove run on Debian 13 and Ubuntu 26.04 virtual machines; window seen on the stub"
+---
+
+ReCasaOS can add Podman next to Docker, as a second container engine. Docker stays: your apps run on it as before, and it is not restarted.
+
+<Warning>
+This is experimental. For now ReCasaOS only shows Podman: the apps you install go to Docker, and the containers you start with Podman are yours to manage from a terminal.
+</Warning>
+
+## Before you start
+
+- Debian 13 or Ubuntu 26.04, or a later release of either.
+- Docker installed and running, with its usual iptables firewall.
+- The package `podman-docker` must not be installed: it takes the place of Docker's own command.
+
+## Add Podman
+
+<Tabs>
+  <Tab title="From the dashboard">
+    Open **Settings**, **Docker and apps**, **Container engines**, and click **Add Podman**. The window shows Podman and its version when it is done.
+  </Tab>
+  <Tab title="From a terminal">
+    ```bash
+    sudo casaos podman add
+    ```
+  </Tab>
+  <Tab title="While installing ReCasaOS">
+    Add `--podman` to the options of [the installer](/get-started/install).
+  </Tab>
+</Tabs>
+
+ReCasaOS installs the `podman` package of your distribution, turns on `podman.socket` and `podman-restart.service`, and adds `casaos-podman-firewall.service`.
+
+## Ports and the firewall
+
+Docker's firewall blocks the ports Podman publishes. `casaos-podman-firewall.service` lets those ports through, and only those: a port you do not publish stays closed from your network, as with Docker. Rules you wrote yourself in the `DOCKER-USER` chain are read first.
+
+As with Docker, a port you publish is open even when `ufw` is on. To keep one to the box itself, publish it on `127.0.0.1`.
+
+<Note>
+With `ufw` on, containers on a Podman network you created do not find names until `ufw` lets port 53 in from that network.
+</Note>
+
+## What is missing
+
+- Apps cannot be installed on Podman yet.
+- Before version 6.2, Podman leaves containers set to `unless-stopped` stopped after a reboot. Use `--restart always`.
+- ReCasaOS does not update, back up or watch Podman's containers.
+
+## Take Podman away
+
+Delete its containers first, then:
+
+```bash
+sudo casaos podman remove
+```
+
+This removes what was added, and the `podman` package if ReCasaOS installed it and nothing else needs it. The images stay in `/var/lib/containers`. [Uninstalling ReCasaOS](/get-started/uninstall) does the same; if Podman still has containers, they are kept and go on running.
