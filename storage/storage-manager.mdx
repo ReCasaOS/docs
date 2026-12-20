@@ -4,7 +4,7 @@ description: "Open it from the Storage widget, see each storage and drive, and t
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A blank drive is formatted into a storage); labels from CasaOS-UI v0.4.277 StorageManagerPanel.vue, StorageItem.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: A blank drive is formatted into a storage); labels from CasaOS-UI v0.4.277 StorageManagerPanel.vue, StorageItem.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage). Reserved space (v0.5.333, CasaOS-LocalStorage#62, CasaOS-UI#491): the menu and the confirmation walked on the CasaOS-UI stub; the change itself proven on an ext4 image in a Debian 13 container; not tried on a real drive"
 ---
 
 The **Storage Manager** shows the storages of the box (a formatted drive, a RAID, a merge), its physical drives, and creates new storages. Open it with the gear of the *Storage* widget on the classic dashboard, or a click on the **Storage** card of the new dashboard.
@@ -42,4 +42,12 @@ The **Storage Manager** shows the storages of the box (a formatted drive, a RAID
 **Format** and **Format and create** empty the drive. Format and Remove ask for your account password (*Enter the password to confirm:*).
 </Warning>
 
-A storage formatted in EXT4 keeps 1 % of its space reserved. **Rename** takes 16 characters at most.
+**Rename** takes 16 characters at most.
+
+## Change the space ext4 keeps for the system
+
+An ext4 drive keeps a share of its space that your files cannot use: 1 % when the box formatted it, often 5 % when another system did. Its card says how much, on the line *Reserved for the system*.
+
+Click **Change** on that line and choose 0, 1, 2 or 5 %. A confirmation says about how much space you gain or lose. Nothing is erased, and the drive stays in use. On a drive for your data, 1 % is a safer choice than 0 %.
+
+**Change** is not shown for the storage the system runs on, nor where the box cannot tell which drive holds the system. The box refuses the change while another operation works on the drive, or when the drive is read-only.
