@@ -42,4 +42,9 @@ The box answers with one JSON document. The [module's README](https://github.com
 
 ### Homarr
 
-Homarr 2.17.0 and later has a ReCasaOS integration. Create a **Read only** token, then add the ReCasaOS integration in Homarr with the address of your box and the token. It feeds the Health Monitoring, System Resources, System Disks and System info (table) widgets. It needs the AI access module v0.6.0 or later.
+Homarr 2.17.0 and later has a ReCasaOS integration. Create a **Read only** token, then add the ReCasaOS integration in Homarr:
+
+- **URL**: the address of your box alone, such as `http://192.168.1.10`. Do not add `/v2/mcp/summary`: Homarr adds it.
+- **API key**: the token.
+
+It feeds the Health Monitoring, System Resources, System Disks and System info (table) widgets. It needs the AI access module v0.6.0 or later.
