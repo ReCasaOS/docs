@@ -39,7 +39,7 @@ ReCasaOS installs the `podman` package of your distribution, turns on `podman.so
 
 ## Ports and the firewall
 
-Docker's firewall blocks the ports Podman publishes. `casaos-podman-firewall.service` lets those ports through, and only those: a port you do not publish stays closed from your network, as with Docker. Rules you wrote yourself in the `DOCKER-USER` chain are read first.
+Docker's firewall blocks the ports Podman publishes. `casaos-podman-firewall.service` lets those ports through, and only those: a port you do not publish stays closed from your network, as with Docker. Rules already in the `DOCKER-USER` chain when Docker starts are read first; one you append later comes after these. If something empties that chain, run `sudo systemctl restart casaos-podman-firewall`.
 
 As with Docker, a port you publish is open even when `ufw` is on. To keep one to the box itself, publish it on `127.0.0.1`.
 
@@ -55,10 +55,10 @@ With `ufw` on, containers on a Podman network you created do not find names unti
 
 ## Take Podman away
 
-Delete its containers first, then:
+If ReCasaOS installed Podman, delete its containers first. Then:
 
 ```bash
 sudo casaos podman remove
 ```
 
-This removes what was added, and the `podman` package if ReCasaOS installed it and nothing else needs it. The images stay in `/var/lib/containers`. [Uninstalling ReCasaOS](/get-started/uninstall) does the same; if Podman still has containers, they are kept and go on running.
+This removes what was added, and the `podman` package if ReCasaOS installed it and no other package or user needs it. The images stay in `/var/lib/containers`. [Uninstalling ReCasaOS](/get-started/uninstall) does the same; if Podman still has containers, they are kept and go on running.
