@@ -1,16 +1,16 @@
 ---
 title: "Podman beside Docker (experimental)"
-description: "Add Podman next to Docker on Debian 13 or Ubuntu 26.04, from Settings or with one option of the installer, and what is missing for now."
+description: "Add Podman next to Docker on Debian 13 or Ubuntu 26.04, choose the engine of each app when you install it, and what is missing for now."
 proof: "code"
 proofVersion: v0.0.0
 proofDate: 2026-12-20
-proofRef: "set the version of the release that ships it, then move to apps/; casaos podman add and remove run on Debian 13 and Ubuntu 26.04 virtual machines; window seen on the stub"
+proofRef: "set the version of the release that ships it, then move to apps/; casaos podman add and remove run on Debian 13 and Ubuntu 26.04 virtual machines; apps on Podman (install, stop, update, backup, reboot): https://github.com/ReCasaOS/CasaOS-Install/actions/runs/50664184944; windows seen on the demo"
 ---
 
-ReCasaOS can add Podman next to Docker, as a second container engine. Docker stays: your apps run on it as before, and it is not restarted.
+ReCasaOS can add Podman next to Docker, as a second container engine, and you choose the engine of each app when you install it. Docker stays: your apps run on it as before, and it is not restarted.
 
 <Warning>
-This is experimental. For now ReCasaOS only shows Podman: the apps you install go to Docker, and the containers you start with Podman are yours to manage from a terminal.
+This is experimental. Apps go to Docker unless you choose Podman, and some things are Docker's alone for now: see [What is missing](#what-is-missing).
 </Warning>
 
 ## Before you start
@@ -37,6 +37,14 @@ This is experimental. For now ReCasaOS only shows Podman: the apps you install g
 
 ReCasaOS installs the `podman` package of your distribution, turns on `podman.socket` and `podman-restart.service`, and adds `casaos-podman-firewall.service`.
 
+## Install an app on Podman
+
+Once Podman is there, the owner sees a **Docker** / **Podman** list at the top of the App Store window and of the install form. Choose **Podman**, then install as usual. The app's tile carries a **Podman** label.
+
+Starting, stopping, settings, logs, terminal, files, statistics, updates, backups and alerts work as on Docker. After a reboot ReCasaOS starts the app again if its restart policy is `always` or `unless-stopped`; one set to `unless-stopped` that you had stopped stays stopped.
+
+An app keeps its engine. To change it, back the app up if you need its data, uninstall it, then install it on the other engine.
+
 ## Ports and the firewall
 
 Docker's firewall blocks the ports Podman publishes. `casaos-podman-firewall.service` lets those ports through, and only those: a port you do not publish stays closed from your network, as with Docker. Rules already in the `DOCKER-USER` chain when Docker starts are read first; one you append later comes after these. If something empties that chain, run `sudo systemctl restart casaos-podman-firewall`.
@@ -49,13 +57,16 @@ With `ufw` on, containers on a Podman network you created do not find names unti
 
 ## What is missing
 
-- Apps cannot be installed on Podman yet.
-- Before version 6.2, Podman leaves containers set to `unless-stopped` stopped after a reboot. Use `--restart always`.
-- ReCasaOS does not update, back up or watch Podman's containers.
+- An update of an app on Podman makes no copy of its data first, so you cannot go back to the version before. [Back it up](/backups/back-up-an-app) first if the data matters.
+- Apps built from a Git repository, and **Rebuild images**, use Docker only.
+- An app on Podman cannot use an NVIDIA card.
+- **Clean up** and moving the containers' data to another disk concern Docker only.
+- An app restored on a box where it is no longer installed comes back on Docker.
+- Containers you start yourself with Podman, outside a compose project, are not started again after a reboot before Podman 6.2, unless you use `--restart always`.
 
 ## Take Podman away
 
-If ReCasaOS installed Podman, delete its containers first. Then:
+Uninstall the apps that run on Podman from the dashboard first, and delete any container you started yourself. Then:
 
 ```bash
 sudo casaos podman remove
