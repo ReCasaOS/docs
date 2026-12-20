@@ -41,7 +41,7 @@ ReCasaOS installs the `podman` package of your distribution, turns on `podman.so
 
 Once Podman is there, the owner sees a **Docker** / **Podman** list at the top of the App Store window and of the install form. Choose **Podman**, then install as usual. The app's tile carries a **Podman** label.
 
-Starting, stopping, settings, logs, terminal, files, statistics, updates, backups and alerts work as on Docker. After a reboot ReCasaOS starts the app again, unless you had stopped it.
+Starting, stopping, settings, logs, terminal, files, statistics, updates, backups and alerts work as on Docker. After a reboot ReCasaOS starts the app again if its restart policy is `always` or `unless-stopped`; one set to `unless-stopped` that you had stopped stays stopped.
 
 An app keeps its engine. To change it, back the app up if you need its data, uninstall it, then install it on the other engine.
 
