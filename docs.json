@@ -89,6 +89,7 @@
           "apps/gpu-for-apps",
           "apps/private-registries",
           "apps/containers",
+          "apps/podman",
           "apps/health-and-auto-heal",
           "apps/clean-up-docker"
         ]

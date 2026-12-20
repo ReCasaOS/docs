@@ -60,6 +60,7 @@ curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/i
 | `--no-telemetry` | Turns the anonymous statistics off (same as `RECASAOS_TELEMETRY=0`). |
 | `--use-debian-archive` | On Debian 11, takes the security repository from archive.debian.org when apt can no longer find a package (same as `RECASAOS_DEBIAN_ARCHIVE=1`). |
 | `--allow-proxmox-host` | Installs on a Proxmox VE host anyway. Docker there cuts the network of its virtual machines and containers. |
+| `--podman` | Once ReCasaOS runs, adds [Podman beside Docker](/apps/podman) (experimental; Debian 13 or Ubuntu 26.04 and later). |
 | `--module <name>` | Once ReCasaOS runs, installs this optional module, for example `virt` for virtual machines. Repeat it for more than one. |
 | `--no-module-update` | Leaves the installed optional modules at their version instead of updating them with this release (same as `RECASAOS_MODULE_UPDATE=0`). |
 
