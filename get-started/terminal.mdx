@@ -4,7 +4,7 @@ description: "Open a shell on the box from the dashboard, with a password or a p
 proof: "stub, docker, code"
 proofVersion: v0.5.296
 proofDate: 2026-12-08
-proofRef: "Prompts walked on the CasaOS-UI v0.4.301 stub (e984c00d), its ssh-login answered by fixtures with the core's own replies (the stub has no SSH server); the login itself proven on a real stack in Docker in ReCasaOS/CasaOS#263 (key-only sshd, locked user; ed25519 keys with and without a passphrase, an RSA PEM key, and each refusal); messages from route/v1/ssh.go at CasaOS v0.4.157; ReCasaOS/CasaOS-UI#350. Key file, .ppk and kept key (v0.5.292, CasaOS-UI#354): the Choose a key file button walked at the login prompt of a CasaOS-UI v0.4.306 mock; the key login, the passphrase and the kept-key bar read in the code only, not walked: TerminalCard.vue, terminalLogin.js and router/index.js of CasaOS-UI main (59da7de4), labels from src/assets/lang/en_US.json, the version 2 message from route/v1/ssh.go of CasaOS main"
+proofRef: "Prompts walked on the CasaOS-UI v0.4.301 stub (e984c00d), its ssh-login answered by fixtures with the core's own replies (the stub has no SSH server); the login itself proven on a real stack in Docker in ReCasaOS/CasaOS#263 (key-only sshd, locked user; ed25519 keys with and without a passphrase, an RSA PEM key, and each refusal); messages from route/v1/ssh.go at CasaOS v0.4.157; ReCasaOS/CasaOS-UI#350. Key file, .ppk and kept key (v0.5.292, CasaOS-UI#354): the Choose a key file button walked at the login prompt of a CasaOS-UI v0.4.306 mock; the key login, the passphrase and the kept-key bar read in the code only, not walked: TerminalCard.vue, terminalLogin.js and router/index.js of CasaOS-UI main (59da7de4), labels from src/assets/lang/en_US.json, the version 2 message from route/v1/ssh.go of CasaOS main. Copy and Paste buttons (v0.5.332, CasaOS-UI#490): walked on the CasaOS-UI stub in Chromium emulating a touch phone, with a fake socket; not tried on a real phone"
 ---
 
 The terminal opens a shell on the box itself, through its SSH server, without leaving the dashboard. Click **Terminal and Logs** in the top bar: the *CasaOS* window opens on its **Terminal** tab.
@@ -53,6 +53,17 @@ The key and its passphrase live in the memory of the dashboard tab, and nowhere 
 - you click **Use another key**.
 
 After that, the next login asks for a key again.
+
+## Copy and paste on a phone or a tablet
+
+On a touch screen, two buttons stand above the terminal, for the box and for an app. With a mouse they are not there: select and paste in the terminal itself.
+
+- **Copy** opens the text of the terminal, history included. Select what you need, or tap **Copy all**.
+- **Paste** opens an empty field. Paste your text in it, then tap **Paste**. A text of one line waits for Enter, as if you had typed it.
+
+In an open session, a text of several lines can run line by line as soon as it is sent: the window says how many lines it holds.
+
+At the password, key or passphrase prompt, the field hides what you paste. Once you are logged in it does not: a password pasted for `sudo` shows in the field until you send it.
 
 ## When the login fails
 
