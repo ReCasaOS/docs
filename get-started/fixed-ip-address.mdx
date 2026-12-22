@@ -4,7 +4,7 @@ description: "Set a fixed IPv4 address, or go back to DHCP, from the dashboard. 
 proof: "vm, code"
 proofVersion: v0.5.342
 proofDate: 2026-12-22
-proofRef: "CasaOS v0.4.179 pkg/ipv4conf, CasaOS-UI v0.4.352 NetworkAddressModal.vue and NetworkConfirm.vue; walked in Chrome against the published v0.5.342 in virtual machines, Ubuntu 24.04 (netplan) and Debian 13 (NetworkManager): a change nobody keeps, a change kept, Go back now, DHCP again (CasaOS-Install run 51011893632); a restart during the two minutes and Ubuntu 26.04 from the shell (run 50882620779); not tried on a real box, over HTTPS or through Remote access (code)"
+proofRef: "CasaOS v0.4.179 pkg/ipv4conf, CasaOS-UI v0.4.352 NetworkAddressModal.vue and NetworkConfirm.vue; walked in Chrome against the published v0.5.342 in virtual machines, Ubuntu 24.04 (netplan) and Debian 13 (NetworkManager): a change nobody keeps, a change kept, Go back now, DHCP again (CasaOS-Install run 51011893632); a restart during the two minutes and Ubuntu 26.04 from the shell (run 50882620779); ifupdown: Debian 13 made by its installer and Debian 12, the core and dashboard of CasaOS#391 and CasaOS-UI#508 (run 51056091834); not tried on a real box, over HTTPS or through Remote access (code)"
 ---
 
 A fixed address keeps your box at the same place on your network, so that bookmarks, network drives and port forwards go on working.
@@ -75,17 +75,26 @@ Choose **Automatic (DHCP)**, then **Apply**, **I understand** and **Change the a
 2. Find the box's new address in your router's list of devices.
 3. Within the two minutes, open `http://`, that address, `/`, then what you copied, and click **Keep this setting**. If you open the dashboard on another port, add it after the address, as in `http://192.168.1.23:8080/`.
 
-**Automatic (DHCP)** is greyed out when the fixed address comes from a netplan file that ReCasaOS did not write. Change that file by hand.
+**Automatic (DHCP)** is greyed out when the fixed address comes from a netplan file that ReCasaOS did not write (change that file by hand), or when a box with ifupdown has no DHCP client.
 
 ## When a card cannot be changed
 
 The window lists the wired cards. Wi-Fi, bonds, bridges and VLANs are not covered, and IPv6 is left as it is.
 
-ReCasaOS changes the cards managed by netplan or NetworkManager; the line **Managed by** names the tool. This was tried on Ubuntu 24.04 and 26.04 and on Debian 13, in virtual machines. A card is shown with the reason, and left alone, when:
+ReCasaOS changes the cards managed by netplan, NetworkManager or ifupdown (`/etc/network/interfaces`, as on a Debian server); the line **Managed by** names the tool. This was tried on Ubuntu 24.04 and 26.04 and on Debian 12 and 13, in virtual machines. A card is shown with the reason, and left alone, when:
 
-- it is managed by `/etc/network/interfaces` (ifupdown) or by systemd-networkd alone, as on some Debian servers;
+- it is managed by systemd-networkd alone, ifupdown2 (Proxmox) or ifupdown-ng;
 - it has several IPv4 addresses, or routes besides its gateway;
-- its gateway is outside its own network, as at some hosting providers.
+- its gateway is outside its own network, as at some hosting providers;
+- several tools claim it.
+
+On a box with ifupdown, the card is also left alone when:
+
+- its part of `/etc/network/interfaces` has commands such as `post-up`, or a bridge, a bond or a VLAN uses the card;
+- cloud-init writes its file, as on Debian 11 cloud images;
+- systemd-resolved or openresolv manages the DNS servers.
+
+Otherwise ReCasaOS changes only the lines of that card, in the file they are in, and the DNS servers in `/etc/resolv.conf`. The card is off for a few seconds during the change, IPv6 included. If you go back to DHCP, or the box does, your router may give another address when a device took the old one meanwhile.
 
 An address is refused when:
 
