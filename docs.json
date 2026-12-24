@@ -128,6 +128,7 @@
         "pages": [
           "dashboard/classic-and-new",
           "dashboard/arrange-your-home",
+          "dashboard/add-to-home-screen",
           "dashboard/built-in-widgets",
           "dashboard/api-widgets"
         ]
