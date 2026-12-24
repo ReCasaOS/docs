@@ -1,10 +1,10 @@
 ---
 title: "GPU for apps"
-description: "Give an app your graphics card: in its settings, under Resources, turn on Use the GPU. Intel, AMD and boards such as a Raspberry Pi need nothing installed; an NVIDIA card needs its driver and NVIDIA's container toolkit, which the dashboard can install."
+description: "Give an app your graphics card: in its settings, under Resources, turn on Use the GPU. Intel, AMD and boards such as a Raspberry Pi need nothing installed; an NVIDIA card needs its driver and NVIDIA's container toolkit, which the dashboard can install. With several NVIDIA cards, choose the one the app gets."
 proof: "stub, code"
-proofVersion: v0.5.275
-proofDate: 2026-12-05
-proofRef: "Walked on the CasaOS-UI v0.4.286 stub: the switch turned on, the lines in use, restart the app to use it and the container toolkit is missing with Install, the toolkit window from Install to Done; the stub has no /v2/app_management/gpu nor /v1/sys/nvidia-toolkit routes, they were answered from fixtures (_work/docs-shots/fixtures/apps/gpu-*.json, nvidia-*.json); code: CasaOS-AppManagement v0.4.153 route/v2/gpu.go, CasaOS v0.4.152 pkg/nvidiatoolkit, CasaOS-UI v0.4.286 ComposeConfig.vue and NvidiaToolkitModal.vue; reference: CasaOS-Install docs/gpu.md at v0.5.275"
+proofVersion: v0.5.346
+proofDate: 2026-12-24
+proofRef: "Walked on the CasaOS-UI v0.4.356 stub: the switch, the lines in use, the list of NVIDIA cards, a card picked and what Save and apply sends, a chosen card that is not on the box, one Docker cannot give alone, the container toolkit missing with Install, its window from Install to Done; the stub has no GPU nor NVIDIA toolkit routes, they were answered from fixtures (_work/docs-shots/gpucard346.mjs, fixtures/apps/gpu-*.json, nvidia-*.json); code: CasaOS-AppManagement v0.4.181 service/gpu.go, pkg/gpu and route/v2/gpu.go, CasaOS v0.4.180 pkg/nvidiatoolkit, CasaOS-UI v0.4.356 ComposeConfig.vue and NvidiaToolkitModal.vue; reference: CasaOS-Install docs/gpu.md at v0.5.346; the choice of a card not tried on a real box with two NVIDIA cards"
 ---
 
 An app can use the box's graphics card: for hardware transcoding in Jellyfin or Plex, face detection in Immich, or an AI model. You turn it on for each service of the app, in its settings.
@@ -12,17 +12,17 @@ An app can use the box's graphics card: for hardware transcoding in Jellyfin or 
 ## Turn it on
 
 <Steps>
-  <Step title="Open the Resources card">
-    Open the app's menu, **Settings**. In the card of the service, unfold **Resources** (owner only).
+  <Step title="Open Resources">
+    Open the app's menu, **Settings**, then click **Resources** in the list of sections (the switch is for the owner only). An app with several services has a tab for each.
   </Step>
   <Step title="Turn on Use the GPU">
     The line under the switch names the card and says what the service does with it.
 
-    <Frame caption="Use the GPU in the Resources card of a service, with the card in use.">
-      <img src="/images/apps/gpu-for-apps-in-use.png" alt="The Resources card of a service: its summary starts with GPU, then Privileges, and the Use the GPU switch turned on, with the line Alder Lake-S GT1 [UHD Graphics 770] — in use." />
+    <Frame caption="Use the GPU in the Resources section of a service, with the card in use.">
+      <img src="/images/apps/gpu-for-apps-in-use.png" alt="The Resources section of a service: Privileges turned off, and Use the GPU turned on, with the line Alder Lake-S GT1 [UHD Graphics 770] — in use." />
     </Frame>
   </Step>
-  <Step title="Click Save">
+  <Step title="Click Save and apply">
     The app is recreated, and its containers get the card.
   </Step>
 </Steps>
@@ -36,6 +36,39 @@ x-casaos:
 
 If no card can be used when the app starts (no card, a driver that is not loaded, a restore on a box without a card), the app starts anyway, without it, and the line under the switch says why. The box never restarts a running app because a card became usable: open the app's menu and click **Restart**.
 
+## Choose the NVIDIA card
+
+On a box with several NVIDIA cards, a service that uses the GPU gets all of them. To give it one:
+
+<Steps>
+  <Step title="Pick the card">
+    In **Resources**, under **Use the GPU**, open the **NVIDIA card** list. It holds **All NVIDIA cards**, then each card with its number and its name, as in `GPU 1 · NVIDIA GeForce RTX 3060`.
+
+    <Frame caption="A service that uses one of the box's two NVIDIA cards.">
+      <img src="/images/apps/gpu-for-apps-nvidia-card.png" alt="The Resources section of a service: Use the GPU turned on, with the line GPU 1 · NVIDIA GeForce RTX 3060 — in use, and under it the NVIDIA card list set to GPU 1 · NVIDIA GeForce RTX 3060." />
+    </Frame>
+  </Step>
+  <Step title="Click Save and apply">
+    The app is recreated, and the service gets that card. Each service of an app has its own choice.
+  </Step>
+</Steps>
+
+To go back, choose **All NVIDIA cards** and save again.
+
+The list shows when the box has more than one NVIDIA card, and Docker can give each of them alone; it stays for a service that already has a card chosen. It does not show for a service whose compose file already asks for NVIDIA itself (`gpus`, `runtime: nvidia`): that request is kept as written.
+
+The choice is kept in the compose file, by the card's own identifier, so it follows the card if its number changes. `nvidia-smi -L`, on the box, prints the identifiers:
+
+```yaml
+x-casaos:
+  gpu: true
+  nvidia_card: GPU-7c8d9e0f-1a2b-4c3d-9e8f-6f5e4d3c2b1a
+```
+
+If that card is not on the box when the app starts, the app starts without an NVIDIA card; it does not take another one. This is what happens after a restore on another box, or when the card was replaced: open the list and choose again.
+
+The choice is about NVIDIA cards only. On a box that also has an Intel or AMD card, the service still gets that one.
+
 ## What the line under the switch says
 
 On a box without a graphics card the switch is not shown: there is nothing to give. It stays when the service already has it on (an app brought from another box, a card taken out), so you can turn it off.
@@ -46,6 +79,8 @@ On a box without a graphics card the switch is not shown: there is nothing to gi
 | `<card> — restart the app to use it` | The card can be used, but the container was created before. Restart the app from its menu. |
 | `No GPU on this box` | Only on a service that has the switch on. The box sees no Intel, AMD or NVIDIA card. The app runs without one. The small display chip of a server board's remote management (its BMC, often a Matrox or an ASPEED) does not count: it cannot do an app's work. |
 | `<card> — its driver is not loaded. The app runs without the GPU.` | The card is there, its driver is not running. |
+| `The chosen NVIDIA card is not on this box. The app runs without it.` | The card picked in **NVIDIA card** was taken out, or the app comes from another box. Choose another card, or **All NVIDIA cards**. |
+| `<card> — Docker on this box cannot give this card alone. The app runs without it.` | Docker only offers the NVIDIA cards all together. Choose **All NVIDIA cards**. |
 | `NVIDIA — its driver does not answer.` | `nvidia-smi` fails on the box: install or repair the driver. |
 | `NVIDIA — the container toolkit is missing.` | Install NVIDIA's container toolkit, below. |
 | `NVIDIA — Docker is not set up for it yet.` | The toolkit is there, but Docker does not offer the card to containers yet. Click **Install** next to the line. |
@@ -56,14 +91,14 @@ Nothing to install. The service gets the card's render node, under `/dev/dri`, a
 
 ## NVIDIA
 
-An NVIDIA card needs two things on the box: its driver, so that `nvidia-smi` answers, and NVIDIA's container toolkit. The box does not install the driver: the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.275/docs/gpu.md#1-the-driver) gives the commands for Debian and Ubuntu. Once the driver answers, the dashboard installs the toolkit:
+An NVIDIA card needs two things on the box: its driver, so that `nvidia-smi` answers, and NVIDIA's container toolkit. The box does not install the driver: the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.346/docs/gpu.md#1-the-driver) gives the commands for Debian and Ubuntu. Once the driver answers, the dashboard installs the toolkit:
 
 <Steps>
   <Step title="Click Install next to the NVIDIA line">
     Under **Use the GPU**, the line `NVIDIA — the container toolkit is missing.` has an **Install** button (owner only).
 
     <Frame caption="An NVIDIA card whose container toolkit is missing.">
-      <img src="/images/apps/gpu-for-apps-toolkit-missing.png" alt="The Resources card: Use the GPU turned on, the line GA102 [GeForce RTX 3080], then NVIDIA — the container toolkit is missing. with a Help link and an Install button." />
+      <img src="/images/apps/gpu-for-apps-toolkit-missing.png" alt="The Resources section: Use the GPU turned on, the line GA102 [GeForce RTX 3080], then NVIDIA — the container toolkit is missing. with a Help link and an Install button." />
     </Frame>
   </Step>
   <Step title="Click Install in the window">
@@ -78,12 +113,12 @@ An NVIDIA card needs two things on the box: its driver, so that `nvidia-smi` ans
   </Step>
 </Steps>
 
-The window works on Debian and Ubuntu. It installs nothing, and says why, when the driver does not answer, when another update is running, when Docker is too old to find the card by itself, when the box lacks `gnupg` or `curl`, or when the toolkit is already there. If the installation fails, the window shows its log; the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.275/docs/gpu.md#2-the-nvidia-container-toolkit) explains each message.
+The window works on Debian and Ubuntu. It installs nothing, and says why, when the driver does not answer, when another update is running, when Docker is too old to find the card by itself, when the box lacks `gnupg` or `curl`, or when the toolkit is already there. If the installation fails, the window shows its log; the [installer's GPU guide](https://github.com/ReCasaOS/CasaOS-Install/blob/v0.5.346/docs/gpu.md#2-the-nvidia-container-toolkit) explains each message.
 
 You can also install the toolkit by hand, from [NVIDIA's page](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). Its last step restarts Docker, which stops every app for a moment.
 
 ## What the switch does not do
 
 - It does not set up the app itself: turn on hardware transcoding inside Jellyfin, Plex or Immich.
-- It does not choose one card among several: a service that asks gets every card it can use.
+- It does not choose among Intel and AMD cards: a service that asks gets all of them. Only an NVIDIA card [can be chosen](#choose-the-nvidia-card).
 - It does not install or repair a driver.
