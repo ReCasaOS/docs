@@ -55,7 +55,9 @@ On a box with several NVIDIA cards, a service that uses the GPU gets all of them
 
 To go back, choose **All NVIDIA cards** and save again.
 
-The list shows when the box has more than one NVIDIA card, and Docker can give each of them alone; it stays for a service that already has a card chosen. It does not show for a service whose compose file already asks for NVIDIA itself (`gpus`, `runtime: nvidia`): that request is kept as written.
+The list shows when the box has more than one NVIDIA card, and Docker can give each of them alone; it stays for a service that already has a card chosen, as long as the box has an NVIDIA card.
+
+A compose file that already asks for NVIDIA itself (`gpus`, `runtime: nvidia`) is kept as written, and that request wins: the list does not show or, for a service with a card chosen before, shows but changes nothing.
 
 The choice is kept in the compose file, by the card's own identifier, so it follows the card if its number changes. `nvidia-smi -L`, on the box, prints the identifiers:
 
@@ -65,7 +67,7 @@ x-casaos:
   nvidia_card: GPU-7c8d9e0f-1a2b-4c3d-9e8f-6f5e4d3c2b1a
 ```
 
-If that card is not on the box when the app starts, the app starts without an NVIDIA card; it does not take another one. This is what happens after a restore on another box, or when the card was replaced: open the list and choose again.
+If that card is not on the box when the app starts, the app starts without an NVIDIA card; it does not take another one. This is what happens after a restore on another box, or when the card was replaced: open the list and choose again. A box with no NVIDIA card has no list, and the app needs nothing to run; to clear the old choice, turn **Use the GPU** off and click **Save and apply**.
 
 The choice is about NVIDIA cards only. On a box that also has an Intel or AMD card, the service still gets that one.
 
