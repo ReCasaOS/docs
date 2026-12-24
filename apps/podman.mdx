@@ -1,10 +1,10 @@
 ---
 title: "Podman beside Docker (experimental)"
-description: "Add Podman next to Docker on Debian 13 or Ubuntu 26.04, choose the engine of each app when you install it, and what is missing for now."
+description: "Add Podman next to Docker on Debian 13, Ubuntu 24.04 or Ubuntu 26.04, choose the engine of each app when you install it, and what is missing for now."
 proof: "code"
-proofVersion: v0.5.335
-proofDate: 2026-12-20
-proofRef: "casaos podman add and remove run on Debian 13 and Ubuntu 26.04 virtual machines; apps on Podman (install, stop, update, backup, reboot): https://github.com/ReCasaOS/CasaOS-Install/actions/runs/50664184944; windows seen on the demo"
+proofVersion: v0.5.340
+proofDate: 2026-12-21
+proofRef: "casaos podman add and remove run on Debian 13 and Ubuntu 26.04 virtual machines; apps on Podman (install, stop, update, backup, reboot): https://github.com/ReCasaOS/CasaOS-Install/actions/runs/50664184944 (Debian 13, Ubuntu 26.04) and https://github.com/ReCasaOS/CasaOS-Install/actions/runs/50793177612 (Ubuntu 24.04); windows seen on the demo"
 ---
 
 ReCasaOS can add Podman next to Docker, as a second container engine, and you choose the engine of each app when you install it. Docker stays: your apps run on it as before, and it is not restarted.
@@ -15,7 +15,7 @@ This is experimental. Apps go to Docker unless you choose Podman, and some thing
 
 ## Before you start
 
-- Debian 13 or Ubuntu 26.04, or a later release of either.
+- Debian 13 or later, Ubuntu 24.04, or Ubuntu 26.04 or later. Ubuntu 24.04 comes with Podman 4.9, the oldest one ReCasaOS adds.
 - Docker installed and running, with its usual iptables firewall.
 - The package `podman-docker` must not be installed: it takes the place of Docker's own command.
 

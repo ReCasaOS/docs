@@ -2,7 +2,7 @@
 title: "Give the box a fixed IP address"
 description: "Set a fixed IPv4 address, or go back to DHCP, from the dashboard. If nobody confirms the change within two minutes, the old setting comes back by itself."
 proof: "vm, code"
-proofVersion: v0.5.342
+proofVersion: v0.5.344
 proofDate: 2026-12-22
 proofRef: "CasaOS v0.4.179 pkg/ipv4conf, CasaOS-UI v0.4.352 NetworkAddressModal.vue and NetworkConfirm.vue; walked in Chrome against the published v0.5.342 in virtual machines, Ubuntu 24.04 (netplan) and Debian 13 (NetworkManager): a change nobody keeps, a change kept, Go back now, DHCP again (CasaOS-Install run 51011893632); a restart during the two minutes and Ubuntu 26.04 from the shell (run 50882620779); ifupdown: Debian 13 made by its installer and Debian 12, the core and dashboard of CasaOS#391 and CasaOS-UI#508 (run 51056091834); not tried on a real box, over HTTPS or through Remote access (code)"
 ---
