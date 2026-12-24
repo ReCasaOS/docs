@@ -71,6 +71,7 @@
           "get-started/install",
           "get-started/first-steps",
           "get-started/terminal",
+          "get-started/fixed-ip-address",
           "get-started/update",
           "get-started/switch-from-casaos",
           "get-started/uninstall"
