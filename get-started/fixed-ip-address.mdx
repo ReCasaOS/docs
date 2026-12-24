@@ -1,0 +1,106 @@
+---
+title: "Give the box a fixed IP address"
+description: "Set a fixed IPv4 address, or go back to DHCP, from the dashboard. If nobody confirms the change within two minutes, the old setting comes back by itself."
+proof: "vm, code"
+proofVersion: v0.5.342
+proofDate: 2026-12-22
+proofRef: "CasaOS v0.4.179 pkg/ipv4conf, CasaOS-UI v0.4.352 NetworkAddressModal.vue and NetworkConfirm.vue; walked in Chrome against the published v0.5.342 in virtual machines, Ubuntu 24.04 (netplan) and Debian 13 (NetworkManager): a change nobody keeps, a change kept, Go back now, DHCP again (CasaOS-Install run 51011893632); a restart during the two minutes and Ubuntu 26.04 from the shell (run 50882620779); not tried on a real box, over HTTPS or through Remote access (code)"
+---
+
+A fixed address keeps your box at the same place on your network, so that bookmarks, network drives and port forwards go on working.
+
+Open **Settings**, **System**, then **Configure** on the **IP address** line. It is there from v0.5.341.
+
+## Before you start
+
+- **Choose a free address.** Take one inside your network that your router does not give to other devices, or reserve it for the box in the router's settings.
+- **Keep another way in** for the first try, such as a screen and a keyboard on the box.
+
+## Set a fixed address
+
+<Steps>
+  <Step title="Fill in the form">
+    Choose the **Network card**, then **Fixed address**. The card marked **default route** is the one the box reaches the Internet through. **Use the current address** fills the form with what the box has now.
+
+    <Frame caption="The IP address window, with a fixed address filled in.">
+      <img src="/images/get-started/fixed-ip-form.png" alt="IP address window: Network card ens3 (default route); Current setting, Gateway, DNS and Managed by; Method with Automatic (DHCP) and Fixed address; the fields IPv4 address, Mask, Gateway and DNS servers; the buttons Close and Apply" />
+    </Frame>
+
+    | Field | What to type |
+    |---|---|
+    | **IPv4 address** | the address for the box, such as `192.168.1.50` |
+    | **Mask** | `24` or `255.255.255.0` on most home networks |
+    | **Gateway** | the address of your router |
+    | **DNS servers** | one to three addresses; your router's address usually works |
+  </Step>
+  <Step title="Read what will change">
+    Click **Apply**. The window lists what to change elsewhere, such as the apps that kept the old address and the network drives on your computers. Tick **I understand**, then click **Change the address**.
+  </Step>
+  <Step title="Keep the setting">
+    If the address stays the same, click **Keep this setting** in the window.
+
+    If it changes, the dashboard opens a page at the new address after a few seconds. Click **Keep this setting** there.
+
+    <Frame caption="The page that opens at the new address.">
+      <img src="/images/get-started/fixed-ip-confirm.png" alt="New IP address page: The box answers at its new address. Keep this setting? The old and the new address, the seconds left, and the button Keep this setting" />
+    </Frame>
+
+    At a new address, you then sign in again: for the browser, it is another site.
+  </Step>
+</Steps>
+
+If you reach the dashboard by a name or through [Remote access](/fleet/remote-access), nothing opens by itself: click **Keep this setting** in the window.
+
+Over HTTPS, the browser first shows a certificate warning at the new address. Go on past it to confirm.
+
+## If nobody confirms
+
+After two minutes, the box puts its old network files back and returns to its old address by itself. If the box restarts during those two minutes, the old setting comes back too.
+
+To return sooner, click **Go back now** in the window. The next time you open it, the window says when the box went back, and why.
+
+<Frame caption="After a change that nobody confirmed.">
+  <img src="/images/get-started/fixed-ip-went-back.png" alt="IP address window with a yellow message: the address of ens3 went back to its old value, nobody confirmed the new address" />
+</Frame>
+
+## Return to DHCP
+
+Choose **Automatic (DHCP)**, then **Apply**, **I understand** and **Change the address**. Your router now chooses the address, so the dashboard cannot open the new page for you:
+
+<Frame caption="The window after the change, while the box waits for your confirmation.">
+  <img src="/images/get-started/fixed-ip-dhcp.png" alt="IP address window: 192.168.77.50/24 to DHCP (automatic), a countdown at 1:59, the end of the link starting with #/network-confirm, and the buttons Keep this setting and Go back now" />
+</Frame>
+
+1. Copy the end of the link shown in the window, from `#/network-confirm`.
+2. Find the box's new address in your router's list of devices.
+3. Within the two minutes, open `http://`, that address, `/`, then what you copied, and click **Keep this setting**. If you open the dashboard on another port, add it after the address, as in `http://192.168.1.23:8080/`.
+
+**Automatic (DHCP)** is greyed out when the fixed address comes from a netplan file that ReCasaOS did not write. Change that file by hand.
+
+## When a card cannot be changed
+
+The window lists the wired cards. Wi-Fi, bonds, bridges and VLANs are not covered, and IPv6 is left as it is.
+
+ReCasaOS changes the cards managed by netplan or NetworkManager; the line **Managed by** names the tool. This was tried on Ubuntu 24.04 and 26.04 and on Debian 13, in virtual machines. A card is shown with the reason, and left alone, when:
+
+- it is managed by `/etc/network/interfaces` (ifupdown) or by systemd-networkd alone, as on some Debian servers;
+- it has several IPv4 addresses, or routes besides its gateway;
+- its gateway is outside its own network, as at some hosting providers.
+
+An address is refused when:
+
+- another device answers at it. The box can only check this inside the network the card is on now, and says so when it could not;
+- its network overlaps one the box already uses: Docker, virtual machines, or the Tailscale range `100.64.0.0/10`;
+- another job is changing the box, such as an update. Try again when it is done.
+
+## From a shell
+
+On the box itself, `casaos network` does the same:
+
+```bash
+sudo casaos network list
+sudo casaos network apply eth0 '{"method":"static","address":"192.168.1.50","prefix":24,"gateway":"192.168.1.1","dns":["192.168.1.1"]}'
+sudo casaos network keep <id> <code>
+```
+
+`apply` prints the id and the code once the new address is in place, and the same two minutes run. `sudo casaos network revert` goes back at once. Use the box's own screen and keyboard: over SSH, the change of address cuts the session before you can read the code, and the box goes back.
