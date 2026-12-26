@@ -9,6 +9,10 @@ proofRef: "CHANGELOG [0.5.349] (CasaOS#400, CasaOS-UI#524, CasaOS-AppManagement#
 
 The cluster joins the Docker engines of the boxes of your [fleet](/fleet/fleet) into one Docker Swarm, so a service can run on several boxes. It is optional and off by default. It needs Docker on each box: a box that runs Podman cannot join.
 
+<Note>
+The cluster is new: so far it has run against a test engine only, not yet on a real cluster of boxes. Try it on boxes you can afford to set up again.
+</Note>
+
 ## Turn it on
 
 On the master, open the Fleet page: the **Cluster** card has **Turn on the cluster**. The cluster uses the fleet's own address, or, for boxes on one network, **Local network** with an address of the master on that network.
