@@ -1,0 +1,54 @@
+---
+title: "Run services on a cluster of your boxes"
+description: "Turn on the optional cluster (Docker Swarm) from the Fleet page, let each box accept it, then create services and deploy stacks that run across the boxes."
+proof: "code"
+proofVersion: v0.5.353
+proofDate: 2026-12-26
+proofRef: "CHANGELOG [0.5.349] (CasaOS#400, CasaOS-UI#524, CasaOS-AppManagement#177, CasaOS-UI#525, CasaOS-AppManagement#178, CasaOS-UI#526) and [0.5.351], [0.5.353]; labels from CasaOS-UI v0.4.362 en_US.json; read in the strings only, not walked on a stub"
+---
+
+The cluster joins the Docker engines of the boxes of your [fleet](/fleet/fleet) into one Docker Swarm, so a service can run on several boxes. It is optional and off by default. It needs Docker on each box: a box that runs Podman cannot join.
+
+<Note>
+The cluster is new: so far it has run against a test engine only, not yet on a real cluster of boxes. Try it on boxes you can afford to set up again.
+</Note>
+
+## Turn it on
+
+On the master, open the Fleet page: the **Cluster** card has **Turn on the cluster**. The cluster uses the fleet's own address, or, for boxes on one network, **Local network** with an address of the master on that network.
+
+A box joins only after its owner accepted it, on the box itself: **Settings**, **Accounts and access**, **Fleet**, then **Accept the cluster…** and **Accept**. The same place shows the box's role and state in the cluster, and **Leave the cluster** takes it out again; it has to accept again before it can rejoin.
+
+<Warning>
+Accept only boxes whose master you trust, and a master only for people you trust: once a box is in the cluster, the master can run anything on it. Managers have the same power.
+</Warning>
+
+## The Cluster card
+
+The card lists each node with its state, its role (**Manager** or **Worker**) and its Docker version. The owner can:
+
+- add a box to the cluster or remove it;
+- edit a box's labels (**Add a label**), used to decide where a service may run;
+- choose the managers: the master is always one; choose none, or exactly two more boxes, since three managers keep the cluster running when one is lost;
+- turn the cluster off: every online box leaves it and the cluster ends. Turning it on again starts a new one.
+
+While the cluster is on, the fleet cannot be turned off or handed to another master.
+
+## Services
+
+Under the card, **Services** (owner only) lists the services of the cluster with their tasks, box by box.
+
+- **Create a service** from an image: the number of copies (or one on every box), published ports, variables, and the boxes it may run on. A change replaces the tasks one after another, and only what you change is sent.
+- **Roll back** returns a service to the version it had before its last change.
+- **Remove** stops its tasks on every box. Its volumes are kept.
+- **Deploy a stack** from a Compose file: paste it in **Stack file**. A stack of that name is updated. Folders of a box cannot be mounted: use named volumes. A named volume is local to each box: a task that moves to another box, after a rebalance for example, starts with an empty volume there.
+
+### Health check and limits
+
+A service can have a health check (**Command of the health check**, **Every (s)**, **Wait at most (s)**, **Failures before unhealthy**, **Grace at start (s)**), a memory limit and a **CPU limit in cores**. A task that goes past its memory limit is stopped and started again.
+
+### Updates, logs and rebalance
+
+With **New task first**, the new task starts before the old one stops, so the service keeps running while it changes (without a health check, a new task counts as ready as soon as it has started, even if the application inside is not ready yet), and it goes back by itself when the update fails. A service with a port published on its box only uses **Old task stopped first**, because two tasks cannot hold the port at once.
+
+**Logs** shows the last lines of every task with the box each comes from. **Rebalance** restarts the tasks one after another and places them again on the boxes the cluster has now.

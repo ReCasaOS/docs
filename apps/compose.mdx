@@ -4,7 +4,7 @@ description: "Open the app's Settings, then the Compose or Environment (.env) ta
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Validate, Copy, the Environment (.env) tab, Hide values and Import .env file (CasaOS#275): tabs, buttons and hidden values walked on the CasaOS-UI v0.4.315 mock; what Validate answers read in ComposeEditor.vue and CHANGELOG [0.5.304]; Add a variable: release notes v0.5.308 (CasaOS#275, CasaOS-UI#388); Override pointer: v0.5.308"
+proofRef: "CasaOS-UI v0.4.277 ComposeEditor.vue, EnvEditor.vue, AppPanel.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/apps); Validate, Copy, the Environment (.env) tab, Hide values and Import .env file (CasaOS#275): tabs, buttons and hidden values walked on the CasaOS-UI v0.4.315 mock; what Validate answers read in ComposeEditor.vue and CHANGELOG [0.5.304]; Add a variable: release notes v0.5.308 (CasaOS#275, CasaOS-UI#388); Override pointer: v0.5.308; Recreate: CHANGELOG [0.5.349] (CasaOS#398) and CasaOS-UI v0.4.362 en_US.json; read in the strings only, not walked on a stub"
 ---
 
 Every app has a compose file and can have a `.env`. Open the app's menu, **Settings**, then:
@@ -26,3 +26,10 @@ Click **Apply**: changes are validated before being applied.
 
 - `TZ`, `PUID` and `PGID` are set by ReCasaOS and cannot be overridden here.
 - An app [deployed from git](/apps/apps-from-git) is defined by its repository: change it there, or keep your own changes in its [Override](/apps/apps-from-git#change-it-without-touching-the-repository-override) tab. An edit here would modify tracked files and block every later deployment.
+
+## Recreate an app from its files
+
+If you changed the Compose file or the `.env` outside the dashboard, the running containers do not follow. Open the app's menu and click **Recreate** (under **Restart**; the app must be running, the button is disabled for a stopped app): after a confirmation, the app's containers are removed and created again from the Compose file and `.env` as they are on disk. Volumes, folders and images are kept, and no image is pulled. What the containers wrote elsewhere is lost.
+
+For a group of apps, **Recreate all** does the same for every app of the group. In Desktop mode, the app's menu has the same action.
+

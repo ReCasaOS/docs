@@ -23,7 +23,7 @@
   },
   "favicon": "/favicon.svg",
   "banner": {
-    "content": "These pages describe ReCasaOS **v0.5.314**. Your box shows its version under Settings, Updates.",
+    "content": "These pages describe ReCasaOS **v0.5.353**. Your box shows its version under Settings, Updates.",
     "dismissible": true
   },
   "navbar": {
@@ -137,6 +137,7 @@
         "group": "Several servers and remote access",
         "pages": [
           "fleet/fleet",
+          "fleet/cluster",
           "fleet/remote-access",
           "fleet/share-an-app"
         ]
