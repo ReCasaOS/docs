@@ -1,18 +1,33 @@
 ---
-title: "The classic and the new dashboard"
-description: "The classic dashboard is the default; Settings, New dashboard (beta) switches your account to the new one, with a health strip and the system apps in a row of their own."
+title: "Dashboard styles"
+description: "From v0.5.318 the new dashboard is the default; Settings, Dashboard style switches your account to the classic dashboard or to Desktop mode."
 proof: "stub, docker, code"
-proofVersion: v0.5.265
-proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 stub (Settings, Display); DashboardBeta.vue, HealthStrip.vue, Home.vue at that commit; Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 HealthStrip.vue; Intel graphics: CasaOS v0.4.154 pkg/gpustats, CasaOS-UI v0.4.295 MetricCards.vue (CHANGELOG v0.5.282, Proof); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js)"
+proofVersion: v0.5.319
+proofDate: 2026-12-14
+proofRef: "CasaOS-UI v0.4.326 (77546b39) walked on the stub with its mock (Settings, Display, Dashboard style; the new dashboard); code: dashboardChoice.js, DashboardStyleRow.vue, Home.vue at that commit; CasaOS-Install CHANGELOG v0.5.318; Graphics card seen with the real core and an RTX 3080 in Docker before v0.5.277 (load, curve, hide, compact tiles, Statistics charts); code: CasaOS v0.4.153 pkg/gpustats, CasaOS-UI v0.4.292 HealthStrip.vue; Intel graphics: CasaOS v0.4.154 pkg/gpustats, CasaOS-UI v0.4.295 MetricCards.vue (CHANGELOG v0.5.282, Proof)"
 ---
 
-ReCasaOS has two home pages. The **classic** one is the default. The **new dashboard** is offered as a beta: turn on **New dashboard (beta)** in **Settings**, **Display**. The choice is saved for your account only.
+ReCasaOS has three home pages: the **new dashboard**, the **classic dashboard** and [Desktop mode](/dashboard/desktop-mode). From **v0.5.318**, the new dashboard is the default: an account that reads at least one module (storage, virtual machines, backups, fleet or system), the owner included, opens on it after the update. An account that reads no module keeps the classic one. While that release is a pre-release, see [Pre-releases](/get-started/update#pre-releases).
+
+## Choose your style
+
+Open **Settings**, **Display**, **Dashboard style** and choose **New dashboard**, **Classic dashboard** or **Desktop mode**. The choice is saved for your account only.
+
+<Frame caption="Dashboard style, in the Display settings.">
+  <img src="/images/dashboard/classic-and-new-setting.jpg" alt="The Dashboard group of the settings: Show search bar, Search engine, Show recommended apps, Dashboard style set to New dashboard, and Compact tiles." />
+</Frame>
+
+- From the new dashboard, **Back to the classic dashboard** at the top switches to the classic one.
+- From Desktop mode, **Back to the dashboard** in Start switches to the new dashboard, or to the classic one for an account that reads no module.
+
+<Note>
+An account that reads no module has only **Classic dashboard** and **Desktop mode** to choose from.
+</Note>
 
 ## What the new dashboard changes
 
 <Frame caption="The new dashboard: the measures on top, the panels on the left, the apps on the right.">
-  <img src="/images/dashboard/classic-and-new-new-dashboard.jpg" alt="The new dashboard: at the top a Beta label, New dashboard (beta), the weather, the bell, a tune icon and Back to the classic dashboard; then the measures CPU, Memory, Storage, Network and Backups; Needs attention and Addresses panels on the left; the System apps and your apps on the right." />
+  <img src="/images/dashboard/classic-and-new-new-dashboard.jpg" alt="The new dashboard: at the top a Beta label, New dashboard, the weather, the bell, a tune icon and Back to the classic dashboard; then the measures CPU, Memory, Storage, Network and Backups; Needs attention and Addresses panels on the left; the System apps and your apps on the right." />
 </Frame>
 
 
@@ -22,12 +37,4 @@ ReCasaOS has two home pages. The **classic** one is the default. The **new dashb
 - On a phone, a tab bar at the bottom.
 - The weather at the top right, when it is set (administrators only).
 
-With the new dashboard on, **Compact tiles** (in *Settings*, under *Display*) turns the measure cards into small tiles; a phone always shows the compact tiles.
-
-## Go back
-
-Click **Back to the classic dashboard** at the top of the new one, or turn **New dashboard (beta)** off in *Settings*.
-
-<Note>
-An account that is not allowed to read any module has no switch and always gets the classic dashboard.
-</Note>
+With the new dashboard, **Compact tiles** (in *Settings*, under *Display*) turns the measure cards into small tiles; a phone always shows the compact tiles.
