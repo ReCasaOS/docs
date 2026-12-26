@@ -41,7 +41,7 @@ Under the card, **Services** (owner only) lists the services of the cluster with
 - **Create a service** from an image: the number of copies (or one on every box), published ports, variables, and the boxes it may run on. A change replaces the tasks one after another, and only what you change is sent.
 - **Roll back** returns a service to the version it had before its last change.
 - **Remove** stops its tasks on every box. Its volumes are kept.
-- **Deploy a stack** from a Compose file: paste it in **Stack file**. A stack of that name is updated. Folders of a box cannot be mounted: use named volumes.
+- **Deploy a stack** from a Compose file: paste it in **Stack file**. A stack of that name is updated. Folders of a box cannot be mounted: use named volumes. A named volume is local to each box: a task that moves to another box, after a rebalance for example, starts with an empty volume there.
 
 ### Health check and limits
 
@@ -49,6 +49,6 @@ A service can have a health check (**Command of the health check**, **Every (s)*
 
 ### Updates, logs and rebalance
 
-With **New task first**, the new task starts before the old one stops, so the service keeps running while it changes, and it goes back by itself when the update fails. A service with a port published on its box only uses **Old task stopped first**, because two tasks cannot hold the port at once.
+With **New task first**, the new task starts before the old one stops, so the service keeps running while it changes (without a health check, a new task counts as ready as soon as it has started, even if the application inside is not ready yet), and it goes back by itself when the update fails. A service with a port published on its box only uses **Old task stopped first**, because two tasks cannot hold the port at once.
 
 **Logs** shows the last lines of every task with the box each comes from. **Rebalance** restarts the tasks one after another and places them again on the boxes the cluster has now.

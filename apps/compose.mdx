@@ -29,7 +29,7 @@ Click **Apply**: changes are validated before being applied.
 
 ## Recreate an app from its files
 
-If you changed the Compose file or the `.env` outside the dashboard, the running containers do not follow. Open the app's menu and click **Recreate** (under **Restart**): after a confirmation, the app's containers are removed and created again from the Compose file and `.env` as they are on disk. Volumes, folders and images are kept, and no image is pulled. What the containers wrote elsewhere is lost.
+If you changed the Compose file or the `.env` outside the dashboard, the running containers do not follow. Open the app's menu and click **Recreate** (under **Restart**; the app must be running, the button is disabled for a stopped app): after a confirmation, the app's containers are removed and created again from the Compose file and `.env` as they are on disk. Volumes, folders and images are kept, and no image is pulled. What the containers wrote elsewhere is lost.
 
 For a group of apps, **Recreate all** does the same for every app of the group. In Desktop mode, the app's menu has the same action.
 
