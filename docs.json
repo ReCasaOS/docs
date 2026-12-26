@@ -137,6 +137,7 @@
         "group": "Several servers and remote access",
         "pages": [
           "fleet/fleet",
+          "fleet/cluster",
           "fleet/remote-access",
           "fleet/share-an-app"
         ]

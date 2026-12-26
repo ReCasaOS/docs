@@ -4,7 +4,7 @@ description: "Browse, preview and edit files, star folders, restore deleted file
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 filebrowser components (TrashPage.vue, FilePanel.vue, CodeEditor.vue, ConnectCloudDrive.vue, ContextMenu.vue); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage)"
+proofRef: "CasaOS-UI v0.4.277 filebrowser components (TrashPage.vue, FilePanel.vue, CodeEditor.vue, ConnectCloudDrive.vue, ContextMenu.vue); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); owner of files: CHANGELOG [0.5.352] (CasaOS#407, CasaOS-UI#529) and CasaOS-UI v0.4.362 en_US.json; read in the strings only, not walked on a stub"
 ---
 
 The **Files** app browses the box's folders and storages from the browser.
@@ -24,6 +24,16 @@ Deleted items go to the **Trash** (in the sidebar), where you can **Restore** th
 <Frame caption="The Trash page of Files.">
   <img src="/images/storage/files-trash.png" alt="The Files window on the Trash page: a note that items are deleted after 30 days, an Empty the trash button, and one deleted file with its origin, date and size and a Restore button" />
 </Frame>
+
+## The owner of the files Files writes
+
+By default, what Files uploads, creates and copies belongs to root. An app that runs as another user (`PUID` 1000, for example) then cannot change those files. To give them another owner, open **Settings**, **System**, **Owner of files written by Files** (owner account only). Choose:
+
+- **root (default)**: nothing changes.
+- an account of the box.
+- a user and group ID: type the **User ID (uid)** and **Group ID (gid)**, whole numbers.
+
+From then on, the files and folders that Files uploads, creates and copies get that owner. Files already there keep theirs. A drive that keeps no owners (FAT, exFAT, NTFS, a network share) is left as it is.
 
 ## Cloud drives
 
