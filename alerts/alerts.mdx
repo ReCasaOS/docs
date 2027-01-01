@@ -45,6 +45,7 @@ Tick the categories under **What to send**: backups and restores, disks and RAID
 With a channel set and the **disks and RAID** category ticked, the box reads every disk's SMART every 15 minutes, without waking a disk that sleeps (v0.5.307). It tells you when:
 
 - a disk is too hot. The Alerts window has two thresholds, **50 °C** for a hard disk and **70 °C** for an SSD or NVMe drive, both adjustable. The alert is resolved once the disk is 5 °C under its threshold;
+- the processor stays too hot: at or above **85 °C** for 5 minutes. The threshold is in the Alerts window, from 60 to 105 °C. The alert is resolved once the processor is 5 °C under it, and is sent again after 6 hours if it is still hot. It is sent with the processor and memory alerts, and a box without a processor temperature sensor sends none;
 - a disk's count of bad sectors goes up (reallocated, pending or uncorrectable sectors, or an NVMe drive's media errors);
 - a disk whose SMART could be read can no longer be read.
 
