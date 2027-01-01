@@ -4,7 +4,7 @@ description: "Browse, preview and edit files, star folders, restore deleted file
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 filebrowser components (TrashPage.vue, FilePanel.vue, CodeEditor.vue, ConnectCloudDrive.vue, ContextMenu.vue); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); owner of files: CHANGELOG [0.5.352] (CasaOS#407, CasaOS-UI#529) and CasaOS-UI v0.4.362 en_US.json; read in the strings only, not walked on a stub"
+proofRef: "CasaOS-UI v0.4.277 filebrowser components (TrashPage.vue, FilePanel.vue, CodeEditor.vue, ConnectCloudDrive.vue, ContextMenu.vue); walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/storage); owner of files: CHANGELOG [0.5.352] (CasaOS#407, CasaOS-UI#529) and CasaOS-UI v0.4.362 en_US.json; read in the strings only, not walked on a stub; converted videos: code of CasaOS#429 and CasaOS-UI#543, not walked"
 ---
 
 The **Files** app browses the box's folders and storages from the browser.
@@ -12,6 +12,15 @@ The **Files** app browses the box's folders and storages from the browser.
 ## Open and edit
 
 Opening a file picks a viewer: text and code open in the **Code editor** (**Save**, **Download**), images in a viewer (zoom, rotate), videos and music in a player (with subtitles), PDF, Word and spreadsheet files in their viewer.
+
+### A video the browser cannot play
+
+Some browsers cannot decode every video, such as the H.265 recordings of a camera or a phone. The player then asks the box to convert the video while it plays, and goes on from the same point. Nothing is written to the disk.
+
+This needs **ffmpeg 6 or later** on the box. ReCasaOS does not install it, and the ffmpeg of Debian 12 and Ubuntu 22.04 is older. Without it, the player says so and offers the download.
+
+- The box converts two videos at a time, in 1080p at most.
+- The colours of an HDR video look flat.
 
 ## Starred
 
