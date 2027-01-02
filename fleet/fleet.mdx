@@ -4,7 +4,7 @@ description: "Make one box the master, give each other box a code, and see and u
 proof: "stub, ci, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Fleet relay); labels from CasaOS-UI v0.4.277 FleetModal.vue, AddBoxDialog.vue, FleetPage.vue, OverviewTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); Fleet page as cards: CHANGELOG [0.5.351] (CasaOS-UI#528, CasaOS#403), strings only, not walked on a stub"
+proofRef: "https://github.com/ReCasaOS/CasaOS-Install/actions/runs/47362574066 (step: Fleet relay); labels from CasaOS-UI v0.4.277 FleetModal.vue, AddBoxDialog.vue, FleetPage.vue, OverviewTab.vue; walked on the CasaOS-UI v0.4.277 stub, routes it lacks answered from fixtures (_work/docs-shots/fixtures/misc); path in Settings from the categories of CasaOS-UI v0.4.308 (CasaOS#269, src/components/settings/search.js); Fleet page as cards: CHANGELOG [0.5.351] (CasaOS-UI#528, CasaOS#403), strings only, not walked on a stub; fleet apps on the home page: code of CasaOS-UI#541, not walked"
 ---
 
 Several boxes can be seen and driven from one of them, the **master**. The master gives each box a code; the box joins with it. The boxes talk through a private network set up by a relay: the official one is `https://relay.recasaos.org`. The relay sees which boxes connect and when, never what they exchange.
@@ -50,6 +50,12 @@ On the master, **Open the Fleet page** (or the *Fleet* card on the home page). I
 On the master, each box is a card with its CPU and a curve over 15 minutes, its memory, disk and network. In **Containers**, an app opens on its CPU, memory, published ports and how long it has run, read from its box at that moment; a box not yet updated says to update it first. Virtual machines, updates, backups, the cluster, its services and the journal use the same cards. A box with a failed backup, or a service with a failed task, arrives open, in a red frame.
 
 Docker boxes of the fleet can also be joined in [a cluster](/fleet/cluster).
+
+## Every box's apps on the home page
+
+On the master, **Settings**, **Display**, **Show the apps of every fleet box** adds one section per other box under the master's own apps. It is off by default, and only the owner account sees these sections. Each section lists the box's apps and virtual machines with their state, read again every 30 seconds.
+
+An app opens at its box's address, in a new tab, and a virtual machine on its box's dashboard. If a box has no dashboard address yet, its section has a button to set it. Start, stop and update stay on the Fleet page. Desktop mode does not show these sections.
 
 ## Leave or end a fleet
 
