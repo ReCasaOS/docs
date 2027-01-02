@@ -1,0 +1,92 @@
+---
+title: "Desktop mode"
+description: "From v0.5.318, Settings, Dashboard style, Desktop mode turns your home page into a desktop: icons, a taskbar with Start, windows, a Task Manager and widgets."
+proof: "stub, code"
+proofVersion: v0.5.319
+proofDate: 2026-12-14
+proofRef: "CasaOS-UI v0.4.326 (77546b39) walked on the stub with its mock, at 1440x900 and 390x844: desktop menus, Start, windows, Files, Task Manager, widget chips and cards, an account that is not the owner; the press and hold on a widget chip with emulated touch in Edge; code: src/desktop at that commit (the More… menu, drag and drop, the layout kept on the box); CasaOS-Install CHANGELOG v0.5.318 and v0.5.319"
+---
+
+Desktop mode is in ReCasaOS **v0.5.318** and later; the widgets on it are in **v0.5.319** and later. While those releases are pre-releases, see [Pre-releases](/get-started/update#pre-releases). It is one of the three [dashboard styles](/dashboard/classic-and-new), and the work of maamoonxviii.
+
+Turn it on in **Settings**, **Display**, **Dashboard style**: choose **Desktop mode**. The choice is saved for your account only. To leave it, open Start and click **Back to the dashboard**: that brings you to the new dashboard, or to the classic one for an account that reads no module. On a screen too narrow for the taskbar (see [On a phone](#on-a-phone)) there is no Start: open **Settings** with its icon at the top and change **Dashboard style**.
+
+<Frame caption="The desktop: icons on the left, the clock and widgets on the right, the taskbar at the bottom.">
+  <img src="/images/dashboard/desktop-mode-desktop.jpg" alt="The desktop: the icons Files, Admin tools, Immich, Jellyfin, Nextcloud and Plex on the left; a large clock, the date, All 4 apps are running and widget chips on the right, above the This box panel; a taskbar with headlines, the Start button, Search, pinned apps, the bell, CPU and RAM meters and the clock." />
+</Frame>
+
+## The desktop
+
+- Your apps are icons on a grid, next to **Files** and an **Admin tools** folder with the system tools. Double-click an icon to open it. An upward arrow at the top corner of an icon means an update is waiting.
+- Right-click the background for **New folder**, **View**, **Sort by**, **Refresh**, **Apps…** (add a link, install a custom app or one from a git repository, update the apps), the **Look** (**Aurora**, **Dusk** or **Daylight**), **Change wallpaper** and **Hide the This box panel**.
+- The **This box** panel shows whether all is well, the processor, memory and storage, the network and the apps using the most memory. Its sliders button, **Customise this panel**, chooses what it shows; the button beside it opens the Task Manager.
+- The layout of your desktop is kept for your account, on the box.
+
+## The taskbar and Start
+
+The taskbar holds, from left to right: the headlines, the Start button, **Search**, your pinned apps, the bell, a health dot, processor and memory meters, and the clock. Click the clock for a calendar.
+
+Click the Start button, press Ctrl+K or just start typing on the desktop.
+
+<Frame caption="Start: search, pinned apps, all apps, the look and your account.">
+  <img src="/images/dashboard/desktop-mode-start.jpg" alt="The Start menu: Search apps, Pinned, All apps, a Look selector, On this device with Bigger text, High contrast and Fewer effects, then the account, export and import buttons, Settings, Back to the dashboard, Sign out and a power button." />
+</Frame>
+
+- **On this device**: **Bigger text**, **High contrast** and **Fewer effects** apply to the browser you use, not to your account.
+- The two arrow buttons are **Export my desktop** and **Import a desktop**.
+- **Settings** opens the usual settings panel over the desktop.
+- For the owner of the box, the power button offers **Restart the box…** and **Shut down the box…**.
+
+## Apps
+
+Right-click an app's icon.
+
+<Frame caption="The menu of an app.">
+  <img src="/images/dashboard/desktop-mode-app-menu.jpg" alt="The menu of Jellyfin: Open; Open Jellyfin in a window here, a new browser tab or this tab; Unpin from taskbar, Unpin from Start, Open when I sign in, Who can see this app; Manage Jellyfin with Stop, Restart, Settings, Logs, Check for an update, More and Uninstall; Remove from desktop." />
+</Frame>
+
+- **Open** and **Open Jellyfin in** choose where it opens: **A window here**, **A new browser tab** or **This tab**.
+- Pin it to the taskbar or to Start, or make it open when you sign in.
+- Under **Manage**, for an account allowed to manage that app: **Stop** or **Start**, **Restart**, **Settings**, **Logs**, **Check for an update**, **More…** (containers, back up, share outside your home) and **Uninstall…**.
+- **Who can see this app…** is offered to accounts that may decide it.
+- **Remove from desktop** takes the icon away, not the app.
+
+## Windows
+
+Tools and apps open in windows. The title bar has **Minimise**, **Snap to half**, **Maximise** and **Close**, and some windows a button to open them in a new tab. **Snap to half** on two windows puts them side by side.
+
+<Frame caption="Task Manager and Files side by side.">
+  <img src="/images/dashboard/desktop-mode-windows.jpg" alt="Two windows snapped side by side: the Task Manager on the left, Files on the right with three files in DATA." />
+</Frame>
+
+Files in a window is the usual [Files](/storage/files).
+
+## Task Manager
+
+Open it from Start, from the **Admin tools** folder or from the **This box** panel.
+
+<Frame caption="The Processes tab.">
+  <img src="/images/dashboard/desktop-mode-task-manager.jpg" alt="The Task Manager on its Processes tab: a search field, Run new task, Restart and End task, then Apps, Virtual machines and Other containers, each with its status, processor and memory." />
+</Frame>
+
+- **Processes**: the apps, virtual machines and other containers, with their processor and memory, and **Run new task**, **Restart** and **End task**.
+- **Performance**: curves of the processor, memory, storage and network.
+- **Details**: each container with its app, type, status, processor, memory, memory limit and running time.
+
+## Widgets
+
+The weather and your [API widgets](/dashboard/api-widgets) show on the desktop for the owner of the box, and so do the [headlines](/dashboard/built-in-widgets#footer-news) in the taskbar.
+
+An API widget is a card beside the **This box** panel, or a small chip under the clock. Right-click a chip and choose **Show as a card**; right-click a card and choose **Show as a chip**. With the keyboard, Shift+F10 opens the same menu; on a touch screen, press and hold. The weather is a chip. When the chips do not all fit, a **+** button with their number lists the others.
+
+<Frame caption="A chip opened.">
+  <img src="/images/dashboard/desktop-mode-widgets.jpg" alt="Chips under the clock: the weather, Immich, Servers and +6; the Immich chip is open and lists Photos, Videos, Storage and Disk, with an Open link." />
+</Frame>
+
+## On a phone
+
+A narrow screen gets a home screen instead: the clock, the status of the apps, the processor, memory and storage, your icons and a dock of pinned apps. It has no taskbar, no Start and no widgets.
+
+<Frame caption="Desktop mode on a phone.">
+  <img src="/images/dashboard/desktop-mode-phone.jpg" alt="The phone home screen: three icons at the top, the clock and date, All 4 apps are running, CPU, RAM and Storage tiles, the app icons and a dock of four apps." />
+</Frame>

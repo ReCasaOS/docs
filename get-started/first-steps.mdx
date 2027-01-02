@@ -1,10 +1,10 @@
 ---
 title: "First steps on the dashboard"
-description: "Sign in, find your way around the home page and the settings panel, and try the new dashboard."
+description: "Sign in, find your way around the home page and the settings panel, and choose your dashboard style."
 proof: "stub, code"
 proofVersion: v0.5.265
 proofDate: 2026-12-04
-proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px); the app menu and App launching (CasaOS#273, #276): walked on the CasaOS-UI v0.4.315 mock; the qBittorrent default and the browser-only fallback read in appLaunchPreference.js and AppLaunchModal.vue"
+proofRef: "CasaOS-UI v0.4.277 (commit 047338c7) on its mock server, English: home page, settings panel and the sign-in page walked; the two-factor prompt read in src/views/Login.vue; Settings panel by category and its search walked on the CasaOS-UI v0.4.308 mock (467eeda1, CasaOS#269), version answered from a fixture; the menu coming back after a window: CasaOS-UI v0.4.309 (2e792e05, CasaOS-UI#367 + #368, in v0.5.300), walked on its mock (Global variables, Accounts, Fleet, a phone at 390 px); the app menu and App launching (CasaOS#273, #276): walked on the CasaOS-UI v0.4.315 mock; the qBittorrent default and the browser-only fallback read in appLaunchPreference.js and AppLaunchModal.vue; the Dashboard style choice: walked on the CasaOS-UI v0.4.326 stub (77546b39); the default: CasaOS-Install CHANGELOG v0.5.318"
 ---
 
 Open your box's address in a browser and sign in with the account you created at [install](/get-started/install). The home page shows your widgets on the left and your apps on the right; the three icons at the top open your account, the settings and the terminal.
@@ -23,6 +23,8 @@ Open your box's address in a browser and sign in with the account you created at
 If two-factor authentication is on for your account, the box then asks for the code from your authenticator app.
 
 ## The home page
+
+This section shows the **Classic dashboard**. From **v0.5.318** you land on the new dashboard: to follow along, choose **Classic dashboard** under **Settings**, **Display**, **Dashboard style** (see [Dashboard styles](/dashboard/classic-and-new)). Before v0.5.318 the classic dashboard is the default: if you turned **New dashboard (beta)** on, turn it off.
 
 <Frame caption="The classic dashboard, with sample data.">
   <img src="/images/get-started/dashboard-home.jpg" alt="The home page: the time and widgets on the left, a search bar, suggestions and the app grid on the right" />
@@ -67,5 +69,5 @@ A setting with its own window (**Configure**) opens over the dashboard. When you
 On a phone the categories come first; tap one to open it, and **Settings** at the top to go back.
 
 - **Language** and **Appearance** (Light, Dark or Follow the system) are under *Display*.
-- **New dashboard (beta)** switches to the new home page: a health strip across the top and the system apps in a row of their own. Turn it off to go back to the classic one.
+- **Dashboard style** switches between the new dashboard (the default from v0.5.318), the classic dashboard and Desktop mode: see [Dashboard styles](/dashboard/classic-and-new).
 - **Updates** shows the version you run and updates the box: see [Update ReCasaOS](/get-started/update).
