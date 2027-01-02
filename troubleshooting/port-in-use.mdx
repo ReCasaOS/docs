@@ -9,6 +9,12 @@ proofRef: "https://github.com/ReCasaOS/CasaOS/issues/127; CasaOS-Gateway#9 in v0
 
 ReCasaOS answers in HTTPS on port 443 with its own certificate, so an app that needs port 443, such as Nginx Proxy Manager, cannot start on it. Turn ReCasaOS's HTTPS port off, or move it.
 
+## What the installer does (v0.5.317 and later)
+
+The install and the update turn the HTTPS port off by themselves when another program listens on 443, or when a container that Docker means to start publishes it, and say so. Nothing changes if you chose a port, set or imported a certificate, or configured a domain. A proxy that could not start has to be started again.
+
+A proxy installed after ReCasaOS, or one outside Docker that was not running during the update, is not detected: use the steps below.
+
 ## In the dashboard (v0.5.120 and later)
 
 Open **Settings**, **System**, **Web UI port**, **Configure**: in *Edit Web UI port*, tick **Off** next to **HTTPS port**, then **Save**. The plain HTTP port stays; if you opened the page over HTTPS, you are taken to the HTTP address after saving.
